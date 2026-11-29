@@ -1,0 +1,210 @@
+% !TeX program = xelatex
+% Build with: latexmk -xelatex draft_01.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+
+\usepackage{cite}
+% The first build creates the bibliography for this draft.
+\begin{filecontents*}{\jobname.bib}
+@article{wu2007,
+  author = {C. S. Wu and J. Q. Gao and J. K. Hu},
+  title = {{Real-time sensing and monitoring in robotic gas metal arc welding}},
+  journal = {Measurement Science and Technology},
+  year = {2007},
+  volume = {18},
+  pages = {303--310},
+  doi = {10.1088/0957-0233/18/1/037},
+  note = {doi: 10.1088/0957-0233/18/1/037}
+}
+
+@article{kim2024,
+  author = {D.-Y. Kim and H. W. Lee and J. Yu and J.-K. Park},
+  title = {{Application of Convolutional Neural Networks for Classifying Penetration Conditions in GMAW Processes Using STFT of Welding Data}},
+  journal = {Applied Sciences},
+  year = {2024},
+  volume = {14},
+  number = {11},
+  pages = {4883},
+  doi = {10.3390/app14114883},
+  note = {doi: 10.3390/app14114883}
+}
+
+@article{nomura2021,
+  author = {K. Nomura and K. Fukushima and T. Matsumura and S. Asai},
+  title = {{Burn-through prediction and weld depth estimation by deep learning model monitoring the molten pool in gas metal arc welding with gap fluctuation}},
+  journal = {Journal of Manufacturing Processes},
+  year = {2021},
+  doi = {10.1016/j.jmapro.2020.10.019},
+  note = {doi: 10.1016/j.jmapro.2020.10.019}
+}
+
+@article{shi2024,
+  author = {C. Shi and L. Wang and C. Zhu and T. Han and X. Zhang and D. Wang and C. Zhang},
+  title = {{Welding Defect Monitoring Based on Multi-Scale Feature Fusion of Molten Pool Videos}},
+  journal = {Sensors},
+  year = {2024},
+  volume = {24},
+  number = {20},
+  pages = {6561},
+  doi = {10.3390/s24206561},
+  note = {doi: 10.3390/s24206561}
+}
+
+@article{bestard2018,
+  author = {G. A. Bestard and R. C. Sampaio and J. A. R. Vargas and S. C. A. Alfaro},
+  title = {{Sensor Fusion to Estimate the Depth and Width of the Weld Bead in Real Time in GMAW Processes}},
+  journal = {Sensors},
+  year = {2018},
+  volume = {18},
+  number = {4},
+  pages = {962},
+  doi = {10.3390/s18040962},
+  note = {doi: 10.3390/s18040962}
+}
+
+@article{baltrusaitis2019,
+  author = {T. Baltru{\v{s}}aitis and C. Ahuja and L.-P. Morency},
+  title = {{Multimodal Machine Learning: A Survey and Taxonomy}},
+  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  year = {2019},
+  volume = {41},
+  number = {2},
+  pages = {423--443},
+  doi = {10.1109/TPAMI.2018.2798607},
+  note = {doi: 10.1109/TPAMI.2018.2798607}
+}
+
+@article{zhao2026,
+  author = {X. Zhao and Y. She and G. Mattera and L. Hu and Z. Sun and Y. Li and X. Yu},
+  title = {{MBGN: multimodal BiFPN gate network for in-process GMAW defect detection}},
+  journal = {Mechanical Systems and Signal Processing},
+  year = {2026},
+  volume = {258},
+  pages = {114696},
+  doi = {10.1016/j.ymssp.2026.114696},
+  note = {doi: 10.1016/j.ymssp.2026.114696}
+}
+
+@article{aucott2017,
+  author = {L. Aucott and D. Huang and H. B. Dong and S. W. Wen and J. A. Marsden and A. Rack and A. C. F. Cocks},
+  title = {{Initiation and growth kinetics of solidification cracking during welding of steel}},
+  journal = {Scientific Reports},
+  year = {2017},
+  volume = {7},
+  pages = {40255},
+  doi = {10.1038/srep40255},
+  note = {doi: 10.1038/srep40255}
+}
+
+@article{yu2025,
+  author = {R. Yu and T. Zhang and Y. Huang and K. Wang},
+  title = {{Monitoring of gas metal arc welding process using optical temperature measurement and neural network modelling}},
+  journal = {Measurement},
+  year = {2025},
+  pages = {116934},
+  doi = {10.1016/j.measurement.2025.116934},
+  note = {doi: 10.1016/j.measurement.2025.116934}
+}
+
+@article{jeong2026,
+  author = {G.-H. Jeong and S.-H. Ahn and I. Song and Y. T. Cho and D.-W. Cho},
+  title = {{Influence of base metal geometry on heat dissipation, molten pool dynamics, and solidification behavior in GMAW bead formation}},
+  journal = {International Communications in Heat and Mass Transfer},
+  year = {2026},
+  doi = {10.1016/j.icheatmasstransfer.2026.112437},
+  note = {doi: 10.1016/j.icheatmasstransfer.2026.112437}
+}
+
+@article{petrich2021,
+  author = {J. Petrich and Z. Snow and D. Corbin and E. W. Reutzel},
+  title = {{Multi-modal sensor fusion with machine learning for data-driven process monitoring for additive manufacturing}},
+  journal = {Additive Manufacturing},
+  year = {2021},
+  volume = {48},
+  pages = {102364},
+  doi = {10.1016/j.addma.2021.102364},
+  note = {doi: 10.1016/j.addma.2021.102364}
+}
+
+@article{shevchik2020,
+  author = {S. A. Shevchik and T. Le-Quang and B. Meylan and F. Vakili-Farahani and M. P. Olbinado and A. Rack and G. Masinelli and C. Leinenbach and K. Wasmer},
+  title = {{Supervised deep learning for real-time quality monitoring of laser welding with X-ray radiographic guidance}},
+  journal = {Scientific Reports},
+  year = {2020},
+  volume = {10},
+  pages = {3389},
+  doi = {10.1038/s41598-020-60294-x},
+  note = {doi: 10.1038/s41598-020-60294-x}
+}
+\end{filecontents*}
+
+\title{Multimodal Defect Event Recognition in GMAW Guided by Thermal History and Spatiotemporal Registration}
+\author{Weiqi Xue\\Department and Institution}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+[State the challenge of detecting undercut events in gas metal arc welding (GMAW).]
+[Describe how the method aligns welding current and voltage with weld pool images and accounts for thermal history and uncertainty in event boundaries.]
+[Report event recall and false alarms per metre of evaluated weld on held-out welds.]
+[Summarize the main finding and the conditions under which it holds.]
+\end{abstract}
+\noindent\textbf{Keywords:} gas metal arc welding, undercut, thermal history, spatiotemporal registration, multimodal fusion
+
+\section{Introduction}
+\hspace*{\parindent}Gas metal arc welding (GMAW) is widely used in automated and robotic manufacturing because of its high deposition efficiency, process flexibility, and compatibility with industrial automation. Nevertheless, weld quality can still be degraded by transient disturbances in arc behavior, metal transfer, molten-pool dynamics, heat dissipation, and solidification, which may eventually manifest as penetration anomalies, porosity, undercut, cracking, or other discontinuities. Conventional post-process non-destructive testing can reliably reveal many such defects, but it provides quality information only after the weld has been produced and therefore offers limited opportunity for immediate process correction. Consequently, in-process sensing and intelligent quality monitoring have become important components of modern welding automation~\cite{wu2007,kim2024,nomura2021}. Early studies demonstrated that statistical characteristics of welding current and voltage are sensitive to abnormal GMAW conditions, while recent learning-based methods have shown that electrical waveforms, molten-pool images, acoustic signals, and their combinations can provide informative signatures of weld penetration and defect-related process states~\cite{wu2007,kim2024,nomura2021,shi2024,bestard2018}.
+
+Electrical sensing is particularly attractive because current and voltage are inherently available in most automated GMAW systems. Wu et al.~\cite{wu2007} showed that statistical descriptors of these signals could identify abnormal conditions during robotic GMAW, establishing an early basis for data-driven online process monitoring. More recently, Kim et al.~\cite{kim2024} transformed welding electrical data into short-time Fourier transform representations and employed a convolutional neural network to distinguish partial penetration, complete penetration, and burn-through. Vision-based monitoring provides a complementary view of weld formation because the geometry, oscillation, and transient appearance of the molten pool are directly related to the instantaneous process state. Nomura et al.~\cite{nomura2021}, for example, used molten-pool images to predict burn-through and estimate penetration depth during GMAW with gap fluctuations. However, individual electrical or visual measurements remain incomplete representations of the underlying process: electrical signals primarily characterize arc and transfer behavior, whereas images mainly reflect observable surface morphology and may be affected by intense arc radiation, viewpoint variation, and rapidly changing pool geometry. These limitations have motivated multisensor and multimodal monitoring approaches~\cite{shi2024,bestard2018,baltrusaitis2019,zhao2026}.
+
+Multimodal learning provides a natural framework for combining heterogeneous measurements whose information is complementary but not directly commensurate. In general, multimodal systems must address not only feature fusion but also differences in representation, temporal resolution, noise characteristics, and inter-modal alignment~\cite{baltrusaitis2019}. In welding, feature-level fusion of heterogeneous process signals has already been shown to improve the estimation or recognition of weld states. Bestard et al.~\cite{bestard2018} fused multiple sources of GMAW process information for real-time estimation of bead depth and width, while related arc-welding studies have combined sound, voltage, and spectral signals for online penetration recognition. More recently, Zhao et al.~\cite{zhao2026} proposed the Multimodal BiFPN Gate Network (MBGN), in which synchronized current--voltage waveforms and molten-pool images are processed by modality-specific encoders and subsequently fused through bidirectional feature aggregation and gated cross-modal recalibration. Importantly, MBGN couples each image with a 100-ms electrical-signal segment centered on its timestamp, providing a well-defined short-term multimodal representation of the welding state~\cite{zhao2026}.
+
+Despite these advances, most existing monitoring approaches formulate weld-quality inference as the classification or regression of individual frames, short signal windows, or predefined local samples. Video-based studies have begun to incorporate temporal information; for example, Shi et al.~\cite{shi2024} exploited inter-frame molten-pool dynamics to reduce the limitations of single-frame defect recognition. Nevertheless, exploiting several adjacent frames is conceptually different from determining whether a defect-associated process event depends on a longer history of energy deposition and molten-pool evolution. This distinction is important because welding is a transient thermo-physical process with memory. The instantaneous process state is influenced by the preceding energy input, heat conduction, molten-metal flow, and solidification history rather than by a single isolated observation. In-situ synchrotron radiography has demonstrated that solidification cracking evolves under time-dependent thermal and mechanical conditions~\cite{aucott2017}, while direct optical-temperature monitoring in GMAW has shown that temporal temperature-distribution features can be informative for penetration-state prediction~\cite{yu2025}. Furthermore, recent coupled experimental--numerical work has shown that different base-metal geometries can produce different heat-dissipation paths, molten-pool evolution, and post-arc cooling histories even under nominally identical GMAW parameters~\cite{jeong2026}.
+
+These findings motivate the use of historical process information, but they also impose an important constraint on its physical interpretation. When the available online measurements consist of electrical signals and molten-pool images rather than a directly measured three-dimensional temperature field, quantities such as instantaneous electrical power (\(U(t)I(t)\)), accumulated energy, line-energy estimates, or exponentially decaying energy memories should be interpreted as observable proxies of thermal history, rather than as the thermal field itself. The mapping from electrical input to local temperature depends on heat-transfer efficiency, workpiece geometry, boundary conditions, travel speed, and other process factors; therefore, similar electrical histories need not imply identical temperature fields~\cite{yu2025,jeong2026}. In the present work, thermal-history-related descriptors are consequently treated as testable process-state proxies whose incremental predictive value must be established experimentally, rather than as direct measurements of defect-forming temperature histories.
+
+A second unresolved issue concerns the correspondence between in-process sensor observations and post-process defect labels. When weld defects are identified after welding by radiographic testing or other NDT methods, the ground truth is fundamentally expressed in a spatial coordinate system along the completed weld, whereas online electrical and visual data are acquired in time. Establishing a trustworthy learning target therefore requires a mapping between sensor time, torch or observation position, and the final defect location. The importance of this step has been recognized in other manufacturing-monitoring problems. Petrich et al.~\cite{petrich2021}, for example, explicitly registered multimodal in-situ process data to post-build X-ray CT flaw coordinates before performing supervised flaw classification. Similarly, Shevchik et al.~\cite{shevchik2020} used synchronized high-speed X-ray radiography to define quality-significant welding events and align them with simultaneously acquired process signals, enabling event-level rather than purely sample-level monitoring. Such studies demonstrate that synchronization and spatial registration are not merely data-preprocessing details; they determine the validity and spatial resolution of the supervision itself.
+
+This issue becomes particularly important when post-weld radiography provides the final location of a defect but not its unique formation time. A radiographic interval indicates where a defect remains in the solidified weld, whereas the observable process disturbance, molten-pool instability, and final solidification of that defect may occur at different spatial or temporal offsets. Accordingly, a deterministic conversion from radiographic position to a single defect-formation timestamp can introduce label uncertainty. For the present study, it is therefore more defensible to formulate the target as a defect-associated process event than as the exact instant of defect formation. The resulting problem is not simply to assign a class to an isolated frame, but to determine whether a continuous multimodal sequence contains an abnormal process interval associated with a downstream radiographic defect, and to localize that interval along the weld while accounting for uncertainty in the online-to-offline spatial correspondence. This formulation follows the project design and avoids attributing causal formation mechanisms that cannot be uniquely identified from the currently available observations.
+
+Against this background, the present work proposes to investigate multimodal defect event recognition in GMAW constrained by thermal-history proxies and spatiotemporal registration. Rather than assuming in advance that longer temporal context is beneficial, the first objective is to test whether process history beyond the conventional short observation window provides statistically meaningful incremental information for defect-associated event recognition. The second objective is to evaluate whether physically interpretable energy-history descriptors, such as instantaneous power, accumulated energy, and decaying historical-energy states, provide information beyond that contained in raw multimodal sequences after process-condition and seam-level confounding factors are controlled. The third objective is to establish a continuous mapping between online time-series observations and post-weld defect intervals and to represent uncertainty in this mapping during model training and evaluation. Finally, the study aims to reformulate weld monitoring from frame- or window-level classification toward weld-seam-level event detection and localization, using event-oriented metrics that explicitly penalize missed events, false alarms, and localization errors. These objectives are hypotheses to be tested rather than claims of validated performance.
+
+The intended contributions of the study are therefore fourfold. First, it develops a continuous multimodal formulation that extends short-window GMAW monitoring toward defect-associated event recognition along the weld seam. Second, it introduces explicitly defined energy/thermal-history proxies to examine whether historical process states contain predictive information beyond instantaneous electrical and visual observations, without equating those proxies with a directly measured temperature field. Third, it incorporates uncertainty in the mapping among sensing time, welding position, and post-weld radiographic defect coordinates, allowing the sensitivity of defect localization to registration error to be quantified. Fourth, it establishes an evaluation framework in which history length, modality contribution, thermal-history proxies, and registration uncertainty can be tested through controlled ablation and seam-wise validation. The purpose is thus not to presume a causal thermal mechanism or a universally superior model architecture, but to determine under which observational and registration conditions historical multimodal information can reliably support continuous GMAW defect-event recognition.
+
+\section{Data and Event Annotation}
+\subsection{Welding Conditions and Data Acquisition}
+Describe the welds, process settings, electrical sampling rates, camera frame rate, and synchronization procedure.
+\subsection{Undercut Intervals and Evaluated Weld Length}
+Define the normal and undercut classes. Explain how event boundaries were annotated and which weld intervals were eligible for evaluation.
+
+\section{Methods}
+\subsection{Multiscale Thermal History}
+Define instantaneous electrical power and the features used to estimate heat accumulation over each preceding time window.
+\subsection{Causal Spatiotemporal Registration}
+Explain how image timestamps map to weld positions, which electrical samples are available at prediction time, and how uncertainty in the annotated boundaries is handled.
+\subsection{Multimodal Fusion and Event Detection}
+Describe how the model combines electrical signals and images and converts consecutive predictions into undercut events. Figure~\ref{fig:overview} summarizes this procedure.
+
+\begin{figure}[htbp]
+  \centering
+  \fbox{\parbox[c][32mm][c]{0.85\linewidth}{\centering Insert the method overview here.}}
+  \caption{Alignment and fusion of welding current, voltage, and weld pool images for undercut event detection.}
+  \label{fig:overview}
+\end{figure}
+
+\section{Experimental Design}
+\subsection{Weld-Level Splits and Evaluation Metrics}
+Identify the training, validation, and test welds. Specify how the detection threshold is selected, how predicted events are matched to annotations, and how evaluated weld length is measured.
+\subsection{Baseline and Ablation Studies}
+Describe the MBGN baseline and the comparisons used to isolate the effects of thermal history, registration, and boundary uncertainty.
+
+\section{Results and Discussion}
+Report the number of annotated, detected, missed, and falsely predicted events on held-out welds. Compare event recall and false alarms per metre across methods and examine representative errors.
+
+\section{Conclusions}
+State which research questions the results resolve and which welding conditions the conclusions cover.
+
+\bibliographystyle{unsrt}
+\bibliography{\jobname}
+\end{document}

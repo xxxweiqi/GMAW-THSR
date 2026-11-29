@@ -1,0 +1,89 @@
+\begin{thebibliography}{10}
+
+\bibitem{wu2007}
+C.~S. Wu, J.~Q. Gao, and J.~K. Hu.
+\newblock {Real-time sensing and monitoring in robotic gas metal arc welding}.
+\newblock {\em Measurement Science and Technology}, 18:303--310, 2007.
+\newblock doi: 10.1088/0957-0233/18/1/037.
+
+\bibitem{kim2024}
+D.-Y. Kim, H.~W. Lee, J.~Yu, and J.-K. Park.
+\newblock {Application of Convolutional Neural Networks for Classifying
+  Penetration Conditions in GMAW Processes Using STFT of Welding Data}.
+\newblock {\em Applied Sciences}, 14(11):4883, 2024.
+\newblock doi: 10.3390/app14114883.
+
+\bibitem{nomura2021}
+K.~Nomura, K.~Fukushima, T.~Matsumura, and S.~Asai.
+\newblock {Burn-through prediction and weld depth estimation by deep learning
+  model monitoring the molten pool in gas metal arc welding with gap
+  fluctuation}.
+\newblock {\em Journal of Manufacturing Processes}, 2021.
+\newblock doi: 10.1016/j.jmapro.2020.10.019.
+
+\bibitem{shi2024}
+C.~Shi, L.~Wang, C.~Zhu, T.~Han, X.~Zhang, D.~Wang, and C.~Zhang.
+\newblock {Welding Defect Monitoring Based on Multi-Scale Feature Fusion of
+  Molten Pool Videos}.
+\newblock {\em Sensors}, 24(20):6561, 2024.
+\newblock doi: 10.3390/s24206561.
+
+\bibitem{bestard2018}
+G.~A. Bestard, R.~C. Sampaio, J.~A.~R. Vargas, and S.~C.~A. Alfaro.
+\newblock {Sensor Fusion to Estimate the Depth and Width of the Weld Bead in
+  Real Time in GMAW Processes}.
+\newblock {\em Sensors}, 18(4):962, 2018.
+\newblock doi: 10.3390/s18040962.
+
+\bibitem{baltrusaitis2019}
+T.~Baltru{\v{s}}aitis, C.~Ahuja, and L.-P. Morency.
+\newblock {Multimodal Machine Learning: A Survey and Taxonomy}.
+\newblock {\em IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  41(2):423--443, 2019.
+\newblock doi: 10.1109/TPAMI.2018.2798607.
+
+\bibitem{zhao2026}
+X.~Zhao, Y.~She, G.~Mattera, L.~Hu, Z.~Sun, Y.~Li, and X.~Yu.
+\newblock {MBGN: multimodal BiFPN gate network for in-process GMAW defect
+  detection}.
+\newblock {\em Mechanical Systems and Signal Processing}, 258:114696, 2026.
+\newblock doi: 10.1016/j.ymssp.2026.114696.
+
+\bibitem{aucott2017}
+L.~Aucott, D.~Huang, H.~B. Dong, S.~W. Wen, J.~A. Marsden, A.~Rack, and
+  A.~C.~F. Cocks.
+\newblock {Initiation and growth kinetics of solidification cracking during
+  welding of steel}.
+\newblock {\em Scientific Reports}, 7:40255, 2017.
+\newblock doi: 10.1038/srep40255.
+
+\bibitem{yu2025}
+R.~Yu, T.~Zhang, Y.~Huang, and K.~Wang.
+\newblock {Monitoring of gas metal arc welding process using optical
+  temperature measurement and neural network modelling}.
+\newblock {\em Measurement}, page 116934, 2025.
+\newblock doi: 10.1016/j.measurement.2025.116934.
+
+\bibitem{jeong2026}
+G.-H. Jeong, S.-H. Ahn, I.~Song, Y.~T. Cho, and D.-W. Cho.
+\newblock {Influence of base metal geometry on heat dissipation, molten pool
+  dynamics, and solidification behavior in GMAW bead formation}.
+\newblock {\em International Communications in Heat and Mass Transfer}, 2026.
+\newblock doi: 10.1016/j.icheatmasstransfer.2026.112437.
+
+\bibitem{petrich2021}
+J.~Petrich, Z.~Snow, D.~Corbin, and E.~W. Reutzel.
+\newblock {Multi-modal sensor fusion with machine learning for data-driven
+  process monitoring for additive manufacturing}.
+\newblock {\em Additive Manufacturing}, 48:102364, 2021.
+\newblock doi: 10.1016/j.addma.2021.102364.
+
+\bibitem{shevchik2020}
+S.~A. Shevchik, T.~Le-Quang, B.~Meylan, F.~Vakili-Farahani, M.~P. Olbinado,
+  A.~Rack, G.~Masinelli, C.~Leinenbach, and K.~Wasmer.
+\newblock {Supervised deep learning for real-time quality monitoring of laser
+  welding with X-ray radiographic guidance}.
+\newblock {\em Scientific Reports}, 10:3389, 2020.
+\newblock doi: 10.1038/s41598-020-60294-x.
+
+\end{thebibliography}
