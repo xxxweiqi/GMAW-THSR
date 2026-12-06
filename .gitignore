@@ -6,6 +6,24 @@ __pycache__/
 *.fls
 *.fdb_latexmk
 *.synctex.gz
-/初稿.log
-/初稿.out
-/初稿.toc
+/paper_writing/*.log
+/paper_writing/*.out
+/paper_writing/*.toc
+/paper_writing/*.blg
+/paper_writing/*.xdv
+/data/
+/github_sync_20261206/
+
+# Local industrial source inventories, frame exports and image extracts.
+/data_inventory/file_inventory.csv
+/data_inventory/candidate_supervised_keys.csv
+/data_inventory/evidence.json
+/data_inventory/figures/pool_sequence.png
+/data_inventory/figures/rt_boxes.png
+/data_inventory/milestone_20261205/trace_LC*.png
+/data_inventory/milestone_20261205/delivery_v1/trace_LC*.png
+/data_inventory/milestone_20261205/delivery_v1/rt_pair_*.png
+/data_inventory/milestone_20261205/raw_index_v2/frame_labels.csv
+/data_inventory/milestone_20261205/raw_index_v2/image_feature_manifest.csv
+/data_inventory/milestone_20261205/raw_index_v2/rt_observations.csv
+/data_inventory/milestone_20261205/raw_index_v2/image_only_v1/image_features.npz

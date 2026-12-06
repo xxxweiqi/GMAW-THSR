@@ -10,7 +10,7 @@
 
 | 数据 | 路径 |
 | --- | --- |
-| 真实工业数据根目录 | |
+| 真实工业数据 | 本机原始档案与仓库根目录下的 `data/`，路径由运行脚本指定 |
 | 合成演示数据与样本清单 | `dataset_demo/`、`dataset_demo/manifest.csv` |
 | 数据导入格式与表头模板 | `docs/data_contract.md`、`templates/data/` |
 
@@ -32,5 +32,7 @@
 
 | 用途 | 路径 |
 | --- | --- |
-| 论文源文件 | `初稿.tex` |
-| 论文模板路径 | |
+| 论文源文件 | `paper_writing/draft_01.tex` |
+| 论文模板 | `paper_writing/paper_template.tex` |
+
+月度安排见 [research-plan-xueweiqi.md](research-plan-xueweiqi.md)。2026 年 12 月 5 日节点见[交付清单](data_inventory/milestone_20261205/delivery_v1/交付清单.md)。
