@@ -1,6 +1,11 @@
 # 熔池与电弧裁剪
 
-双击项目根目录的 **Crop_ROI.cmd** 会按顺序筛选和复制图像、恢复人工框、训练单类别 YOLOv8n 检测器，并执行批量检测、外扩与裁剪。它只读 F 盘，不覆盖旧裁剪图，不启动下游缺陷分类训练。只想复制时可运行 **Stage_ROI.cmd**，复制完成后再运行 Crop_ROI.cmd 会复用本地副本。
+在项目根目录依次执行以下命令。第一步筛选并复制原图，第二步恢复人工框、训练单类别 YOLOv8n 检测器，并完成检测框外扩与裁剪。第一步成功后再执行第二步。已有本地副本可以复用。两步都不会启动下游缺陷分类训练。
+
+```powershell
+python -B -u mbgn_real/stage_roi.py
+python -B -u mbgn_real/roi_crop.py
+```
 
 ## 清单和分组
 
@@ -37,8 +42,8 @@
 确认使用某次结果后，可在项目根目录的 PowerShell 执行以下命令，将 run_日期_时间 换为对应文件夹名。
 
 ```powershell
-.\Check_MBGN.cmd --crops ".\data\roi_v1\run_日期_时间\weld_cut_img"
-.\Run_MBGN.cmd --crops ".\data\roi_v1\run_日期_时间\weld_cut_img"
+python -B -u mbgn_real/run.py --audit --crops ".\data\roi_v1\run_日期_时间\weld_cut_img"
+python -B -u mbgn_real/run.py --crops ".\data\roi_v1\run_日期_时间\weld_cut_img"
 ```
 
 未加 --crops 时，原入口仍检查 F 盘原有的 weld_cut_img 文件夹。

@@ -10,7 +10,7 @@
 |验证|238|189|427|
 |测试|207|163|370|
 
-Train_Thermal_V2.cmd 默认使用混合划分，运行目录在 data/thermal_v2/mixed_42 下。若要复现整缝留出对照，可在命令行加 --weld-split。旧清单继续用于缓存的来源校验。重新生成混合划分按顺序运行 mixed_split.py、verify_mixed.py、view_v2.py --mixed、mixed_report.py，使用准备 V2 时的 Python 环境。
+[训练入口](offline_train.py)默认使用混合划分，运行目录在 data/thermal_v2/mixed_42 下。若要复现整缝留出对照，可在命令行加 --weld-split。旧清单继续用于缓存的来源校验。重新生成混合划分按顺序运行 mixed_split.py、verify_mixed.py、view_v2.py --mixed、mixed_report.py，使用准备 V2 时的 Python 环境。
 
 混合划分有 25 张验证帧、28 张测试帧与训练帧共享部分 100 ms 短窗采样点。热历史也可能共享更早的记录。只用训练帧拟合标准化参数。同缝抽帧成绩和新焊缝泛化成绩应分开报告。
 
@@ -29,6 +29,6 @@ Train_Thermal_V2.cmd 默认使用混合划分，运行目录在 data/thermal_v2/
 
 ## 数据状态与运行
 
-已保存原图与裁剪后，使用根目录 [Resume_Thermal_V2.cmd](../../Resume_Thermal_V2.cmd) 校验源文件、计算缺失焊缝的波形和热历史。需连接 F 盘。每缝保存校验摘要，已通过的跳过。参见 data/thermal_v2/resume.log。全量重建使用 [Prepare_Thermal_V2.cmd](../../Prepare_Thermal_V2.cmd)。数据准备脚本不会训练。
+已保存原图与裁剪后，在项目根目录执行 `python -B -u mbgn_real/thermal_v2/finish_signals.py`，以校验源文件、计算缺失焊缝的波形和热历史。需连接 F 盘。每缝保存校验摘要，已通过的跳过。参见 data/thermal_v2/resume.log。全量重建使用 `python -B -u mbgn_real/thermal_v2/stage_v2.py`。数据准备脚本不会训练。
 
-训练入口为根目录 Train_Thermal_V2.cmd，要求 data/thermal_v2/stage.json 的 phase 为 ready，且清单、缓存和文件摘要一致。V2 独立保存结果。V1 和 V2 样本集与图像处理均有变化，二者指标差异不能单独归因为某一项修改。
+在项目根目录执行 `python -I -S -X utf8 -B -u mbgn_real/thermal_v2/offline_train.py` 启动训练。要求 data/thermal_v2/stage.json 的 phase 为 ready，且清单、缓存和文件摘要一致。V2 独立保存结果。V1 和 V2 样本集与图像处理均有变化，二者指标差异不能单独归因为某一项修改。

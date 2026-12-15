@@ -35,6 +35,13 @@ M2 的 AP 在三个种子下均高于 M1。移除与训练短窗重叠的 28 个
 
 在 `paper_writing` 中使用 XeLaTeX 和 BibTeX，可执行 `latexmk -xelatex draft_02.tex`。单独编译时保留 `draft_02.bib` 和 `fig&table` 相对路径。编译论文无需训练数据。
 
-[数据准备说明](mbgn_real/thermal_v2/README.md)及[绘图说明](data_inventory/figures/Thermal_MBGN_V2/README.md)中部分路径指向本机档案。重新训练或从逐帧数据重绘需要原始工业记录、数据索引、预处理缓存及相应权重。在具备这些文件的 Windows 实验环境中，使用 `Prepare_Thermal_V2.cmd` 和 `Train_Thermal_V2.cmd`。正式实验归档标识为 `mixed_42/run_602800d60a8f64ea_1eeda668_imagenet`。
+[数据准备说明](mbgn_real/thermal_v2/README.md)及[绘图说明](data_inventory/figures/Thermal_MBGN_V2/README.md)中部分路径指向本机档案。重新训练或从逐帧数据重绘需要原始工业记录、数据索引、预处理缓存及相应权重。在具备这些文件的 Windows 实验环境中，激活训练所用的 Python 环境，在项目根目录依次执行以下命令。
+
+```powershell
+python -B -u mbgn_real/thermal_v2/stage_v2.py
+python -I -S -X utf8 -B -u mbgn_real/thermal_v2/offline_train.py
+```
+
+正式实验归档标识为 `mixed_42/run_602800d60a8f64ea_1eeda668_imagenet`。
 
 仓库收录论文中的示例图与统计结果。原始数据目录、单帧标签和预测清单、波形采样表、模型权重及缓存保留在本地。早期研究包中的合成演示结果与本次真实数据实验分开管理。
