@@ -1,0 +1,174 @@
+{
+  "group": "M0",
+  "seed": 17,
+  "mode": "none",
+  "pos_weight": 1.2621527910232544,
+  "normalization": {
+    "history": {
+      "mean": [
+        0.9183146357536316,
+        0.9183253049850464,
+        0.918379545211792,
+        0.9184024333953857
+      ],
+      "std": [
+        0.03793371841311455,
+        0.03712248429656029,
+        0.03688571974635124,
+        0.03677672520279884
+      ]
+    },
+    "short_power": {
+      "mean": [
+        0.9182567596435547,
+        0.9173657894134521,
+        0.9186726212501526,
+        0.9178458452224731
+      ],
+      "std": [
+        0.05756435915827751,
+        0.058563232421875,
+        0.05741550773382187,
+        0.058958739042282104
+      ]
+    },
+    "box": {
+      "mean": [
+        0.9184024930000305,
+        0.9181656837463379,
+        0.9183531403541565,
+        0.9184110164642334
+      ],
+      "std": [
+        0.039849378168582916,
+        0.037660688161849976,
+        0.037124570459127426,
+        0.03683573007583618
+      ]
+    }
+  },
+  "zeroed_tau": null,
+  "trainable": 13074758,
+  "total": 13757830,
+  "protocol": {
+    "jobs": [
+      [
+        "M2",
+        42
+      ],
+      [
+        "M0",
+        42
+      ],
+      [
+        "M1",
+        42
+      ],
+      [
+        "M2",
+        17
+      ],
+      [
+        "M0",
+        17
+      ],
+      [
+        "M1",
+        17
+      ],
+      [
+        "M2",
+        73
+      ],
+      [
+        "M0",
+        73
+      ],
+      [
+        "M1",
+        73
+      ]
+    ],
+    "batch": 16,
+    "max_epochs": 40,
+    "min_epochs": 12,
+    "patience": 8,
+    "amp": true,
+    "weights": "imagenet",
+    "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+    "code_digest": "1eeda6687bb660a0a42056ea6eb634e1bb9b3530a40f88982121e40a44ad9ee9",
+    "files": {
+      "runner_v2.py": "f69776dc04ea9b78377e9c4ed0ef998e8899ecf8933d0df6b966b76c42babe83",
+      "engine_v2.py": "b64b8ad5d0224724a44ce5ad779f8490adfc60486d6c4cc4de3b4ce6a58dc5bf",
+      "plan_v2.py": "80adddee718f61c035a5423e7134e4ae2015e6136488ef8dee38f13886099e00",
+      "crops_v2.py": "0b9e3f8ceba9b732676245146cbd3a8f0fc974a553794d4d94f2882681d9759d",
+      "stage_v2.py": "3809f77e4c2f887150d557f6ed4b711cb6649d39f90257b5fdf76b043ad964c8",
+      "mixed_split.py": "214190a8b7e9d64addc7d14ca113f622eda826586e927b9c3882e2bc640c11c6",
+      "engine.py": "41ed201b8dd3a086b382e7a854e31418293656d88bbe5bcc2690a6a3fc9dc94a",
+      "model.py": "bf3e5c8686039b15d4846de689b68e5ba79e4d08fce37422b5083b709aa9d869",
+      "inputs.py": "971a248ddcd6cac0bc0b5955cb4acfaa20ee6bc0a3b04096d79f4d8ff79beed5",
+      "prepare.py": "82ae68e8fae2760c8b0d97f44e44f97e1a6eacc23021f799bf2a51cc30154b6b",
+      "manifest": "47f77bb6067b2a5ff528620fcabc5a962b143d95e5e3e2aae85524b4645412f8"
+    },
+    "data_hash": "47f77bb6067b2a5ff528620fcabc5a962b143d95e5e3e2aae85524b4645412f8",
+    "clock": "frozen normalized duration",
+    "model": "ThermalMBGN-rect",
+    "mixed": true,
+    "split_policy": "pooled frames, stratified by binary label",
+    "split_seed": 42,
+    "split_date": "2026-12-15",
+    "split_counts": {
+      "train": {
+        "n": 1303,
+        "Normal": 727,
+        "Undercut": 576,
+        "welds": 15,
+        "low_score": 269
+      },
+      "val": {
+        "n": 427,
+        "Normal": 238,
+        "Undercut": 189,
+        "welds": 15,
+        "low_score": 61,
+        "shared_100ms": 25,
+        "within_1500ms": 233,
+        "median_nearest_ms": 636.47
+      },
+      "test": {
+        "n": 370,
+        "Normal": 207,
+        "Undercut": 163,
+        "welds": 15,
+        "low_score": 61,
+        "shared_100ms": 28,
+        "within_1500ms": 208,
+        "median_nearest_ms": 649.41
+      }
+    },
+    "crop": "native +/- 50 px clipped",
+    "resize": "long side 224 px, preserve ratio, no padding",
+    "sampling_hz": 100000,
+    "window_ms": 100,
+    "taus_s": [
+      0.15,
+      0.35,
+      0.75,
+      1.5
+    ],
+    "temporal_overlap": true,
+    "heat_overlaps_own_short_window": false,
+    "shared_welds_across_splits": true,
+    "task": "Normal/Undercut",
+    "alignment": false,
+    "auxiliary": false,
+    "optimizer": "AdamW",
+    "weight_decay": 0.001,
+    "lr_head": 0.0002,
+    "lr_vision": 3e-05,
+    "schedule": "3 epoch warmup, cosine to 10%",
+    "loss": "train class ratio weighted BCE",
+    "torch": "1.10.1",
+    "device": "cuda"
+  }
+}

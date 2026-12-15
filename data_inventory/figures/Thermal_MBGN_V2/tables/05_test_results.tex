@@ -1,0 +1,17 @@
+% Insert in a LaTeX document. No extra packages are required.
+\begin{table*}[t]
+\centering\small
+\caption{Frame classification on the mixed-weld test set. The scores are means $\pm$ sample standard deviations across three training seeds on one fixed split. Within-weld AUROC uses positive--negative pair counts as weights.}
+\label{tab:thermal_mixed_v2}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\hline
+Model & Params (M) & AP & Within-weld AUROC & AUROC & Macro-F1 & Accuracy \\
+\hline
+M0 & 13.758 & $0.637\pm0.020$ & $0.619\pm0.032$ & $0.733\pm0.001$ & $0.669\pm0.023$ & $0.669\pm0.022$ \\
+M1 & 13.775 & $0.634\pm0.045$ & $0.614\pm0.029$ & $0.735\pm0.025$ & $0.675\pm0.013$ & $0.679\pm0.009$ \\
+M2 & 13.775 & $0.660\pm0.036$ & $0.634\pm0.010$ & $0.737\pm0.018$ & $0.679\pm0.022$ & $0.680\pm0.023$ \\
+\hline
+\end{tabular}
+\par\smallskip\footnotesize M0 has no additional gate condition. M1 uses four short-window power means. M2 uses four exponentially weighted power histories.
+\end{table*}

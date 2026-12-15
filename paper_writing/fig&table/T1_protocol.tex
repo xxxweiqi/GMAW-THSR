@@ -1,0 +1,21 @@
+\begin{table}[!htbp]
+\centering\small
+\caption{Fixed data split and optimization protocol for all three variants. The split seed determines sample membership independently of the training seeds.}
+\label{tab:protocol}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.27\linewidth}X@{}}
+\toprule
+Setting & Specification \\
+\midrule
+Training & 1,303 frames, 727 normal and 576 undercut \\
+Validation & 427 frames, 238 normal and 189 undercut \\
+Testing & 370 frames, 207 normal and 163 undercut \\
+Inputs & One native crop, two electrical channels with 10,000 samples each \\
+Image initialization & ImageNet weights for ResNet-18, stem and stages 1--2 frozen \\
+Optimizer & AdamW with weight decay $10^{-3}$, mini-batch size 16 \\
+Peak learning rates & $3\times10^{-5}$ for trainable visual layers and $2\times10^{-4}$ for all other layers \\
+Schedule & Three-epoch linear warm-up, then cosine decay toward 10\% of peak at epoch 40 \\
+Stopping rule & Minimum 12 epochs, maximum 40, patience eight epochs \\
+Implementation & PyTorch 1.10.1 with CUDA and automatic mixed precision \\
+\bottomrule
+\end{tabularx}
+\end{table}

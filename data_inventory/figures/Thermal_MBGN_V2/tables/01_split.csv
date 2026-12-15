@@ -1,0 +1,4 @@
+﻿split,Normal,Undercut,n,undercut_fraction,low_roi_score
+train,727,576,1303,0.442056792,269
+val,238,189,427,0.4426229508,61
+test,207,163,370,0.4405405405,61

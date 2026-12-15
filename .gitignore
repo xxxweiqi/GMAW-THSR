@@ -27,3 +27,13 @@ __pycache__/
 /data_inventory/milestone_20261205/raw_index_v2/image_feature_manifest.csv
 /data_inventory/milestone_20261205/raw_index_v2/rt_observations.csv
 /data_inventory/milestone_20261205/raw_index_v2/image_only_v1/image_features.npz
+
+# Local V2 records and manuscript build files
+/paper_writing/build_*/
+/paper_writing/*.bbl
+/data_inventory/figures/Thermal_MBGN_V2/preview/
+/data_inventory/figures/Thermal_MBGN_V2/tables/02_examples.csv
+/data_inventory/figures/Thermal_MBGN_V2/tables/02_waveforms.csv
+/data_inventory/figures/Thermal_MBGN_V2/tables/06_predictions.csv
+/data_inventory/figures/Thermal_MBGN_V2/tables/08_temporal_distance.csv
+/data_inventory/figures/Thermal_MBGN_V2/tables/09_training_power.csv

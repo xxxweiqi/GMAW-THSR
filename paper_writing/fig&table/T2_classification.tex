@@ -1,0 +1,16 @@
+\begin{table}[!htbp]
+\centering\small
+\caption{Classification at validation-selected thresholds on the 370 test frames. Entries give means $\pm$ sample standard deviations across three seeds.}
+\label{tab:class}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+Model & Accuracy & Macro-F1 & Precision & Recall & FPR \\
+\midrule
+M0 & $0.669\pm0.022$ & $0.669\pm0.023$ & $0.595\pm0.024$ & $0.787\pm0.022$ & $0.424\pm0.052$ \\
+M1 & $0.679\pm0.009$ & $0.675\pm0.013$ & $0.626\pm0.015$ & $0.685\pm0.120$ & $0.325\pm0.078$ \\
+M2 & $0.680\pm0.023$ & $0.679\pm0.022$ & $0.618\pm0.034$ & $0.730\pm0.034$ & $0.359\pm0.068$ \\
+\bottomrule
+\end{tabular*}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Precision and recall refer to undercut. FPR is the fraction of normal frames classified as undercut.\end{minipage}
+\end{table}

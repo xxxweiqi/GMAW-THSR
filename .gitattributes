@@ -1,2 +1,10 @@
 # The release manifest verifies file bytes, including original line endings.
 GMAW_Physics_Event_Research_Pack_v1/** -text
+
+# Source hashes in the archived V2 protocol include original line endings.
+mbgn_real/**/*.py -text
+mbgn_real/*.py -text
+*.cmd -text
+*.pdf binary
+*.png binary
+*.zip binary

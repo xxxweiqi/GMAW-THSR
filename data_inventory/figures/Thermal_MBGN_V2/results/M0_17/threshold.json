@@ -1,0 +1,21 @@
+{
+  "split": "val",
+  "rule": "maximum validation macro F1; tie closest to 0.5",
+  "threshold": 0.7744961977005005,
+  "epoch": 4,
+  "validation": {
+    "macro_f1": 0.704553441989193,
+    "ap": 0.67194780840868,
+    "auc": 0.7588479836378995,
+    "accuracy": 0.7049180327868853,
+    "precision": 0.6412556053811659,
+    "recall": 0.7566137566137566,
+    "cm": [
+      158,
+      80,
+      46,
+      143
+    ]
+  },
+  "frozen_at": "2026-12-15T00:46:43"
+}

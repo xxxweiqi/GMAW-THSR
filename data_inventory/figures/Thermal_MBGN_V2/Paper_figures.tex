@@ -1,0 +1,77 @@
+% Compile from the Thermal_MBGN_V2 directory with pdflatex Paper_figures.tex
+\documentclass[10pt,a4paper]{article}
+\usepackage[paperwidth=210mm,paperheight=209mm,margin=13mm]{geometry}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdftitle={Thermal-MBGN V2 | Figures and table}}
+\setlength{\parindent}{0pt}
+\setlength{\footskip}{8mm}
+\begin{document}
+\begin{figure*}[p]
+\centering
+\includegraphics[width=\textwidth]{EN/01_dataset.pdf}
+\caption{\textbf{Frame selection and class composition.} The candidate list contained 2,166 frames. Filtering retained 1,172 normal and 928 undercut frames from 15 welds. A label-stratified random split assigned 1,303 frames to training, 427 to validation and 370 to testing. Every weld is represented in all three sets. The stacked bars in panel (c) show proportions, with counts printed inside.}
+\label{fig:thermal_01_dataset}
+\end{figure*}
+\clearpage
+\begin{figure*}[p]
+\centering
+\includegraphics[width=\textwidth]{EN/02_inputs.pdf}
+\caption{\textbf{Paired inputs from one weld.} For each class, we selected the middle frame in chronological order among training examples from weld LC0250125018. Boxes show the detected region and its 50-pixel expansion in the source image. Each electrical channel contains 10,000 samples at 100 kHz. Zero denotes the estimated frame time obtained by linear scaling of the camera time span to the signal duration. The power estimates use data preceding the short window.}
+\label{fig:thermal_02_inputs}
+\end{figure*}
+\clearpage
+\begin{figure*}[p]
+\centering
+\includegraphics[width=\textwidth]{EN/03_architecture.pdf}
+\caption{\textbf{Thermal-MBGN for frame classification.} Two projected signal tokens query the visual features from stages 3 and 4 of ResNet-18. The model combines a two-scale fusion vector with the average gated signal representation. M0 omits the conditioning branch. M1 supplies four consecutive 25 ms power averages from the short window. M2 uses four exponential power histories evaluated at the start of that window. M1 and M2 have identical parameter counts.}
+\label{fig:thermal_03_architecture}
+\end{figure*}
+\clearpage
+\begin{figure*}[p]
+\centering
+\includegraphics[width=\textwidth]{EN/04_learning.pdf}
+\caption{\textbf{Learning curves and checkpoint selection.} Each line represents a training seed on the same split. Symbols mark the lowest weighted validation loss. The selected checkpoints span epochs 3--5. Training stopped at epoch 12 or 13 under a minimum of 12 epochs and a patience of eight. Validation average precision (AP) is shown for comparison.}
+\label{fig:thermal_04_learning}
+\end{figure*}
+\clearpage
+\begin{figure*}[p]
+\centering
+\includegraphics[width=\textwidth]{EN/05_comparison.pdf}
+\caption{\textbf{Test performance and paired differences.} Error bars denote sample standard deviations over three training seeds. AP treats undercut as positive. Within-weld AUROC weights each eligible weld by its number of positive--negative pairs. The lower panel compares runs with the same seed. M2 improved AP over M1 for all three seeds. The direction of the Macro-F1 difference varied by seed.}
+\label{fig:thermal_05_comparison}
+\end{figure*}
+\clearpage
+\begin{figure*}[p]
+\centering
+\includegraphics[width=\textwidth]{EN/06_diagnostics.pdf}
+\caption{\textbf{Threshold-dependent and ranking performance.} The first two rows show receiver operating characteristic and precision--recall curves. Each marker uses the threshold maximizing validation Macro-F1 for that run. The horizontal reference is the test prevalence (163/370). Confusion matrices report class-conditional percentages averaged across the three runs per model.}
+\label{fig:thermal_06_diagnostics}
+\end{figure*}
+\clearpage
+\begin{figure*}[p]
+\centering
+\includegraphics[width=\textwidth]{EN/07_by_weld.pdf}
+\caption{\textbf{Test performance of M2 by weld.} Counts refer to test frames. Points and horizontal ranges show the mean and full range of AUROC over three seeds. Recall and false positive rate (FPR) use the threshold selected for each run. Three welds have no positive test frames. Their AUROC and recall are undefined. This split evaluates frames from welds observed during training.}
+\label{fig:thermal_07_by_weld}
+\end{figure*}
+\clearpage
+\begin{figure*}[p]
+\centering
+\includegraphics[width=\textwidth]{EN/08_overlap.pdf}
+\caption{\textbf{Sensitivity to temporal proximity.} The time gap is the absolute difference between the end of each test window and the nearest training window end on the same weld. Removing the 28 overlapping windows removes only positive frames. Panel (b) reuses all trained models and thresholds. Class prevalence also changes, limiting attribution of the score changes to overlap alone.}
+\label{fig:thermal_08_overlap}
+\end{figure*}
+\clearpage
+\begin{figure*}[p]
+\centering
+\includegraphics[width=\textwidth]{EN/09_thermal.pdf}
+\caption{\textbf{Correlation of the four historical power channels.} Pearson correlations use training frames before and after subtracting the corresponding weld mean from each channel. Panel (c) reports one minus the ratio of within-weld to total sums of squares. Between-weld differences account for 87.3--91.9\% of the variation. The power channels are proxies for thermal history. No temperatures were measured for this analysis.}
+\label{fig:thermal_09_thermal}
+\end{figure*}
+\clearpage
+\input{tables/05_test_results.tex}
+\input{tables/05_runs.tex}
+\end{document}

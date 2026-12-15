@@ -1,0 +1,44 @@
+\begin{table*}[t]
+\centering\small
+\caption{Training runs and test metrics. The selected epoch minimizes validation loss. The threshold maximizes validation Macro-F1 at that checkpoint.}
+\label{tab:thermal_run_details}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrrrrrr}
+\hline
+Model & Seed & Epochs & Selected & Threshold & AP & AUROC & Macro-F1 & Precision & Recall \\
+\hline
+M0 & 42 & 12 & 4 & 0.4974 & 0.6539 & 0.7323 & 0.6730 & 0.6010 & 0.7669 \\
+M0 & 17 & 12 & 4 & 0.7745 & 0.6153 & 0.7332 & 0.6892 & 0.6154 & 0.7853 \\
+M0 & 73 & 12 & 3 & 0.4318 & 0.6403 & 0.7322 & 0.6443 & 0.5690 & 0.8098 \\
+\hline
+M1 & 42 & 12 & 3 & 0.5699 & 0.5867 & 0.7102 & 0.6636 & 0.6323 & 0.6012 \\
+M1 & 17 & 13 & 5 & 0.4531 & 0.6757 & 0.7594 & 0.6888 & 0.6091 & 0.8221 \\
+M1 & 73 & 12 & 3 & 0.6837 & 0.6396 & 0.7357 & 0.6735 & 0.6358 & 0.6319 \\
+\hline
+M2 & 42 & 12 & 4 & 0.5857 & 0.6360 & 0.7236 & 0.6805 & 0.6178 & 0.7239 \\
+M2 & 17 & 13 & 5 & 0.5701 & 0.7006 & 0.7571 & 0.7005 & 0.6514 & 0.6994 \\
+M2 & 73 & 12 & 3 & 0.4505 & 0.6421 & 0.7315 & 0.6566 & 0.5841 & 0.7669 \\
+\hline
+\end{tabular}
+\end{table*}
+\begin{table*}[t]
+\centering\small
+\caption{Training protocol shared by the three models.}
+\label{tab:thermal_settings}
+\begin{tabular}{lp{115mm}}
+\hline
+Setting & Value \\
+\hline
+Target & Frame-level classification with undercut as the positive class \\
+Split & Pooled frames stratified by class, split seed 42 \\
+Visual input & Native crop resized proportionally to a 224-pixel long side \\
+Electrical input & Two channels at 100 kHz over the preceding 100 ms \\
+Initialization & ImageNet weights for ResNet-18, frozen stem and first two stages \\
+Loss & Binary cross-entropy with positive weight $727/576$ \\
+Optimizer & AdamW, weight decay $10^{-3}$, batch size 16, mixed precision \\
+Peak learning rates & $3\times10^{-5}$ for trainable visual layers and $2\times10^{-4}$ elsewhere \\
+Schedule & Three warm-up epochs followed by cosine decay over the planned schedule \\
+Early stopping & Minimum 12 epochs, maximum 40 epochs, patience 8 epochs \\
+\hline
+\end{tabular}
+\end{table*}

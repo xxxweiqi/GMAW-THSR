@@ -1,0 +1,18 @@
+\begin{table}[!htbp]
+\centering\small
+\caption{Average precision and decomposition of test AUROC by weld membership of positive--negative pairs. All quantities are averaged over three seeds.}
+\label{tab:ranking}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+Model & AP & Pooled AUROC & Within-weld AUROC & Between-weld AUROC \\
+\midrule
+M0 & 0.6365 & 0.7326 & 0.6188 & 0.7416 \\
+M1 & 0.6340 & 0.7351 & 0.6142 & 0.7447 \\
+M2 & 0.6596 & 0.7374 & 0.6340 & 0.7456 \\
+\midrule
+M2 $-$ M1 & $+0.0256$ & $+0.0023$ & $+0.0198$ & $+0.0009$ \\
+\bottomrule
+\end{tabular*}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Within-weld comparisons account for 2,473 of 33,741 pairs. The remaining 31,268 pairs compare frames from different welds. Differences use unrounded scores.\end{minipage}
+\end{table}

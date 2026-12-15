@@ -1,0 +1,465 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="538.56pt" height="352.8pt" viewBox="0 0 538.56 352.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-15T12:21:24.054072</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 352.8 
+L 538.56 352.8 
+L 538.56 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="patch_2">
+   <path d="M 16.69536 313.88688 
+L 131.40864 313.88688 
+L 131.40864 303.3612 
+L 16.69536 303.3612 
+z
+" style="fill: #dfe7ec"/>
+  </g>
+  <g id="patch_3">
+   <path d="M 16.69536 313.88688 
+L 116.866605 313.88688 
+L 116.866605 303.3612 
+L 16.69536 303.3612 
+z
+" style="fill: #00776c"/>
+  </g>
+  <g id="patch_4">
+   <path d="M 145.4112 313.88688 
+L 260.12448 313.88688 
+L 260.12448 303.3612 
+L 145.4112 303.3612 
+z
+" style="fill: #dfe7ec"/>
+  </g>
+  <g id="patch_5">
+   <path d="M 145.4112 313.88688 
+L 249.494388 313.88688 
+L 249.494388 303.3612 
+L 145.4112 303.3612 
+z
+" style="fill: #00776c"/>
+  </g>
+  <g id="patch_6">
+   <path d="M 274.12704 313.88688 
+L 388.84032 313.88688 
+L 388.84032 303.3612 
+L 274.12704 303.3612 
+z
+" style="fill: #dfe7ec"/>
+  </g>
+  <g id="patch_7">
+   <path d="M 274.12704 313.88688 
+L 379.250734 313.88688 
+L 379.250734 303.3612 
+L 274.12704 303.3612 
+z
+" style="fill: #00776c"/>
+  </g>
+  <g id="patch_8">
+   <path d="M 402.84288 313.88688 
+L 517.55616 313.88688 
+L 517.55616 303.3612 
+L 402.84288 303.3612 
+z
+" style="fill: #dfe7ec"/>
+  </g>
+  <g id="patch_9">
+   <path d="M 402.84288 313.88688 
+L 508.243755 313.88688 
+L 508.243755 303.3612 
+L 402.84288 303.3612 
+z
+" style="fill: #00776c"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_10">
+    <path d="M 57.62592 201.93192 
+L 236.9664 201.93192 
+L 236.9664 75.94272 
+L 57.62592 75.94272 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g clip-path="url(#p32eb2d87a2)">
+    <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAAOUlEQVR4nDWKwQ3AIAzEnCNUqIMxBvvPQBWC8qh/lm3vXKmn4aOj3vCSs4P9BSahKhiQkHFQbVV+Ls3IC+43YJyYAAAAAElFTkSuQmCC" id="imagec20d21ca7a" transform="matrix(44.83512 0 0 31.4973 57.62592 75.94272)" style="image-rendering:crisp-edges;image-rendering:pixelated" width="4" height="4"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 7.4px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #445e71" x="80.04348" y="210.547295" transform="rotate(-0 80.04348 210.547295)">0.15</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 7.4px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #445e71" x="124.8786" y="210.547295" transform="rotate(-0 124.8786 210.547295)">0.35</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 7.4px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #445e71" x="169.71372" y="210.547295" transform="rotate(-0 169.71372 210.547295)">0.75</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 7.4px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #445e71" x="214.54884" y="210.547295" transform="rotate(-0 214.54884 210.547295)">1.50</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_5"/>
+     <g id="text_5">
+      <text style="font-size: 7.4px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: end; fill: #445e71" x="54.92592" y="94.649057" transform="rotate(-0 54.92592 94.649057)">0.15</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_6"/>
+     <g id="text_6">
+      <text style="font-size: 7.4px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: end; fill: #445e71" x="54.92592" y="126.146357" transform="rotate(-0 54.92592 126.146357)">0.35</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_7"/>
+     <g id="text_7">
+      <text style="font-size: 7.4px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: end; fill: #445e71" x="54.92592" y="157.643657" transform="rotate(-0 54.92592 157.643657)">0.75</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_8"/>
+     <g id="text_8">
+      <text style="font-size: 7.4px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: end; fill: #445e71" x="54.92592" y="189.140957" transform="rotate(-0 54.92592 189.140957)">1.50</text>
+     </g>
+    </g>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 8.5px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #ffffff" x="80.04348" y="94.03219" transform="rotate(-0 80.04348 94.03219)">1.000</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #ffffff" x="124.8786" y="94.03219" transform="rotate(-0 124.8786 94.03219)">0.992</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #ffffff" x="169.71372" y="94.03219" transform="rotate(-0 169.71372 94.03219)">0.983</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #ffffff" x="214.54884" y="94.03219" transform="rotate(-0 214.54884 94.03219)">0.977</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #ffffff" x="80.04348" y="125.52949" transform="rotate(-0 80.04348 125.52949)">0.992</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 8.5px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #ffffff" x="124.8786" y="125.52949" transform="rotate(-0 124.8786 125.52949)">1.000</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #ffffff" x="169.71372" y="125.52949" transform="rotate(-0 169.71372 125.52949)">0.998</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #ffffff" x="214.54884" y="125.52949" transform="rotate(-0 214.54884 125.52949)">0.995</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #ffffff" x="80.04348" y="157.02679" transform="rotate(-0 80.04348 157.02679)">0.983</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #ffffff" x="124.8786" y="157.02679" transform="rotate(-0 124.8786 157.02679)">0.998</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 8.5px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #ffffff" x="169.71372" y="157.02679" transform="rotate(-0 169.71372 157.02679)">1.000</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #ffffff" x="214.54884" y="157.02679" transform="rotate(-0 214.54884 157.02679)">0.999</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #ffffff" x="80.04348" y="188.52409" transform="rotate(-0 80.04348 188.52409)">0.977</text>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #ffffff" x="124.8786" y="188.52409" transform="rotate(-0 124.8786 188.52409)">0.995</text>
+   </g>
+   <g id="text_23">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #ffffff" x="169.71372" y="188.52409" transform="rotate(-0 169.71372 188.52409)">0.999</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 8.5px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #ffffff" x="214.54884" y="188.52409" transform="rotate(-0 214.54884 188.52409)">1.000</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_11">
+    <path d="M 316.67328 201.93192 
+L 496.01376 201.93192 
+L 496.01376 75.94272 
+L 316.67328 75.94272 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g clip-path="url(#p1a8df94b3c)">
+    <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAARUlEQVR4nGPgcov7r1BR/X/RtTP/H3/88J8RxHl17jEDuyAXA48UPwNTU1wgmPPz/TeG97dfMTA5SqtAZNiYGf79+ssAAAzwGmmD0rvtAAAAAElFTkSuQmCC" id="image7eaf3a2807" transform="matrix(44.83512 0 0 31.4973 316.67328 75.94272)" style="image-rendering:crisp-edges;image-rendering:pixelated" width="4" height="4"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_5">
+     <g id="line2d_9"/>
+     <g id="text_25">
+      <text style="font-size: 7.4px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #445e71" x="339.09084" y="210.547295" transform="rotate(-0 339.09084 210.547295)">0.15</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_10"/>
+     <g id="text_26">
+      <text style="font-size: 7.4px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #445e71" x="383.92596" y="210.547295" transform="rotate(-0 383.92596 210.547295)">0.35</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_11"/>
+     <g id="text_27">
+      <text style="font-size: 7.4px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #445e71" x="428.76108" y="210.547295" transform="rotate(-0 428.76108 210.547295)">0.75</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_12"/>
+     <g id="text_28">
+      <text style="font-size: 7.4px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #445e71" x="473.5962" y="210.547295" transform="rotate(-0 473.5962 210.547295)">1.50</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_5">
+     <g id="line2d_13"/>
+     <g id="text_29">
+      <text style="font-size: 7.4px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: end; fill: #445e71" x="313.97328" y="94.649057" transform="rotate(-0 313.97328 94.649057)">0.15</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_14"/>
+     <g id="text_30">
+      <text style="font-size: 7.4px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: end; fill: #445e71" x="313.97328" y="126.146357" transform="rotate(-0 313.97328 126.146357)">0.35</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_15"/>
+     <g id="text_31">
+      <text style="font-size: 7.4px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: end; fill: #445e71" x="313.97328" y="157.643657" transform="rotate(-0 313.97328 157.643657)">0.75</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_16"/>
+     <g id="text_32">
+      <text style="font-size: 7.4px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: end; fill: #445e71" x="313.97328" y="189.140957" transform="rotate(-0 313.97328 189.140957)">1.50</text>
+     </g>
+    </g>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 8.5px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #ffffff" x="339.09084" y="94.03219" transform="rotate(-0 339.09084 94.03219)">1.000</text>
+   </g>
+   <g id="text_34">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #ffffff" x="383.92596" y="94.03219" transform="rotate(-0 383.92596 94.03219)">0.941</text>
+   </g>
+   <g id="text_35">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #172f44" x="428.76108" y="94.03219" transform="rotate(-0 428.76108 94.03219)">0.860</text>
+   </g>
+   <g id="text_36">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #172f44" x="473.5962" y="94.03219" transform="rotate(-0 473.5962 94.03219)">0.808</text>
+   </g>
+   <g id="text_37">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #ffffff" x="339.09084" y="125.52949" transform="rotate(-0 339.09084 125.52949)">0.941</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 8.5px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #ffffff" x="383.92596" y="125.52949" transform="rotate(-0 383.92596 125.52949)">1.000</text>
+   </g>
+   <g id="text_39">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #ffffff" x="428.76108" y="125.52949" transform="rotate(-0 428.76108 125.52949)">0.979</text>
+   </g>
+   <g id="text_40">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #ffffff" x="473.5962" y="125.52949" transform="rotate(-0 473.5962 125.52949)">0.948</text>
+   </g>
+   <g id="text_41">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #172f44" x="339.09084" y="157.02679" transform="rotate(-0 339.09084 157.02679)">0.860</text>
+   </g>
+   <g id="text_42">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #ffffff" x="383.92596" y="157.02679" transform="rotate(-0 383.92596 157.02679)">0.979</text>
+   </g>
+   <g id="text_43">
+    <text style="font-size: 8.5px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #ffffff" x="428.76108" y="157.02679" transform="rotate(-0 428.76108 157.02679)">1.000</text>
+   </g>
+   <g id="text_44">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #ffffff" x="473.5962" y="157.02679" transform="rotate(-0 473.5962 157.02679)">0.992</text>
+   </g>
+   <g id="text_45">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #172f44" x="339.09084" y="188.52409" transform="rotate(-0 339.09084 188.52409)">0.808</text>
+   </g>
+   <g id="text_46">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #ffffff" x="383.92596" y="188.52409" transform="rotate(-0 383.92596 188.52409)">0.948</text>
+   </g>
+   <g id="text_47">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #ffffff" x="428.76108" y="188.52409" transform="rotate(-0 428.76108 188.52409)">0.992</text>
+   </g>
+   <g id="text_48">
+    <text style="font-size: 8.5px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #ffffff" x="473.5962" y="188.52409" transform="rotate(-0 473.5962 188.52409)">1.000</text>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g id="patch_12">
+    <path d="M 285.97536 236.06064 
+L 492.24384 236.06064 
+L 492.24384 227.76768 
+L 285.97536 227.76768 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_5">
+    <g id="xtick_9">
+     <g id="line2d_17">
+      <defs>
+       <path id="m7770eadb50" d="M 0 0 
+L 0 2 
+" style="stroke: #445e71; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m7770eadb50" x="285.97536" y="236.06064" style="fill: #445e71; stroke: #445e71; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_49">
+      <text style="font-size: 7.4px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #445e71" x="285.97536" y="244.976015" transform="rotate(-0 285.97536 244.976015)">0.80</text>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#m7770eadb50" x="337.54248" y="236.06064" style="fill: #445e71; stroke: #445e71; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_50">
+      <text style="font-size: 7.4px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #445e71" x="337.54248" y="244.976015" transform="rotate(-0 337.54248 244.976015)">0.85</text>
+     </g>
+    </g>
+    <g id="xtick_11">
+     <g id="line2d_19">
+      <g>
+       <use xlink:href="#m7770eadb50" x="389.1096" y="236.06064" style="fill: #445e71; stroke: #445e71; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_51">
+      <text style="font-size: 7.4px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #445e71" x="389.1096" y="244.976015" transform="rotate(-0 389.1096 244.976015)">0.90</text>
+     </g>
+    </g>
+    <g id="xtick_12">
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#m7770eadb50" x="440.67672" y="236.06064" style="fill: #445e71; stroke: #445e71; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_52">
+      <text style="font-size: 7.4px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #445e71" x="440.67672" y="244.976015" transform="rotate(-0 440.67672 244.976015)">0.95</text>
+     </g>
+    </g>
+    <g id="xtick_13">
+     <g id="line2d_21">
+      <g>
+       <use xlink:href="#m7770eadb50" x="492.24384" y="236.06064" style="fill: #445e71; stroke: #445e71; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_53">
+      <text style="font-size: 7.4px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: middle; fill: #445e71" x="492.24384" y="244.976015" transform="rotate(-0 492.24384 244.976015)">1.00</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_6"/>
+   <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAABrcAAABFCAYAAADggb3OAAADjklEQVR4nO3ZwU7DMBBFUcP//ypLWDaIJRIekdEo5JVztpGnlhsXofvy9v5xrI1jbR+t45hbU60rlqyjGNhZV64ZP4vq087vo3O21bpyzfB3Uq+Znje89+n3vfs9tt73e9zVFXxXO/t43rvaOYv/d1dX8F29/9/V7mf9/OxRnUXx7LHbe3uevf/uDOfOr7uuP29uD+l77+xjeu/TZ1utm/8e1y323pu3XTL+Ps2fxXPu/S5/m/bztkvs/dthFOdUP9wd7uoolzVmzs9rnEU9sPNo/2Hl+96YVz5q7v2yefuH0+9Ffe69u7DbR3dc8Y/Tfknrvahez7vMe8LfkmIf03d//rekmnlcePfPzytntu/+Nb8lX1ojL5zX+n0q1rye2BYAAAAAAAD8KXELAAAAAACAGOIWAAAAAAAAMcQtAAAAAAAAYohbAAAAAAAAxBC3AAAAAAAAiCFuAQAAAAAAEEPcAgAAAAAAIIa4BQAAAAAAQAxxCwAAAAAAgBjiFgAAAAAAADHELQAAAAAAAGKIWwAAAAAAAMQQtwAAAAAAAIghbgEAAAAAABBD3AIAAAAAACCGuAUAAAAAAEAMcQsAAAAAAIAY4hYAAAAAAAAxxC0AAAAAAABiiFsAAAAAAADEELcAAAAAAACIIW4BAAAAAAAQQ9wCAAAAAAAghrgFAAAAAABADHELAAAAAACAGOIWAAAAAAAAMcQtAAAAAAAAYohbAAAAAAAAxBC3AAAAAAAAiCFuAQAAAAAAEEPcAgAAAAAAIIa4BQAAAAAAQAxxCwAAAAAAgBjiFgAAAAAAADHELQAAAAAAAGKIWwAAAAAAAMQQtwAAAAAAAIghbgEAAAAAABBD3AIAAAAAACCGuAUAAAAAAEAMcQsAAAAAAIAY4hYAAAAAAAAxxC0AAAAAAABiiFsAAAAAAADEELcAAAAAAACIIW4BAAAAAAAQQ9wCAAAAAAAghrgFAAAAAABADHELAAAAAACAGOIWAAAAAAAAMcQtAAAAAAAAYohbAAAAAAAAxBC3AAAAAAAAiCFuAQAAAAAAEEPcAgAAAAAAIIa4BQAAAAAAQAxxCwAAAAAAgBjiFgAAAAAAADHELQAAAAAAAGKIWwAAAAAAAMQQtwAAAAAAAIghbgEAAAAAABBD3AIAAAAAACCGuAUAAAAAAEAMcQsAAAAAAIAY4hYAAAAAAAAxxC0AAAAAAABWik93YQlVugmsPwAAAABJRU5ErkJggg==" id="imageae04e2de20" transform="scale(1 -1) translate(0 -8.28)" x="285.96" y="-227.64" width="206.28" height="8.28"/>
+   <g id="LineCollection_1"/>
+  </g>
+  <g id="line2d_22">
+   <path d="M 15.07968 29.376 
+L 524.55744 29.376 
+" style="fill: none; stroke: #ccd9e0; stroke-width: 0.85; stroke-linecap: square"/>
+  </g>
+  <g id="text_54">
+   <text style="font-weight: 700; font-size: 13.8px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: start; fill: #172f44" x="14.54112" y="18.200391" transform="rotate(-0 14.54112 18.200391)">四个热历史通道的相关性</text>
+  </g>
+  <g id="text_55">
+   <text style="font-weight: 700; font-size: 8px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: end; fill: #00776c" x="525.096" y="16.603125" transform="rotate(-0 525.096 16.603125)">GMAW    /    V2      09</text>
+  </g>
+  <g id="text_56">
+   <text style="font-weight: 700; font-size: 9.4px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: start; fill: #00776c" x="15.07968" y="55.247312" transform="rotate(-0 15.07968 55.247312)">(a)</text>
+  </g>
+  <g id="text_57">
+   <text style="font-weight: 700; font-size: 9.2px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: start; fill: #172f44" x="36.08352" y="55.192234" transform="rotate(-0 36.08352 55.192234)">全部训练帧</text>
+  </g>
+  <g id="text_58">
+   <text style="font-weight: 700; font-size: 9.4px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: start; fill: #00776c" x="274.12704" y="55.247312" transform="rotate(-0 274.12704 55.247312)">(b)</text>
+  </g>
+  <g id="text_59">
+   <text style="font-weight: 700; font-size: 9.2px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: start; fill: #172f44" x="295.13088" y="55.192234" transform="rotate(-0 295.13088 55.192234)">逐焊缝去均值后</text>
+  </g>
+  <g id="text_60">
+   <text style="font-size: 7.8px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: start; fill: #445e71" x="14.54112" y="237.570767" transform="rotate(-0 14.54112 237.570767)">坐标为时间常数 (s)</text>
+  </g>
+  <g id="text_61">
+   <text style="font-weight: 700; font-size: 8.1px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: start; fill: #172f44" x="228.34944" y="237.653384" transform="rotate(-0 228.34944 237.653384)">Pearson r</text>
+  </g>
+  <g id="text_62">
+   <text style="font-weight: 700; font-size: 9.4px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: start; fill: #00776c" x="14.54112" y="271.183232" transform="rotate(-0 14.54112 271.183232)">(c)</text>
+  </g>
+  <g id="text_63">
+   <text style="font-weight: 700; font-size: 9.2px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: start; fill: #172f44" x="35.54496" y="271.128154" transform="rotate(-0 35.54496 271.128154)">各通道总变异中焊缝间差异所占的比例</text>
+  </g>
+  <g id="text_64">
+   <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: start; fill: #445e71" x="16.69536" y="294.719685" transform="rotate(-0 16.69536 294.719685)">0.15 s</text>
+  </g>
+  <g id="text_65">
+   <text style="font-weight: 700; font-size: 8.6px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: end; fill: #00776c" x="131.40864" y="294.884919" transform="rotate(-0 131.40864 294.884919)">87.3%</text>
+  </g>
+  <g id="text_66">
+   <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: start; fill: #445e71" x="145.4112" y="294.719685" transform="rotate(-0 145.4112 294.719685)">0.35 s</text>
+  </g>
+  <g id="text_67">
+   <text style="font-weight: 700; font-size: 8.6px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: end; fill: #00776c" x="260.12448" y="294.884919" transform="rotate(-0 260.12448 294.884919)">90.7%</text>
+  </g>
+  <g id="text_68">
+   <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: start; fill: #445e71" x="274.12704" y="294.719685" transform="rotate(-0 274.12704 294.719685)">0.75 s</text>
+  </g>
+  <g id="text_69">
+   <text style="font-weight: 700; font-size: 8.6px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: end; fill: #00776c" x="388.84032" y="294.884919" transform="rotate(-0 388.84032 294.884919)">91.6%</text>
+  </g>
+  <g id="text_70">
+   <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: start; fill: #445e71" x="402.84288" y="294.719685" transform="rotate(-0 402.84288 294.719685)">1.50 s</text>
+  </g>
+  <g id="text_71">
+   <text style="font-weight: 700; font-size: 8.6px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: end; fill: #00776c" x="517.55616" y="294.884919" transform="rotate(-0 517.55616 294.884919)">91.9%</text>
+  </g>
+  <g id="text_72">
+   <text style="font-size: 7.15px; font-family: 'Microsoft YaHei', 'Arial'; text-anchor: start; fill: #445e71" x="15.07968" y="340.415843" transform="rotate(-0 15.07968 340.415843)">按 1,303 张训练帧计算。四个通道都是指数加权的电功率，不能直接解释为实测温度。</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p32eb2d87a2">
+   <rect x="57.62592" y="75.94272" width="179.34048" height="125.9892"/>
+  </clipPath>
+  <clipPath id="p1a8df94b3c">
+   <rect x="316.67328" y="75.94272" width="179.34048" height="125.9892"/>
+  </clipPath>
+ </defs>
+</svg>
