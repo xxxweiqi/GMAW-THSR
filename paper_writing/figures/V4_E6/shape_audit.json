@@ -1,0 +1,181 @@
+{
+  "run": "run_20261218_230734_647895",
+  "sample_id": "L08_LC0190125011_11_12_17_106",
+  "timestamps": [
+    "11_12_16_213",
+    "11_12_16_345",
+    "11_12_16_482",
+    "11_12_16_610",
+    "11_12_16_735",
+    "11_12_16_864",
+    "11_12_16_984",
+    "11_12_17_106"
+  ],
+  "frame_ids": [
+    1383,
+    1384,
+    1385,
+    1386,
+    1387,
+    1388,
+    1389,
+    1390
+  ],
+  "shapes": {
+    "branches.images.backbone.maxpool": [
+      32,
+      64,
+      56,
+      56
+    ],
+    "branches.images.backbone.layer1": [
+      32,
+      64,
+      56,
+      56
+    ],
+    "branches.images.backbone.layer2": [
+      32,
+      128,
+      28,
+      28
+    ],
+    "branches.images.backbone.layer3": [
+      32,
+      256,
+      14,
+      14
+    ],
+    "branches.images.backbone.layer4": [
+      32,
+      512,
+      7,
+      7
+    ],
+    "branches.images.backbone.avgpool": [
+      32,
+      512,
+      1,
+      1
+    ],
+    "branches.signals.encoder.0": [
+      32,
+      32,
+      2000
+    ],
+    "branches.signals.encoder.1": [
+      32,
+      32,
+      2000
+    ],
+    "branches.signals.encoder.2": [
+      32,
+      32,
+      2000
+    ],
+    "branches.signals.encoder.3": [
+      32,
+      32,
+      1000
+    ],
+    "branches.signals.encoder.4": [
+      32,
+      32,
+      500
+    ],
+    "branches.signals.encoder.5": [
+      32,
+      64,
+      250
+    ],
+    "branches.signals.encoder.6": [
+      32,
+      128,
+      125
+    ],
+    "branches.signals.encoder.7": [
+      32,
+      128,
+      1
+    ],
+    "fusion.project": [
+      4,
+      8,
+      256
+    ],
+    "pool.score": [
+      4,
+      8,
+      1
+    ],
+    "classifier": [
+      4,
+      1
+    ],
+    "input.images": [
+      4,
+      8,
+      224,
+      224
+    ],
+    "input.signals": [
+      4,
+      8,
+      2,
+      10000
+    ],
+    "input.power": [
+      4,
+      8,
+      1
+    ],
+    "input.thermal": [
+      4,
+      8,
+      4
+    ],
+    "input.delta_t": [
+      4,
+      8
+    ],
+    "output.images": [
+      4,
+      8,
+      128
+    ],
+    "output.signals": [
+      4,
+      8,
+      128
+    ],
+    "output.power": [
+      4,
+      8,
+      16
+    ],
+    "output.thermal": [
+      4,
+      8,
+      32
+    ],
+    "output.delta_t": [
+      4,
+      8,
+      8
+    ],
+    "output.fused": [
+      4,
+      8,
+      256
+    ],
+    "output.final": [
+      4,
+      512
+    ],
+    "output.attention": [
+      4,
+      8
+    ]
+  },
+  "example": "single validation window, final waveform only, FP32 CPU, eval, no_grad"
+}
