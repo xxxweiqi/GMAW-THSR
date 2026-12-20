@@ -1,0 +1,274 @@
+% !TeX program = xelatex
+% Compile in paper_writing with latexmk -xelatex draft_02_revised.tex (BibTeX).
+% Revision of draft_02. Run 602800d60a8f64ea_1eeda668_imagenet, mixed_42.
+% Author affiliation, author order, funding, disclosures and data permissions
+% require confirmation by the authors before submission.
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage{amsmath}
+\usepackage{newtxtext,newtxmath}
+\usepackage{graphicx,booktabs,tabularx,array,caption,placeins}
+\usepackage{cite,indentfirst,fancyhdr,titlesec,xcolor}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{172F44}
+\definecolor{accent}{HTML}{00665F}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+ pdfauthor={Weiqi Xue},pdftitle={Multimodal undercut classification in gas metal arc welding with electrical power history}}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Power history and undercut classification in GMAW}
+\fancyhead[R]{\small W. Xue}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection.}{0.55em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection}{0.65em}{}
+\titlespacing*{\section}{0pt}{2.1ex plus .6ex}{.9ex}
+\titlespacing*{\subsection}{0pt}{1.6ex plus .4ex}{.65ex}
+\captionsetup{font=small,labelfont=bf,labelsep=period,justification=justified,singlelinecheck=false,skip=5pt}
+\captionsetup[table]{position=top}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{1.5pt plus .4pt}
+\setlength{\textfloatsep}{12pt plus 3pt minus 3pt}
+\setlength{\intextsep}{11pt plus 3pt minus 3pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{1.8em}
+\renewcommand{\topfraction}{.89}\renewcommand{\bottomfraction}{.82}
+\renewcommand{\textfraction}{.09}\renewcommand{\floatpagefraction}{.72}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\clubpenalty=7000 \widowpenalty=7000
+\graphicspath{{v2_revised/}}
+\newcommand{\artfig}[4][1]{%
+\begin{figure}[!htbp]\centering
+\includegraphics[width=#1\linewidth]{#2.pdf}
+\caption{#4}\label{fig:#3}
+\end{figure}}
+\newcommand{\tabfile}[1]{\input{v2_revised/#1.tex}}
+\newcommand{\AUC}{\mathrm{AUC}}
+\title{\vspace{-2.3em}\LARGE\bfseries\color{ink}Multimodal undercut classification in gas metal arc welding with electrical power history}
+\author{Weiqi Xue}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2.5em}
+\begin{abstract}
+A weld pool image and a short electrical waveform capture only part of the process that shapes the final weld bead. We asked whether earlier electrical power helps a multimodal classifier rank frames associated with undercut. We analysed 2,100 frames from 15 industrial gas metal arc welds, each represented in training, validation and testing. Two models with identical parameter counts combined a pool image with the preceding 100\,ms of current and voltage. One conditioned its gate on four power averages within that window. The other used four exponentially weighted averages ending before the window. Across three training seeds, earlier power increased mean average precision from 0.6340 to 0.6596 on 370 test frames. At validation-selected thresholds, macro-F1 changed from 0.6753 to 0.6792, with about seven additional true positives and seven additional false positives per run. The gain in within-weld area under the receiver operating characteristic curve (AUROC) depended on how welds were weighted. One weld contributed 28.3\% of eligible pairs, and omitting its pairs reduced the AUROC gain from 0.0198 to 0.0047. Earlier power modestly improved ranking on the observed welds. Its value for detecting undercut events on new welds remains unresolved.
+\end{abstract}
+\noindent\textbf{Keywords}\quad gas metal arc welding, undercut, weld pool imaging, electrical power history, multimodal fusion
+
+\section{Introduction}
+Undercut leaves a groove along the weld toe after the molten metal solidifies. A camera observing the pool during gas metal arc welding (GMAW) captures an earlier stage of that process. In simulations of high-speed GMAW, backward flow and a thin liquid layer near the gouging region contributed to undercut formation~\cite{zong2021}. Two similar pool images could therefore precede different bead profiles if the pools evolved under different conditions.
+
+Electrical and optical measurements offer complementary views of this evolution. Electrical statistics can reveal abnormal welding conditions~\cite{wu2007}, and time--frequency representations can distinguish penetration conditions~\cite{kim2024}. Pool images have supported both GMAW defect classification~\cite{li2023} and estimates of weld depth under fluctuating joint gaps~\cite{nomura2021}. Video models capture changes in the pool across successive frames~\cite{shi2024}. When only one image is available, a longer electrical record offers another way to represent the preceding process.
+
+The time interval assigned to an image determines what a multimodal model can learn from the other sensors~\cite{baltrusaitis2019}. Sensor fusion has supported estimates of GMAW bead dimensions~\cite{bestard2018}, and SIMNet combines sound and image features through cross-attention to monitor penetration~\cite{jiang2025}. For GMAW defect detection, Zhao et al.~\cite{zhao2026} paired each pool image with current and voltage from 50\,ms before to 50\,ms after acquisition. Their multimodal BiFPN gate network (MBGN) provides a starting point for testing how much earlier electrical measurements add to a single image.
+
+Interpreting those earlier measurements presents a second problem. Optical measurements can track temperature distributions during GMAW~\cite{yu2025}, whereas electrical power records energy supply at the source. Joint geometry influences heat dissipation and pool evolution~\cite{jeong2026}. In wire-arc deposition, Maqbool et al.~\cite{maqbool2026} distinguished variation in mean heat input across beads from changes in cooling rate along a single bead. For a classifier trained and tested on the same welds, a slowly changing signal could identify the weld as well as describe local conditions.
+
+We asked whether earlier power improved the ranking of undercut-labelled frames relative to power summaries drawn from the same 100\,ms waveform available to the classifier. We kept the architecture and parameter count fixed for this comparison. We then examined how the result depended on the decision threshold, the weight assigned to each weld and temporal proximity to training frames.
+
+\section{Data and signal preparation}
+\subsection{Industrial records and frame labels}
+Zhao et al.~\cite{zhao2026} recorded 16 robotic fillet welds on Q345R steel under 80\% Ar and 20\% CO$_2$ shielding. The source study reported plate thicknesses of 6, 8 and 10\,mm and nominal travel speeds of 4.0 and 4.2\,mm/s. The camera recorded $1280\times1024$ images at a nominal 8\,Hz, while the electrical system sampled current and voltage at 100\,kHz. The records available for this analysis did not identify all process settings for each frame.
+
+In the source study, two radiographers reviewed defect detections on post-weld radiographs. Relative position along the weld linked these detections to camera frames~\cite{zhao2026}. We retained the archived mapping and treated each frame as one observation. A positive label indicates that the frame maps to a location marked as undercut. Several frames can refer to the same discontinuity.
+
+We matched entries by weld identifier and camera timestamp. Removing the 86,436 keys in the separate list of remaining normal frames from the 88,602 labelled image keys yielded 2,166 candidates. We excluded 50 frames with other defects, eight with conflicting or mixed labels and eight with insufficient electrical history (Fig.~\ref{fig:data}). This left 928 undercut frames and 1,172 normal frames from 15 welds. We treated normal frames as weak negatives because inspection coverage at each location could not be independently verified. The undercut fraction describes the selected sample and cannot estimate prevalence in production.
+
+\artfig{01_dataset}{data}{\textbf{Frame selection and label distribution.} \textbf{a}, Counts by weld, ordered by the number of undercut frames. Three welds contributed only normal frames. \textbf{b}, Exclusions from the candidate list. \textbf{c}, Counts within each subset of the fixed split. Bar lengths show class fractions.}
+
+The model required a single image for each example. Relaxing an earlier requirement for 16 consecutive camera frames admitted 587 additional candidates, of which 585 met the electrical history criterion. The remaining two are included in the eight exclusions for insufficient history.
+
+\subsection{Localization of the pool and arc}
+To localize the pool, we matched manual crops to full frames on a separate reference weld, \texttt{LC1700225003}, excluded from classification. A local single-class YOLOv8n implementation was trained from scratch for 45 epochs with $320\times256$ inputs. Of 147 matched frames, 110 were used for training and 30 for validation, with a seven-frame gap between the temporal blocks. We selected the checkpoint with the highest mean intersection over union (IoU) of the top-scoring box. The selected checkpoint achieved a mean IoU of 0.943 on the 30 validation frames. No independent boxes were available to measure localization accuracy on the classification welds.
+
+We expanded each predicted box by 50 pixels on every side and clipped it at the original image boundaries. The resulting rectangles had a median width of 743 pixels and median height of 812 pixels. In 721 cases the crop touched an image boundary. Each crop was resized by bilinear interpolation to a long side of 224 pixels, preserving aspect ratio without padding. Images with equal dimensions were processed together and restored to their original batch order before fusion. All 391 crops with detector confidence below 0.25 were retained, including 269 training, 61 validation and 61 test frames. Figure~\ref{fig:inputs} illustrates both classes on one weld.
+
+\artfig[.89]{02_inputs}{inputs}{\textbf{Inputs from weld \texttt{LC0250125018}.} For each label, the middle training frame in chronological order is shown. Cyan outlines indicate detections and amber outlines show crops after expansion. Each trace displays 10,000 samples preceding the estimated frame time. The four power values in kilowatts summarize samples preceding the plotted window.}
+
+
+\subsection{Retrospective alignment of images and waveforms}
+Current and voltage exports had matching row counts within each weld. We paired samples by row index because the files contained neither per-row timestamps nor an independent camera trigger. To respect irregular image intervals, we mapped each recorded camera time to its fractional position in the camera record. Let $c_i$ be the timestamp parsed from a frame name, $c_0$ and $c_L$ the first and last camera times of the full weld record, $N$ the electrical row count and $f_s=100{,}000$~Hz. The estimated signal time and the exclusive end index are
+\begin{equation}
+  \widehat t_i=\frac{c_i-c_0}{c_L-c_0}\,\frac{N-1}{f_s},
+  \qquad b_i=\lceil f_s\widehat t_i\rceil,\qquad a_i=b_i-10{,}000 .
+  \label{eq:time}
+\end{equation}
+With zero-based indexing, the electrical encoder receives samples $a_i,\ldots,b_i-1$. Thus an electrical sample exactly at the estimated frame time is excluded. The ratio of electrical to camera duration ranged from 0.99813 to 0.99979 across the 15 welds. The median absolute difference in recorded duration was 0.760~s. The difference in record lengths provides no independent estimate of the clock offset.
+
+Equation~\eqref{eq:time} assumes that the two recording intervals correspond at both endpoints and that the time mapping between them is linear. Unrecorded trimming, trigger offsets or nonlinear drift could violate these assumptions. The mapping uses the end of the completed weld. Inputs precede the \emph{estimated} frame time, but pairing is retrospective. Prospective use requires independent clock synchronization.
+
+\section{Model and experimental design}
+\subsection{Power history as an observable proxy}
+For row $k$, we computed the instantaneous electrical power $P_k=U_k I_k$ in watts before any channel scaling. We maintained four exponentially weighted states separately for each weld,
+\begin{equation}
+ H_\tau[0]=P_0,\qquad
+ H_\tau[k]=\alpha_\tau H_\tau[k-1]+(1-\alpha_\tau)P_k,\qquad
+ \alpha_\tau=\exp\!\left(-\frac{1}{f_s\tau}\right).
+ \label{eq:heat}
+\end{equation}
+The history vector for frame $i$ contains $H_\tau[a_i-1]$ for $\tau\in\{0.15,0.35,0.75,1.50\}$~s. It therefore excludes every sample in the current short window. The state evolves continuously through gaps in the labelled camera frames. The minimum history of 7.5~s spans five times the longest time constant. At this duration the initial state's weight is approximately $e^{-5}=0.0067$. The time constants specify decay rates, with no hard cutoff at $\tau$.
+
+The filter returns power in watts. Estimating deposited energy per unit length would require travel speed and a model of transfer efficiency~\cite{maqbool2026}. Estimating local temperature would also require thermal measurements or a heat-transfer model. We therefore interpret these channels as proxies for the history of energy supply.
+
+\subsection{Multimodal architecture}
+The network, termed Thermal-MBGN, adapts the two-stream design of Zhao et al.~\cite{zhao2026} to rectangular images and a preceding electrical window. It combines a bidirectional feature pyramid with a separately gated representation of the electrical signal (Fig.~\ref{fig:architecture}). The temporal context enters only the gate. This restriction makes it possible to change the information supplied to the gate without changing the visual or waveform encoders.
+
+\artfig{03_architecture}{architecture}{\textbf{Temporal support and fusion in Thermal-MBGN.} \textbf{a}, M1 partitions the last 100\,ms into four equal intervals. M2 uses only earlier power. Time is relative to the estimated frame time and intervals are schematic. \textbf{b}, The conditioning branch adds $H$ to the attention output $A$ before gating the signal tokens $S$. The classifier combines the gated signal $Z$ and pyramid output $F$.}
+
+\paragraph{Image and waveform encoders.}
+The image branch uses ImageNet-initialized ResNet-18~\cite{he2016}. RGB intensities in $[0,1]$ are normalized with the ImageNet channel means and standard deviations. We project the third and fourth residual stages from 256 and 512 channels to 256 features per spatial position. Let $X_3$ and $X_4$ denote the projected maps flattened over spatial positions, and let $X$ denote their concatenation along the position axis.
+
+The electrical branch divides current by 400~A and voltage by 40~V. A one-dimensional convolution with 32 output channels, kernel length 15 and stride 5 is followed by group normalization, a SiLU activation and max pooling by two. Four residual blocks use channel widths $(32,64,128,256)$ and dilation factors $(1,2,4,8)$. Each block has two length-seven convolutions and halves the temporal resolution in the first convolution. Temporal averages from the last two blocks are separately projected to form $S\in\mathbb{R}^{2\times256}$. Each feature projection applies a linear map, SiLU and layer normalization.
+
+\paragraph{Fusion and conditioning.}
+At each scale the pyramid combines one row of $S$ with the spatial mean of the corresponding image map, using concatenation, a linear reduction and a residual feed-forward layer. Following the weighted fusion principle of BiFPN~\cite{tan2020}, we mix the scales in both directions. For scale features $p_3,p_4$, the implementation computes
+\begin{equation}
+ t_3=\mathcal{W}_1(p_3,L_u p_4),\qquad
+ b_4=\mathcal{W}_2(p_4,L_d t_3,p_4),\qquad F=t_3+b_4 .
+ \label{eq:pyramid}
+\end{equation}
+Here $L_u,L_d$ denote learned projections and each $\mathcal{W}$ sums its inputs with nonnegative learned weights divided by their sum plus $10^{-4}$. The two copies of $p_4$ have separate scalar weights.
+
+A four-head attention layer~\cite{vaswani2017} produces $A=\operatorname{MHA}(S,X,X)$. The context branch maps a standardized four-vector $q_i$ through a $4\to32\to512$ multilayer perceptron with a SiLU hidden activation. Its last layer starts at zero. Reshaping the output gives $H_i\in\mathbb{R}^{2\times256}$. The vector $H_i$ is a learned gate correction, distinct from the power states $H_\tau$ in Eq.~\eqref{eq:heat}. The gated representation is
+\begin{equation}
+ G_i=\sigma(A+H_i),\qquad
+ Z_i=\tfrac12\sum_{\ell=1}^{2} S_{\ell,:}\odot G_{i,\ell,:}.
+ \label{eq:gate}
+\end{equation}
+The classifier concatenates $F$ and $Z_i$, applies layer normalization, then a 256-unit SiLU layer with dropout 0.25 and a scalar output layer. A sigmoid maps the logit to an undercut score.
+
+\subsection{Controlled comparison}
+We compared three variants. The unconditioned model \textbf{M0} sets $H_i=0$. Its gate still depends on the image and waveform. The short-window control \textbf{M1} supplies four consecutive means computed from the samples already visible to the waveform encoder,
+\begin{equation}
+  q^{(1)}_{ij}=\frac{1}{2500}\sum_{k=a_i+2500j}^{a_i+2500(j+1)-1}P_k,
+  \qquad j=0,1,2,3 .
+\end{equation}
+The history model \textbf{M2} instead supplies $q^{(2)}_i=(H_\tau[a_i-1])_\tau$. In both conditions power values are divided by 12,000~W and each component is standardized using training-set statistics alone. 
+
+M1 and M2 have identical parameter counts (Table~\ref{tab:protocol}). Their difference measures the combined effect of changing the time interval and the averaging kernel. The design cannot isolate the contribution of either change. We restrict performance comparisons to M0--M2 because the published MBGN used a multiclass task and a centred signal window~\cite{zhao2026}.
+
+\subsection{Training, validation and decision rule}
+We pooled frames from all classification welds, shuffled frame keys separately within each class with split seed 42 and used largest-remainder allocation to match fixed subset sizes. Table~\ref{tab:protocol} summarizes the protocol. All nine runs used identical sample membership. Each of the three model variants was trained with initialization seeds 42, 17 and 73. The stem and first two residual stages of the visual encoder were frozen, including their batch-normalization statistics. We trained the remaining parameters with AdamW~\cite{adamw} in mixed precision.
+
+\tabfile{T1_protocol}
+
+For training labels $y_i\in\{0,1\}$ and predicted scores $s_i$, the loss over a batch of size $B$ was
+\begin{equation}
+ \mathcal{L}=-\frac{1}{B}\sum_{i=1}^{B}
+ \left[\frac{727}{576}\,y_i\log s_i+(1-y_i)\log(1-s_i)\right].
+\end{equation}
+The positive weight equals the ratio of negative to positive training examples. We retained the checkpoint with the lowest weighted validation loss. For this checkpoint we searched the midpoints between distinct validation scores together with 0, 0.5 and 1. We selected the threshold maximizing the mean of the two class-specific F1 scores (macro-F1), breaking ties by proximity to 0.5. Test scores at or above the selected threshold were classified as undercut. This procedure fixed one threshold per run before the test comparisons.
+
+\subsection{Evaluation and diagnostic analyses}
+We used average precision (AP) to assess how highly the classifier ranked undercut frames. We computed it as $\sum_k (R_k-R_{k-1})\,P^{\rm prec}_k$ over increasing recall $R_k$, where $P^{\rm prec}_k$ is precision at the corresponding score cutoff. Because precision depends on prevalence~\cite{saito2015}, we report the positive fraction for each evaluated subset. We also computed the area under the receiver operating characteristic curve (AUROC), accuracy, macro-F1, undercut precision and recall, and the false positive rate (FPR) among normal frames.
+
+To separate ranking within and across welds, let $n_w^+$ and $n_w^-$ be the positive and negative test counts for weld $w$. Denote by $A_w$ its AUROC, counting score ties as half a correct pair. With $m_w=n_w^+n_w^-$, we computed
+\begin{equation}
+ \AUC_{\rm within}=\frac{\sum_{w:m_w>0}m_w A_w}{\sum_w m_w},\quad
+ \AUC_{\rm pooled}=\rho\,\AUC_{\rm within}+(1-\rho)\,\AUC_{\rm between},
+ \quad \rho=\frac{\sum_w m_w}{n^+n^-}.
+ \label{eq:decomp}
+\end{equation}
+The between-weld term compares frames from different welds represented in training. All pairs share the same fitted model for a given run.
+
+We conducted two post hoc checks on the influence of individual welds. First, we averaged $A_w$ over welds containing both test classes, giving each weld equal weight. Second, we removed each eligible weld in turn from the numerator and denominator of $\AUC_{\rm within}$ and recalculated the M2 minus M1 difference. These calculations used the original test scores without retraining. They quantify sensitivity to aggregation and cannot measure generalization to an unseen weld.
+
+We examined temporal proximity because neighbouring observations in a structured dataset can remain dependent across a random split~\cite{roberts2017,kapoor2023}. For each validation or test frame, we computed $d_i=\min_{j\in\mathcal{T}_{w(i)}}|b_i-b_j|/f_s$, where $\mathcal{T}_{w(i)}$ contains training indices from its weld. Windows share short-window samples if $d_i<0.1$~s. A post hoc sensitivity analysis removed such test frames while keeping the original models and thresholds. A separate diagnostic used only training frames to quantify correlations between historical channels before and after subtracting weld-specific means.
+
+We averaged metrics over runs after evaluating each seed separately. We report sample standard deviations across three training seeds ($n-1=2$ degrees of freedom). We paired models by seed and computed differences before rounding. The three runs describe optimization variability on one split. They do not represent independent weld populations or provide confidence intervals for transfer to new welds.
+
+
+
+\FloatBarrier
+\section{Results}
+\subsection{Earlier power improved average precision in all three runs}
+On the same 370 test frames, the history model M2 ranked undercut frames higher on average than the short-window control M1 (Table~\ref{tab:ranking}). Mean AP increased from 0.6340 to 0.6596. The paired increases were 0.0493, 0.0249 and 0.0024 for seeds 42, 17 and 73, respectively (Fig.~\ref{fig:paired}a). The unconditioned model M0 achieved an AP of 0.6365. Adding four summaries of the existing waveform in M1 therefore produced little change relative to M0.
+
+\tabfile{T2_ranking}
+
+The improvement in ranking translated into a smaller change in classification at the validation-selected thresholds (Table~\ref{tab:class}). Mean macro-F1 rose from 0.6753 to 0.6792. The paired differences were $+0.0169$, $+0.0117$ and $-0.0169$. Mean accuracy differed by less than 0.001.
+
+\artfig{04_paired}{paired}{\textbf{Ranking and decisions at matched training seeds.} \textbf{a}, Each line connects M1 and M2 trained with the same seed. The middle panel weights each weld by its number of positive--negative pairs. \textbf{b}, Changes in the numbers of true positives (left) and false positives (right) at each run's validation-selected threshold. All runs used 163 undercut and 207 normal test frames.}
+
+\tabfile{T3_classification}
+
+M2 flagged an average of 7.3 more undercut frames and 7.0 more normal frames per run than M1. The direction varied by seed (Fig.~\ref{fig:paired}b). At seed 17, M2 flagged 20 fewer undercut frames and 25 fewer normal frames despite the higher AP. At seed 73, M2 flagged 22 more undercut frames and 30 more normal frames. M0 had both the highest mean recall (78.7\%) and the highest false positive rate (42.4\%). Appendix~\ref{app:runs} reports the thresholds, confusion counts and diagnostic curves.
+
+\subsection{One weld accounted for much of the within-weld difference}
+Only 2,473 of the $163\times207=33{,}741$ positive--negative pairs (7.33\%) came from the same weld. For these pairs, mean AUROC increased from 0.6142 for M1 to 0.6340 for M2. For pairs from different welds, the increase was 0.0009. The latter pairs contributed 92.67\% of the weight in Eq.~\eqref{eq:decomp}, limiting the change in pooled AUROC to 0.0023.
+
+Twelve of the 15 welds had both classes in the test set (Fig.~\ref{fig:weld}a,b). Relative to M1, mean AUROC for M2 increased on six welds, decreased on five and remained unchanged on one. Two welds each contributed a single undercut frame. Giving the 12 welds equal weight reduced the mean difference from 0.0198 to 0.0117 (Table~\ref{tab:ranking}).
+
+\artfig{05_weld}{weld}{\textbf{Contribution of each weld to the within-weld result.} \textbf{a}, Counts of normal (N) and undercut (U) test frames, ordered by the product of the counts. \textbf{b}, Mean AUROC over three seeds. The dashed line marks chance performance. \textbf{c}, Pair-weighted AUROC difference (M2 minus M1) after excluding the indicated row from the calculation. The dashed line shows the full difference. No models were refitted.}
+
+Weld \texttt{LC0600225051} contributed 700 pairs (28.3\%) and had a mean AUROC increase of 0.0581. Omitting these pairs reduced the overall within-weld difference to 0.0047. Across all 12 single-weld omissions, the difference ranged from 0.0047 to 0.0287 (Fig.~\ref{fig:weld}c). On the most influential weld, M2 flagged 98.8\% of undercut frames and 90.7\% of normal frames. On \texttt{LC0190125011}, the corresponding rates were 79.2\% and 11.1\%.
+
+\subsection{Short-window overlap occurred only among undercut frames}
+The median gap to the nearest training frame on the same weld was 123.88\,ms for undercut and 5,071.23\,ms for normal test frames (Fig.~\ref{fig:overlap}a). Electrical windows overlapped a training window for 25 validation frames and 28 test frames. All 53 carried undercut labels. Only one of the 162 test frames more than 1.5\,s from a training frame carried that label.
+
+\artfig{06_overlap}{overlap}{\textbf{Temporal proximity and test-set composition.} \textbf{a}, Empirical cumulative distributions of the nearest training gap. The shaded interval denotes shared waveform samples below 100\,ms. The second vertical line marks 1.5\,s, the longest decay time. \textbf{b}, Mean paired differences on the full and reduced test sets. The same checkpoints and thresholds were applied to both.}
+
+Excluding the 28 overlapping test frames left 135 undercut and 207 normal frames, reducing the positive fraction from 44.1\% to 39.5\%. M2 achieved an AP of 0.6167 and M1 an AP of 0.5884. The mean paired difference, calculated before rounding, was 0.0282 (Fig.~\ref{fig:overlap}b). The three paired differences were $+0.0653$, $+0.0174$ and $+0.0020$. Within-weld AUROC rose from 0.6083 to 0.6280, whereas macro-F1 was nearly unchanged (0.6666 for M1 and 0.6663 for M2).
+
+\FloatBarrier
+\subsection{Most variation in the power histories occurred between welds}
+On the 1,303 training frames, weld means accounted for 87.3\% of the total variation in the shortest power history and 91.9\% in the longest (Fig.~\ref{fig:history}a). For each channel $h$, we quantified this fraction using the grand mean $\bar h$ and the weld-specific means $\bar h_w$,
+\begin{equation}
+ B(h)=1-\frac{\sum_w\sum_{i\in w}(h_i-\bar h_w)^2}{\sum_i(h_i-\bar h)^2}.
+\end{equation}
+The four channels were highly correlated across training frames (Pearson $r=0.977$--$0.999$). After subtracting each weld's mean for each channel, correlations ranged from 0.808 to 0.992 (Fig.~\ref{fig:history}b). The shortest and longest histories had the lowest residual correlation. We used weld-specific centring only for this diagnostic.
+
+\artfig{07_power}{history}{\textbf{Structure of the four power histories in the training set.} \textbf{a}, Fraction of variation associated with differences in weld means at each decay time. Grey segments show the remaining within-weld variation. \textbf{b}, Pearson correlations before and after subtracting weld means. Both matrices use the same shading from 0.8 to 1. Diagonal entries are omitted.}
+
+\FloatBarrier
+\section{Discussion}
+\subsection{Ranking and inspection decisions}
+Earlier power improved AP in all three paired runs, but the gain ranged from 0.0024 to 0.0493. The small difference between M0 and M1 provides little evidence that adding parameters alone explains the result. M1 and M2 also differ in the weighting of past samples. A comparison of exponential and uniform averages over matched intervals would help separate the effect of the filter from that of earlier measurements.
+
+The consequences for inspection depend on how the scores are used. A ranked list can prioritize frames for review, whereas an alarm requires a threshold. In one run the history model improved AP while flagging fewer undercut frames. In another, the additional detections came with 30 additional false positives. A future comparison could fix the review budget or allowable false positive rate on validation welds before testing on separate welds.
+
+Checkpoint selection also matters for this distinction. In all nine runs, validation loss reached its minimum at epochs 3--5, well before training stopped at epochs 12--13 (Fig.~\ref{fig:learning}). For M2, mean training loss fell from 0.571 at selection to 0.028 at stopping, while mean validation loss rose from 0.690 to 1.823. Mean validation AP nevertheless rose from 0.689 to 0.729. A few increasingly confident errors can raise cross-entropy even as the ordering improves. Testing a different selection criterion would require a fresh evaluation with the rule fixed in advance.
+
+\subsection{What the power histories can represent}
+A pool exposed to a brief rise in power could remain hotter than a pool at steady power after their electrical waveforms converge. Such a lag offers one plausible explanation for the ranking change. The source measurements cannot establish that explanation. Pool flow and heat dissipation depend on local geometry and boundary conditions~\cite{zong2021,jeong2026}. Without independent temperature measurements, the four decay times describe the filters and cannot identify thermal relaxation times.
+
+The variation across welds offers a competing explanation. In this sample, the number of normal frames per weld ranged from 76 to 79, whereas undercut counts ranged from zero to 188. Power could help the network identify a weld with a high proportion of selected positives. Such a dependence could become a shortcut if the association changes on new welds~\cite{geirhos2020}. The observed variance decomposition alone cannot establish whether the network learned that association.
+
+Adding a constant to every score on one weld leaves its internal ranking unchanged. The within-weld result therefore rules out a simple offset as the sole explanation for that difference. It remains possible that the model conditions its interpretation of local waveforms on weld-specific power levels. The influence of a single weld and the high correlations between channels motivate two controls. One would replace the histories with a fixed reference from an earlier calibration interval. The other would compare one decay time against all four under the same split.
+
+\subsection{From sampled frames to independent weld events}
+The mixed split measures performance on additional frames from observed welds. Excluding overlapping test windows removes direct sharing of short-waveform samples with training, but earlier histories can still share measurements. The validation set also retains overlapping windows. Because the exclusion removed only positives, the change in absolute AP reflects a different sample composition as well as a different temporal separation. The near absence of positives beyond 1.5\,s limits further analysis by retrospective filtering.
+
+An independent evaluation would reserve complete welds for testing and separate welds for model and threshold selection. Independent timing landmarks would allow the camera mapping to be checked without using the end of a completed record. Reference boxes on additional welds would also help quantify localization error beyond the single detector-validation weld.
+
+Finally, the archived labels refer to positions on the finished bead. They cannot identify when an undercut formed or how many distinct events the flagged frames represent. Event recall and false alarms per metre require verified inspection coverage, defect intervals, a time-to-position map and a rule for merging consecutive alarms.
+
+\section{Conclusions}
+Conditioning a multimodal gate on earlier electrical power increased mean undercut AP by 0.0256 on frames from 15 previously observed welds. The mean macro-F1 change was 0.0039, and the within-weld ranking difference depended strongly on the contribution of one weld. These results support testing earlier power as a ranking feature. Its physical interpretation and its usefulness for alarms on independent welds require separate validation.
+
+\section*{Data availability}
+The analysis used industrial records associated with Zhao et al.~\cite{zhao2026}. The accompanying source tables contain aggregate frame counts, training histories, per-run metrics, weld-level results and power-channel statistics. The raw industrial archive, frame-level predictions and model weights are excluded from the manuscript package.
+
+\section*{Code availability}
+The accompanying Python scripts reproduce the revised quantitative plots from the summary tables and audit the results against the local V2 archive. The audit requires access to the original split, training logs and prediction files.
+
+\clearpage
+\appendix
+\section{Run-level results and training diagnostics}
+\label{app:runs}
+The same validation set determined both the checkpoint and the decision threshold for each run. Table~\ref{tab:runs} lists all nine runs. Figure~\ref{fig:learning} shows their training trajectories, and Fig.~\ref{fig:diag} relates the thresholds to the test curves.
+
+\tabfile{T4_runs}
+\artfig{08_learning}{learning}{\textbf{Training trajectories on the fixed split.} Rows show training loss, validation loss and validation AP. Symbols mark the lowest validation loss for each seed. The selected epochs follow the seed order in the legend. Each curve ends at the stopping epoch.}
+\FloatBarrier
+\artfig{09_diagnostics}{diag}{\textbf{Test curves and confusion matrices.} Points mark the thresholds that maximized validation macro-F1. The dashed references denote chance ranking in ROC space and the undercut fraction (163/370) in precision--recall space. Matrices give mean row percentages across the three seeds.}
+\FloatBarrier
+\phantomsection\pdfbookmark[1]{References}{references}
+\small
+\addtolength{\parskip}{-1.5pt}
+\bibliographystyle{unsrt}
+\bibliography{draft_02_revised}
+\end{document}
