@@ -1,0 +1,24 @@
+\begin{table}[!htbp]
+\centering\footnotesize\renewcommand{\arraystretch}{1.04}
+\caption{\textbf{Checkpoint selection and test outcomes.} Each row describes one run on the fixed split.}
+\label{tab:runs}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrrr@{}}
+\toprule
+Model & Seed & Stop & Best & Cutoff & Macro-F1 & AP & Within-weld AUROC & TN & FP & FN & TP \\
+\midrule
+M0 & 42 & 12 & 4 & 0.4974 & 0.6730 & 0.6539 & 0.6454 & 124 & 83 & 38 & 125 \\
+M0 & 17 & 12 & 4 & 0.7745 & 0.6892 & 0.6153 & 0.5837 & 127 & 80 & 35 & 128 \\
+M0 & 73 & 12 & 3 & 0.4318 & 0.6443 & 0.6403 & 0.6274 & 107 & 100 & 31 & 132 \\
+\midrule
+M1 & 42 & 12 & 3 & 0.5699 & 0.6636 & 0.5867 & 0.5803 & 150 & 57 & 65 & 98 \\
+M1 & 17 & 13 & 5 & 0.4531 & 0.6888 & 0.6757 & 0.6322 & 121 & 86 & 29 & 134 \\
+M1 & 73 & 12 & 3 & 0.6837 & 0.6735 & 0.6396 & 0.6300 & 148 & 59 & 60 & 103 \\
+\midrule
+M2 & 42 & 12 & 4 & 0.5857 & 0.6805 & 0.6360 & 0.6272 & 134 & 73 & 45 & 118 \\
+M2 & 17 & 13 & 5 & 0.5701 & 0.7005 & 0.7006 & 0.6450 & 146 & 61 & 49 & 114 \\
+M2 & 73 & 12 & 3 & 0.4505 & 0.6566 & 0.6421 & 0.6298 & 118 & 89 & 38 & 125 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Stop and Best denote the final epoch and the epoch with minimum validation loss. The cutoff maximizes validation macro-F1. TN, FP, FN and TP are test counts with undercut as positive. All 207 normal and 163 undercut frames are included in each row.\end{minipage}
+\end{table}

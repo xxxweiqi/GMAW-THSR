@@ -1,0 +1,18 @@
+\begin{table}[!htbp]
+\centering\small
+\caption{\textbf{Decisions at validation-selected thresholds.} Each model row reports the mean $\pm$ sample standard deviation across three seeds on the same 370 frames.}
+\label{tab:class}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+Model & Accuracy & Macro-F1 & Precision & Recall & FPR \\
+\midrule
+M0 & $0.669\pm0.022$ & $0.669\pm0.023$ & $0.595\pm0.024$ & $0.787\pm0.022$ & $0.424\pm0.052$ \\
+M1 & $0.679\pm0.009$ & $0.675\pm0.013$ & $0.626\pm0.015$ & $0.685\pm0.120$ & $0.325\pm0.078$ \\
+M2 & $0.680\pm0.023$ & $0.679\pm0.022$ & $0.618\pm0.034$ & $0.730\pm0.034$ & $0.359\pm0.068$ \\
+\midrule
+M2 $-$ M1 & $+0.0009$ & $+0.0039$ & $-0.0079$ & $+0.0450$ & $+0.0338$ \\
+\bottomrule
+\end{tabular*}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Precision and recall refer to undercut. The false positive rate (FPR) is the fraction of 207 normal frames flagged. The last row reports mean paired differences calculated before rounding.\end{minipage}
+\end{table}

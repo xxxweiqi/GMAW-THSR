@@ -1,0 +1,18 @@
+\begin{table}[!htbp]
+\centering\small
+\caption{\textbf{Ranking on 370 test frames.} Mean undercut average precision (AP) and area under the receiver operating characteristic curve (AUROC) across three seeds.}
+\label{tab:ranking}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+Model & AP & Pooled AUROC & Between welds & Within welds & Equal weld weights \\
+\midrule
+M0 & 0.6365 & 0.7326 & 0.7416 & 0.6188 & 0.5705 \\
+M1 & 0.6340 & 0.7351 & 0.7447 & 0.6142 & 0.5804 \\
+M2 & 0.6596 & 0.7374 & 0.7456 & 0.6340 & 0.5921 \\
+\midrule
+M2 $-$ M1 & $+0.0256$ & $+0.0023$ & $+0.0009$ & $+0.0198$ & $+0.0117$ \\
+\bottomrule
+\end{tabular*}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize The last three columns report AUROC. Of 33,741 positive--negative pairs, 31,268 crossed welds and 2,473 fell within welds. The last column weights each of 12 eligible welds equally. All differences use unrounded values.\end{minipage}
+\end{table}

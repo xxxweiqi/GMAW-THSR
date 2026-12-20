@@ -1,0 +1,23 @@
+\begin{table}[!htbp]
+\centering\small
+\caption{\textbf{Controls and optimization settings.} Each model used the same 1,303 training, 427 validation and 370 test frames. The split seed was 42. Training seeds were 42, 17 and 73.}
+\label{tab:protocol}
+\begin{tabularx}{\linewidth}{@{}lXrr@{}}
+\toprule
+Model & Input to the conditioning branch & Parameters & Trainable \\
+\midrule
+M0 & No branch, gate correction fixed at zero & 13,757,830 & 13,074,758 \\
+M1 & Four 25\,ms means from the current window & 13,774,886 & 13,091,814 \\
+M2 & Four exponential means preceding the window & 13,774,886 & 13,091,814 \\
+\midrule
+\end{tabularx}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+Initialization & ImageNet ResNet-18 with frozen stem and first two residual stages \\
+Optimization & AdamW, weight decay $10^{-3}$, batch size 16, gradient norm clipped at 5 \\
+Peak learning rates & $3\times10^{-5}$ for trainable visual layers and $2\times10^{-4}$ elsewhere \\
+Schedule & Three epochs of linear warm-up, then cosine decay to 10\% at epoch 40 \\
+Early stopping & Minimum 12 epochs, maximum 40 epochs, patience of eight epochs \\
+Implementation & PyTorch 1.10.1, CUDA and automatic mixed precision \\
+\bottomrule
+\end{tabularx}
+\end{table}
