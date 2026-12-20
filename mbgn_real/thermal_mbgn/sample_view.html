@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>真实焊缝输入核对 · Thermal-MBGN</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1200px;padding:26px;background:#f2f6f8;color:#15344b;font:15px/1.6 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,p,figure{margin:0}h1{font-size:26px}h2{font-size:18px}small,p,figcaption{color:#506977;font-size:14px}section,nav{margin-top:15px;background:white;border:1px solid #d9e5e9;border-radius:10px;padding:16px}
+nav,header,.line{display:flex;flex-wrap:wrap;align-items:center;gap:10px}header,.line{justify-content:space-between}input,select,button{color:#193b52;background:white;border:1px solid #c7d6de;border-radius:6px;padding:8px;font:inherit;max-width:100%}input{flex:1;min-width:150px}button{cursor:pointer}button:hover{background:#dcefeb}button:disabled{opacity:.4}#count{font-weight:bold;color:#006d60}
+#pick{min-width:0;flex:1}a{color:#006c61;text-decoration:none}a:hover{text-decoration:underline}.images{display:grid;grid-template-columns:1.25fr 1.1fr 1fr;gap:16px;margin:12px 0}img{display:block;width:100%;height:228px;object-fit:contain;background:#152735;border-radius:6px}figcaption{margin-top:4px;text-align:center}.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:16px}canvas{width:100%;display:block}table{width:100%;border-collapse:collapse;margin:8px 0}td,th{text-align:right;padding:6px 4px;border-bottom:1px solid #dae5eb}th{font-weight:500;color:#466174;background:#f3f7f8}td:first-child,th:first-child{text-align:left}#status{font-size:14px}#info{margin-top:6px}summary{cursor:pointer;font-weight:bold}
+@media(max-width:840px){.images,.grid{grid-template-columns:1fr}body{padding:12px}.grid{gap:0}#pick{flex-basis:100%}h2{overflow-wrap:anywhere}}
+</style>
+<header><h1>熔池图像与电信号核对</h1><div><a href="pair.png">同缝对照</a>　<a href="train_929.csv">训练清单</a>　<a href="all_frames.csv">全部清单</a></div></header>
+<p>Thermal-MBGN　·　训练 929 帧　/　验证 331 帧　/　测试 255 帧　·　按焊缝独立划分</p>
+<nav>
+<select id="split" aria-label="分组"><option value="train">训练集</option><option value="val">验证集</option><option value="test">测试集</option><option value="">全部分组</option></select>
+<select id="seam" aria-label="焊缝"><option value="">全部焊缝</option></select>
+<select id="label" aria-label="标签"><option value="">全部标签</option><option value="0">正常</option><option value="1">咬边</option></select>
+<select id="qc" aria-label="筛选裁剪"><option value="">全部裁剪图</option><option value="low">检测分数低于 0.25</option><option value="edge">外扩框触边</option></select>
+<input id="find" placeholder="输入帧编号或时间，如 12:53:30" aria-label="搜索">
+<button id="reset">重置</button>
+</nav>
+<section>
+<div class="line"><button id="prev">上一帧</button><span id="count"></span><button id="next">下一帧</button><select id="pick" aria-label="帧"></select><button id="normal">正常示例</button><button id="defect">咬边示例</button></div>
+<div id="empty" hidden>没有匹配的样本，请调整筛选项。</div>
+</section>
+<main id="card">
+<section>
+<div class="line"><h2 id="head"></h2><span id="status"></span></div>
+<div class="images">
+<figure><a target="_blank"><img id="raw" alt="原始相机图"></a><figcaption>原图　1280 × 1024</figcaption></figure>
+<figure><a target="_blank"><img id="crop" alt="裁剪图"></a><figcaption>检测框每边外扩 50 px，补边至 640 × 480</figcaption></figure>
+<figure><a target="_blank"><img id="tensor" alt="输入像素"></a><figcaption>模型输入　224 × 224，归一化前</figcaption></figure>
+</div><p id="info"></p>
+</section>
+<div class="grid"><section><h2>图像时刻之前的 100 ms</h2>
+<p id="avg"></p><canvas id="plot" width="1240" height="490"></canvas><p>横轴为相对估计时刻的毫秒数。每 25 点显示一次最小值和最大值，训练使用每通道全部 10,000 点。点击图片可查看大图。</p>
+</section>
+<section><h2>M2　短窗之前的热历史</h2><table><thead><tr><th>时间常数</th><th>加权功率 / kW</th><th>标准化输入</th></tr></thead><tbody id="heat"></tbody></table>
+<p>从该焊缝电信号起点递推电流与电压乘积的指数加权均值，在当前短窗开始前截止。标准化使用训练集统计量。这些量不等同于熔池温度。</p><p id="downloads"></p>
+</section></div></main>
+<section><details><summary>标签、筛选与时钟假设</summary>
+<p>按样本键取两份名单差集得到 2,166 帧。去除其他缺陷 50、冲突或混合 8、历史间隔过大 587、相机历史不足 3、预热或历史不足 3，余 1,515 帧。正常为弱正常标注，咬边为仅咬边标注。标注来自清单，检测框分数只反映区域检测。</p>
+<p>按完整相机记录的首末时间计算该帧在记录中的相对进度，再乘以同焊缝的电信号跨度。此法假定两端对应，未验证绝对同步。两路 TXT 行号从 1 开始，含首尾两行。训练时电流除以 400，电压除以 40，图像按 RGB 三通道进行 ImageNet 标准化。M0 无额外输入，M1 另用当前短窗的四段平均功率，M2 另用四个热状态。</p></details></section>
+<script src="frames.js"></script>
+<script>
+const $=s=>document.getElementById(s),examples=['LC0250125018_12_53_30_040','LC0250125018_12_54_09_474'],tags=['正常','咬边'];
+let items=[],idx=0;
+function welds(){
+ let ids=[...new Set(data.filter(r=>!$('split').value||r[1]===$('split').value).map(r=>r[0].split('_')[0]))];
+ $('seam').replaceChildren(new Option('全部焊缝',''),...ids.map(x=>new Option(x,x)));
+}
+function filter(key){
+ let [s,w,l,q,t]=['split','seam','label','qc','find'].map(x=>$(x).value.trim().toUpperCase().replace(/[:.]/g,'_'));
+ items=data.filter(r=>(!s||r[1].toUpperCase()===s)&&(!w||r[0].startsWith(w+'_'))&&(!l||r[2]===+l)&&(!q||(q==='LOW'?r[3]<.25:r[4]))&&r[0].includes(t));
+ $('pick').replaceChildren(...items.map((r,j)=>new Option(r[0]+'  ·  '+tags[r[2]],j)));
+ show(Math.max(0,items.findIndex(r=>r[0]===key)));
+}
+function reset(n){$('split').value='train';welds();for(let k of ['find','qc','label']) $(k).value='';filter(examples[n])}
+function show(j){
+ idx=j;let r=items[j];$('card').hidden=!r;$('empty').hidden=!!r;
+ $('count').textContent=(r?j+1:0)+' / '+items.length;$('prev').disabled=!j;$('next').disabled=j+1>=items.length;
+ if(!r)return;
+ $('pick').selectedIndex=j;
+ $('head').textContent=r[0]+'　·　'+tags[r[2]]+'  ('+r[2]+')';
+ $('head').style.color=r[2]?'#ad4e19':'#00695e';
+ $('status').textContent='区域检测分数 '+r[3].toFixed(4)+(r[3]<.25?'　建议复核':'')+(r[4]?'　外扩触边':'');
+ let root='../../../../roi_v1/';
+ for(let [name,url] of [['raw',root+'targets/'+r[0]+'.jpg'],['crop',root+'run_20261214_pool/weld_cut_img/'+r[0]+'.png'],['tensor','pixels/'+r[0]+'.png']]){
+  $(name).src=url;$(name).parentElement.href=url;
+ }
+ $('info').textContent='电信号估计时刻 '+r[5].toFixed(6)+' s　·　电流与电压 TXT 各取第 '+r[6].toLocaleString()+' 至 '+r[7].toLocaleString()+' 行　·　100 kHz';
+ $('avg').textContent='均值　'+r[8].toFixed(1)+' A　/　'+r[9].toFixed(2)+' V　/　'+r[10].toFixed(2)+' kW';
+ $('heat').innerHTML=r[11].map((v,k)=>'<tr><td>'+['0.15','0.35','0.75','1.50'][k]+' s</td><td>'+v.toFixed(3)+'</td><td>'+r[12][k].toFixed(3)+'</td></tr>').join('');
+ $('downloads').innerHTML=examples.includes(r[0])?'<a href="'+r[0]+'.csv">下载此示例的完整 10,000 点波形</a>':'';
+ let ctx=$('plot').getContext('2d'),b=atob(r[13]),v=new Uint16Array(Uint8Array.from(b,c=>c.charCodeAt(0)).buffer);
+ ctx.clearRect(0,0,1240,490);ctx.font='24px Microsoft YaHei';
+ for(let k=0;k<2;k++){
+  let a=v.subarray(800*k,800*(k+1)),scale=k?100:10,lo=Math.floor(Math.min(...a)/scale),hi=Math.ceil(Math.max(...a)/scale),y=k*212+19;
+  ctx.fillStyle='#39576e';ctx.textAlign='right';
+  for(let t=0;t<=2;t++){
+   ctx.fillText(((hi-lo)*(1-t/2)+lo).toFixed(1)+(k?' V':' A'),117,y+t*83+9);
+   ctx.fillStyle='#e4eaed';ctx.fillRect(133,y+t*83,1060,2);ctx.fillStyle='#39576e'
+  }
+  ctx.strokeStyle=k?'#00776b':'#18629d';ctx.lineWidth=2.4;ctx.beginPath();
+  for(let n=0;n<400;n++){
+   let x=133+(n+.5)*2.65;
+   ctx.lineTo(x,y+166*(hi-a[2*n]/scale)/(hi-lo||1));ctx.lineTo(x,y+166*(hi-a[2*n+1]/scale)/(hi-lo||1));
+  }ctx.stroke();
+ }
+ ctx.textAlign='center';for(let j=0;j<=4;j++)ctx.fillText((j*25-100)+' ms',133+265*j,456);
+}
+$('prev').onclick=()=>show(idx-1);$('next').onclick=()=>show(idx+1);$('pick').onchange=e=>show(+e.target.value);
+$('normal').onclick=$('reset').onclick=()=>reset(0);$('defect').onclick=()=>reset(1);
+$('split').onchange=()=>{welds();filter()};for(let k of ['seam','label','qc','find'])$(k).oninput=()=>filter();
+reset(0);
+</script></html>
+

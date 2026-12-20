@@ -1,0 +1,5 @@
+﻿version,seam_id,assumed_direction,chinese_undercut_keys,rt_projected_keys,both,label_only,rt_only
+20261205_raw_index_v2,LC0190125011,forward,101,79,0,101,79
+20261205_raw_index_v2,LC0190125011,reverse,101,101,101,0,0
+20261205_raw_index_v2,LC0250125017,forward,77,77,77,0,0
+20261205_raw_index_v2,LC0250125017,reverse,77,81,0,77,81

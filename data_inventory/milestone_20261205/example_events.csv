@@ -1,0 +1,4 @@
+seam_id,segment_id,event_id,start_mm,end_mm,class_name
+DEMO_MANUAL,run1,T1,3,11,Undercut
+DEMO_MANUAL,run1,T2,17,18,Undercut
+DEMO_MANUAL,run1,T3,7,9,Undercut

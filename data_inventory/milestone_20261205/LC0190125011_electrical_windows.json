@@ -1,0 +1,17 @@
+{
+  "paired_rows": 70043638,
+  "sample_rate_hz_assumed": 100000,
+  "complete_windows": 7004,
+  "remaining_rows": 3638,
+  "current_extrema": [
+    119.632557,
+    644.856105
+  ],
+  "voltage_extrema": [
+    1.440474,
+    88.49147
+  ],
+  "current_rows_outside_stated_500a_range": 184543,
+  "negative_paired_row_product": 0,
+  "evidence": "file row index only; sampling rate, physical units and channel synchronization unverified"
+}

@@ -1,0 +1,42 @@
+experiment: E6
+fold: 1
+seed: 42
+length: 8
+common: false
+image_size: 224
+visual_weights: data/thermal_mbgn/resnet18-f37072fd.pth
+visual_sha256: f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec
+fine_tune: late
+image_mean: 0.449
+image_std: 0.226
+visual_time: tcn
+electrical_time: tcn
+kernel_size: 3
+dilations: [1, 2, 4]
+dropout: 0.2
+fusion: concat
+scales: [0, 1, 2, 3]
+taus_s: [0.15, 0.35, 0.75, 1.50]
+device: cuda
+batch_size: 4
+gradient_accumulation_steps: 4
+max_epochs: 50
+optimizer: AdamW
+visual_backbone_lr: 0.00003
+other_modules_lr: 0.0002
+weight_decay: 0.0001
+warmup_epochs: 3
+scheduler: cosine
+early_stopping_patience: 10
+gradient_clip_norm: 1.0
+mixed_precision: true
+num_workers: 0
+augment: false
+loss: bce
+pos_weight: 1.0
+focal_gamma: 2.0
+log_interval: 20
+export_features: false
+calibration: {temperature: 1.0, bias: 0.0}
+event: {min_frames: 1, max_gap_ms: 200, hysteresis: 0.0, ema_alpha: 1.0, min_iou: 0.1}
+plot_python: D:/100_research/110_tools/Anaconda/envs/d2l/python.exe

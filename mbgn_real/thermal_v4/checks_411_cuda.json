@@ -1,0 +1,217 @@
+{
+  "environment": {
+    "python": "3.8.20",
+    "exe": "D:\\100_research\\110_tools\\Anaconda\\envs\\pytorch\\python.exe",
+    "torch": "1.10.1",
+    "torchvision": "0.11.2",
+    "numpy": "1.23.2",
+    "pandas": "1.3.4",
+    "scipy": "1.10.1",
+    "pillow": "10.4.0",
+    "yaml": "6.0.3",
+    "cuda_build": "11.3",
+    "available": true,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "resnet_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec"
+  },
+  "device": "cuda",
+  "models": {
+    "E0": {
+      "total": 11611521,
+      "trainable": 10934721
+    },
+    "E1": {
+      "total": 11486489,
+      "trainable": 10809689
+    },
+    "E2": {
+      "total": 11762265,
+      "trainable": 11085465
+    },
+    "E3": {
+      "total": 11910873,
+      "trainable": 11234073
+    },
+    "E4": {
+      "total": 11915273,
+      "trainable": 11238473
+    },
+    "E5": {
+      "total": 11924745,
+      "trainable": 11247945
+    },
+    "E6": {
+      "total": 11957770,
+      "trainable": 11280970
+    },
+    "E7": {
+      "total": 11924745,
+      "trainable": 11247945
+    },
+    "B_image": {
+      "total": 11335745,
+      "trainable": 10658945
+    },
+    "B_signal": {
+      "total": 491201,
+      "trainable": 491201
+    }
+  },
+  "membership": {
+    "protocol": "balanced_411_L8",
+    "manifest_sha256": "4273eecbfb926e9b27653454873dbbd4b0c74f1f368acff1bc0326906b6539f0",
+    "train": {
+      "sha256": "757fc08b1f899495c6eca7ef09eb86777c38bf8af9ad86b89908be8dcfac10ea",
+      "main": {
+        "normal": 934,
+        "undercut": 470,
+        "windows": 1404,
+        "seams": 9
+      },
+      "common": {
+        "normal": 743,
+        "undercut": 399,
+        "windows": 1142,
+        "seams": 8
+      },
+      "active": {
+        "normal": 934,
+        "undercut": 470,
+        "windows": 1404,
+        "seams": 9
+      },
+      "welds": [
+        "LC0250125017",
+        "LC0250125019",
+        "LC0250125020",
+        "LC0250225021",
+        "LC0300225019",
+        "LC0350125011",
+        "LC0600125041",
+        "LC0600225051",
+        "LC1900225002"
+      ]
+    },
+    "val": {
+      "sha256": "81519aae41ddb956cacf7b5077c1e233519b62514628a08b7702ed84c7428b13",
+      "main": {
+        "normal": 235,
+        "undercut": 116,
+        "windows": 351,
+        "seams": 3
+      },
+      "common": {
+        "normal": 197,
+        "undercut": 109,
+        "windows": 306,
+        "seams": 3
+      },
+      "active": {
+        "normal": 235,
+        "undercut": 116,
+        "windows": 351,
+        "seams": 3
+      },
+      "welds": [
+        "LC0190125011",
+        "LC0350125013",
+        "LC0600125040"
+      ]
+    },
+    "test": {
+      "sha256": "d92898e1a9ec1a696d45a214280b8963a9a20d9ca510d1282007112c2bfa26bf",
+      "main": {
+        "normal": 234,
+        "undercut": 117,
+        "windows": 351,
+        "seams": 3
+      },
+      "common": {
+        "normal": 175,
+        "undercut": 110,
+        "windows": 285,
+        "seams": 3
+      },
+      "active": {
+        "normal": 234,
+        "undercut": 117,
+        "windows": 351,
+        "seams": 3
+      },
+      "welds": [
+        "LC0250125018",
+        "LC0350225013",
+        "LC0600225040"
+      ]
+    }
+  },
+  "no_training": true,
+  "real_batch": {
+    "images": [
+      4,
+      8,
+      224,
+      224
+    ],
+    "signals": [
+      4,
+      8,
+      2,
+      10000
+    ],
+    "thermal": [
+      4,
+      8,
+      4
+    ],
+    "power": [
+      4,
+      8,
+      1
+    ],
+    "delta_t": [
+      4,
+      8
+    ],
+    "label": [
+      4
+    ],
+    "loss_weight": [
+      4
+    ]
+  },
+  "real_forward": {
+    "model": "E6",
+    "shape": [
+      4
+    ],
+    "amp": true
+  },
+  "variants": [
+    "mix",
+    "shuffle",
+    "tau015",
+    "tau035",
+    "tau075",
+    "tau150",
+    "drop015",
+    "drop035",
+    "drop075",
+    "drop150",
+    "L1",
+    "L4",
+    "L8",
+    "L16",
+    "no_delta",
+    "current_signal",
+    "current_image",
+    "gated",
+    "cross",
+    "event_bce",
+    "focal",
+    "freeze",
+    "full"
+  ],
+  "checks": "eval/no_grad shapes, disabled branches, prefixes, attention, losses, metrics, membership",
+  "peak_allocated_bytes_check_only": 192008704
+}

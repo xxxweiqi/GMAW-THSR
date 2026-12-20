@@ -1,0 +1,73 @@
+{
+  "check": "architecture_only",
+  "pretrained": false,
+  "training_runs": 0,
+  "device": "cuda",
+  "device_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "available_pairs": 1515,
+  "real_signal_seam": "LC0190125011",
+  "verified_waveform_pairs": 166,
+  "shapes": {
+    "image": [
+      4,
+      3,
+      224,
+      224
+    ],
+    "signal": [
+      4,
+      2,
+      10000
+    ],
+    "history": [
+      4,
+      4
+    ],
+    "gate": [
+      4,
+      2,
+      256
+    ],
+    "attention": [
+      4,
+      2,
+      245
+    ],
+    "bifpn": [
+      4,
+      256
+    ],
+    "queries": [
+      4,
+      2,
+      256
+    ],
+    "logits": [
+      4
+    ]
+  },
+  "counts": {
+    "vision": 11176512,
+    "wave": 965440,
+    "s_proj": 99840,
+    "v_proj": 198144,
+    "bifpn": 922117,
+    "attention": 263168,
+    "head": 132609,
+    "conditioner": 17056
+  },
+  "parameters": 13774886,
+  "without_conditioner": 13757830,
+  "same_size_short_power": 13774886,
+  "tests": [
+    "causal_cutoff",
+    "chunk_invariance",
+    "training_only_normalization",
+    "real_waveform_sha256",
+    "raw_row_slice",
+    "equal_initial_logits",
+    "gate_shape",
+    "finite_gradients",
+    "all_scales_connected"
+  ]
+}

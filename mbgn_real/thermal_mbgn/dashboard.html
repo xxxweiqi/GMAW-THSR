@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thermal-MBGN · 训练监控</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f8;color:#132f46;font:15px/1.65 "Microsoft YaHei",sans-serif}main{max-width:1270px;margin:auto;padding:26px 4%}header,article{background:white;border:1px solid #dbe5ea;border-radius:12px;padding:19px 23px}header{border-top:5px solid #087a70}h1,h2,p{margin:0}h1{font-size:26px}h2{font-size:17px;margin-bottom:8px}p,small{color:#536a7c;font-size:13px}b{color:#087a70}header>div,.grid{display:grid;gap:16px;margin:15px 0;grid-template-columns:1fr 1fr}header>div{grid-template-columns:repeat(4,1fr)}strong{display:block;font-size:21px}progress{display:block;width:100%;height:13px;accent-color:#087a70}article{min-width:0;overflow:auto}svg{display:block;width:100%;height:auto}svg text{font:12px 'Microsoft YaHei',sans-serif;fill:#536a7c}table{border-collapse:collapse;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}td,th{padding:7px;text-align:right;border-bottom:1px solid #e4ebee;font-size:13px}td:first-child,th:first-child{text-align:left}th{color:#566d7d}select{font:inherit;color:#123449;border-radius:6px;border:1px solid #a9bbc6;padding:3px 12px}#legend{margin:19px 0 9px}#note{overflow-wrap:anywhere}.empty{padding:25px 0;text-align:center;color:#597183}.badge{float:right;border-radius:17px;background:#e0f3ed;padding:3px 12px;color:#016556}#cm td{font-size:20px;text-align:center}#cm td:first-child{font-size:13px;text-align:left}#cm th{text-align:center}.good{background:#dcf1eb}.bad{background:#fff1e4}footer{padding:15px 0;color:#607687;font-size:13px}@media(max-width:800px){.grid{grid-template-columns:1fr}header>div{grid-template-columns:1fr 1fr}.badge{float:none;display:inline-block}main{padding:12px}h1{font-size:21px}}@media print{article{break-inside:avoid}body{background:white}}
+</style>
+<main><header><span id="badge" class="badge"></span><h1>Thermal-MBGN · 咬边识别</h1><p>固定时间窗口 · 训练 929 帧 / 验证 331 帧 / 测试 255 帧 · 按焊缝划分</p><div id="cards"></div><progress id="progress" max="1"></progress><p id="note"></p></header>
+<article style="margin-top:16px" id="preview" hidden><h2>已核验的真实输入 · LC0190125011</h2>
+<p>仅作输入检查，未计算模型成绩。采样点按图像在整条焊缝内的时间比例换算。热历史在短窗起点截断。</p>
+<img id="sample" style="width:100%;display:block" alt="真实电流、电压与四尺度热历史"></article>
+<div id="legend">查看运行　<select id="pick"></select></div>
+<section class="grid"><article><h2>损失随训练轮次的变化</h2><p>加权 BCE　<span style="color:#245d9c">● 训练</span>　<b>● 验证</b>　虚线标记最佳轮次</p><div id="loss"></div></article>
+<article><h2>验证集表现</h2><p><b>● AP</b>　<span style="color:#245d9c">● AUROC</span>　<span style="color:#ba581b">● 宏 F1（阈值 0.5）</span></p><div id="val"></div></article></section>
+<article><h2>独立焊缝测试结果</h2><p>每组采用验证集损失最低的权重，在验证集选定宏 F1 阈值后才使用测试集。点击上方菜单查看各次结果。</p><div id="runs"></div></article>
+<section class="grid"><article><h2>测试集混淆矩阵</h2><div id="cm"></div></article><article><h2>测试集 PR 与 ROC 曲线</h2><p><b>● PR（召回率 / 精确率）</b>　<span style="color:#245d9c">● ROC（假阳性率 / 真阳性率）</span></p><div id="curves"></div></article></section>
+<article><h2>按焊缝查看</h2><p>无正例的焊缝不计算 AUROC 和 AP。</p><div id="seams"></div></article>
+<article style="margin-top:15px"><h2>模型对比 · 测试集均值与样本标准差</h2><div id="groups"></div><div id="dots" style="max-width:700px"></div><p>M0 无额外功率输入，M1 仅短窗功率，M2 四尺度热历史，M3 矩形历史均值，M4–M7 各移除一个热时间尺度。各随机种子复用同一批焊缝。</p></article>
+<footer>时间匹配采用记录总时长线性换算，帧标签来自原始清单。页面仅报告帧级识别结果。训练期间每 8 秒自动刷新。<br><span id="updated"></span></footer></main>
+<script>
+const d=/*STATE*/{},el=id=>document.getElementById(id),f=x=>x==null?'—':Number(x).toFixed(3),empty=t=>'<div class="empty">'+t+'</div>',runs=d.runs||[],phase=d.phase;
+const names={waiting:'待接入 F 盘数据',extract:'正在准备数据',ready:'数据已就绪',loading:'正在校验数据',training:'训练中',evaluated:'已完成单次评价',complete:'实验完成',stopped:'已中止'};
+const prep=['waiting','extract','ready'].includes(phase);
+if(prep){
+  const im=el('sample'); im.onload=()=>el('preview').hidden=false; im.src='input_check.png';
+}
+el('badge').textContent=names[phase]||'等待数据';
+
+el('cards').innerHTML=(prep?[['已核验焊缝',(d.count||0)+' / 15'],['已核验样本',(d.n||0)+' / 1515'],['首个模型','M2 · 42'],['正式训练','尚未开始']]:[['已完成',d.done+' / '+d.total],['当前模型',d.group?d.group+' · '+d.seed:'—'],['轮次',(d.history||[]).length+' / 40'],['训练剩余估计',d.eta?d.eta.join('–')+' 分':'—']]).map(a=>'<span>'+a[0]+'<strong>'+a[1]+'</strong></span>').join('');
+el('progress').value=prep?(d.count||0)/15:(d.done+(phase=='training'?d.history.length/40:0))/d.total;
+el('note').textContent=d.error||d.note||(d.weights==='imagenet'?'ImageNet 预训练 · 冻结至 layer2':'随机初始化 · 全模型可训练');
+el('updated').textContent='数据更新时间 '+(d.updated||'')+'　'+(d.folder||'');
+const colors=['#087a70','#245d9c','#ba581b'];
+function plot(id,lines,xmax,ymax,mark,curves=false){
+ if(!lines[0].length){el(id).innerHTML=empty(curves?'待该组完成测试':'待首轮训练完成');return}
+ const x=t=>50+436*(curves?t:(t-1)/Math.max(1,xmax-1)),y=t=>207-184*t/ymax;
+ let out='<svg viewBox="0 0 506 242">';
+ for(let k=0;k<=4;k++){let v=ymax*k/4,xx=curves?k/4:Math.round(1+(xmax-1)*k/4);
+ out+='<path stroke="#e3ebef" d="M50 '+y(v)+'H486"/><text text-anchor="end" x="44" y="'+(y(v)+4)+'">'+v.toFixed(2)+'</text>';
+ if(curves||xmax>=5||k==0||k==4&&xmax>1)out+='<text x="'+x(xx)+'" y="228" text-anchor="middle">'+xx+'</text>'}
+ if(mark)out+='<path stroke="#8296a3" stroke-dasharray="4 3" d="M'+x(mark)+' 20V207"/>';
+ if(curves)out+='<path stroke="#99a8b0" stroke-dasharray="4 3" d="M50 207L486 23M50 '+y(100/255)+'H486"/>';
+ lines.forEach((a,k)=>{out+='<polyline fill="none" stroke-width="2.3" stroke="'+colors[k]+'" points="'+a.map(z=>x(z[0])+','+y(z[1])).join(' ')+'"/>';if(!curves)out+=a.map(z=>'<circle cx="'+x(z[0])+'" cy="'+y(z[1])+'" r="2.4" fill="'+colors[k]+'"><title>'+z[0]+' / '+f(z[1])+'</title></circle>').join('')});
+ el(id).innerHTML=out+'</svg>'}
+function table(id,heads,rows){el(id).innerHTML=rows.length?'<table><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table>':empty('暂无正式测试结果')}
+const pick=el('pick');
+pick.innerHTML='<option value="-1">最新进度</option>'+runs.map((r,i)=>'<option value="'+i+'">'+r.group+' · '+r.seed+'</option>').join('');
+if(location.hash&&runs[+location.hash.slice(1)])pick.value=location.hash.slice(1);
+function draw(){const selected=runs[+pick.value]||(phase=='evaluated'||phase=='complete'?runs[runs.length-1]:null),r=selected||d,h=r.history||[],lines=keys=>keys.map(k=>h.map(p=>[p.epoch,p[k]]));
+plot('loss',lines(['val_loss','train_loss']),h.length,1.08*Math.max(.1,...h.map(p=>Math.max(p.val_loss,p.train_loss))),r.best_epoch);
+plot('val',lines(['ap','auc','macro_f1']),h.length,1,r.best_epoch);
+let cm=selected?.cm;
+el('cm').innerHTML=cm?'<table><tr><th>真实 / 预测</th><th>正常</th><th>咬边</th></tr><tr><td>正常</td><td class="good">'+cm[0]+'</td><td class="bad">'+cm[1]+'</td></tr><tr><td>咬边</td><td class="bad">'+cm[2]+'</td><td class="good">'+cm[3]+'</td></tr></table><p>咬边精确率 '+f(r.precision)+'　召回率 '+f(r.recall)+'</p>':empty('待该组完成测试');
+plot('curves',[selected?.pr||[],selected?.roc||[]],1,1,0,true);
+table('seams',['焊缝','帧数','咬边帧','AP','AUROC','误报帧','漏检帧'],(selected?.by_seam||[]).map(s=>[s.seam,s.n,s.positives,f(s.ap),f(s.auc),s.cm[1],s.cm[2]]))}
+pick.onchange=()=>{location.hash=pick.value;draw()};draw();
+table('runs',['组别','种子','最佳轮 / 总轮','阈值','宏 F1','AP','AUROC','同缝 AUROC','精确率','召回率'],runs.map(r=>[r.group,r.seed,r.best_epoch+' / '+r.epochs,...['threshold','macro_f1','ap','auc','within_auc','precision','recall'].map(k=>f(r[k]))]));
+function meanstd(a){const m=a.reduce((p,q)=>p+q,0)/a.length;return f(m)+(a.length>1?' ± '+f(Math.sqrt(a.reduce((p,q)=>p+(q-m)**2,0)/(a.length-1))):'')}
+table('groups',['模型','种子数','宏 F1','AP','AUROC','同缝 AUROC'],[...new Set(runs.map(r=>r.group))].sort().map(g=>{const rs=runs.filter(r=>r.group===g);return [g,rs.length,...['macro_f1','ap','auc','within_auc'].map(k=>meanstd(rs.map(r=>r[k])))]}));
+if(runs.length){
+ const gs=[...new Set(runs.map(r=>r.group))].sort();
+ let chart='<svg viewBox="0 0 506 '+(55+gs.length*31)+'"><text x="9" y="18">同缝 AUROC　各点代表一次训练，竖线为随机水平</text>';
+ for(let k=0;k<=4;k++)chart+='<path stroke="'+(k===2?'#748d9e':'#d3e1e7')+'" d="M'+(50+106*k)+' 31v'+(gs.length*31)+'"/><text x="'+(50+106*k)+'" y="'+(46+gs.length*31)+'" text-anchor="middle">'+(k/4)+'</text>';
+ gs.forEach((g,j)=>{chart+='<text x="9" y="'+(52+j*31)+'">'+g+'</text>';
+ runs.filter(r=>r.group===g).forEach((r,i)=>chart+='<circle cx="'+(50+424*r.within_auc)+'" cy="'+(42+j*31+i*6)+'" fill="'+colors[i]+'" r="3.4"><title>'+r.seed+' / '+f(r.within_auc)+'</title></circle>')});
+ el('dots').innerHTML=chart+'</svg>'}
+if(phase!=='complete'&&phase!=='stopped')setTimeout(()=>location.reload(),8000)
+</script></html>

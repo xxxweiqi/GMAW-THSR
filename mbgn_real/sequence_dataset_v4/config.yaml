@@ -1,0 +1,23 @@
+raw: F:/Data_GMAW/weld_img/img
+crop: F:/Data_GMAW/weld_img/cut_img
+logs: data/data_original/code_imgcut/work/logs/b2ec81fcfe01-native-roi-v2
+labels: data/raw_access/merged_data.txt
+index: data/raw_access/image_data.csv
+info: data/raw_access/weld_info.csv
+alternates: [F:/Data_GMAW/all_data_1.txt, F:/Data_GMAW/all_data_2.txt, F:/Data_GMAW/weld_img/all_data.txt, F:/Data_GMAW/weld_img/all_data_1.txt]
+folds: mbgn_real/thermal_v2/weld_folds_v2.csv
+sampling_rate: 100000
+signal_window_ms: 100
+warmup_s: 7.5
+taus: [0.15, 0.35, 0.75, 1.50]
+reference_w: 12000
+lengths: [1, 4, 8, 16]
+main_length: 8
+stride: 1
+max_frame_gap_ms: 200
+gaps: [150, 200, 250, 300]
+phase_ms: 1000
+seed: 42
+image_workers: 12
+signal_workers: 3
+torch_python: D:/100_research/110_tools/Anaconda/envs/d2l/python.exe

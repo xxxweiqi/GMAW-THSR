@@ -1,0 +1,17 @@
+﻿version,seam_id,candidate_split,dev_trace,nominal_length_mm,all1_undercut_frames,rt_undercut_rows,verified_undercut_events,verified_normal_m,weld_settings,status
+20261205_inventory_v1,LC0190125011,val,True,2925.0,101,5,,,,provisional_pending_verified_support
+20261205_inventory_v1,LC0250125017,train,True,3422.0,77,12,,,,provisional_pending_verified_support
+20261205_inventory_v1,LC0250125018,train,False,3422.0,109,21,,,,provisional_pending_verified_support
+20261205_inventory_v1,LC0250125020,train,False,2924.0,151,20,,,,provisional_pending_verified_support
+20261205_inventory_v1,LC0300225019,test,False,3429.0,43,6,,,,provisional_pending_verified_support
+20261205_inventory_v1,LC0250225021,val,False,2925.0,96,16,,,,provisional_pending_verified_support
+20261205_inventory_v1,LC0250125019,val,False,2924.0,0,0,,,,provisional_pending_verified_support
+20261205_inventory_v1,LC0600225051,train,False,3924.0,188,30,,,,provisional_pending_verified_support
+20261205_inventory_v1,LC0350125011,train,False,3438.0,16,9,,,,provisional_pending_verified_support
+20261205_inventory_v1,LC0350125012,train,False,3437.0,15,19,,,,provisional_pending_verified_support
+20261205_inventory_v1,LC0600225040,train,False,3935.0,14,2,,,,provisional_pending_verified_support
+20261205_inventory_v1,LC0350125013,train,False,3438.0,28,4,,,,provisional_pending_verified_support
+20261205_inventory_v1,LC0350225013,train,False,3432.0,16,3,,,,provisional_pending_verified_support
+20261205_inventory_v1,LC0600125041,test,False,3933.0,103,18,,,,provisional_pending_verified_support
+20261205_inventory_v1,LC0600125040,test,False,3933.0,0,0,,,,provisional_pending_verified_support
+20261205_inventory_v1,LC1900225002,train,False,1878.0,0,0,,,,provisional_pending_verified_support

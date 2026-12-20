@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 676" width="1200" height="676" role="img" aria-labelledby="title"><title id="title">热历史调制的 MBGN 双分支网络</title>
+<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#48617b"/></marker><marker id="hot" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#ad4b17"/></marker></defs><rect width="1200" height="676" fill="#fff"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#142f46" text-anchor="middle">
+<text x="48" y="49" font-size="30" font-weight="700" text-anchor="start" fill="#122d46">热历史如何影响电信号与图像的融合</text>
+<text x="1151" y="48" font-size="21" font-weight="600" text-anchor="end" fill="#186764">ThermalMBGN   /   13.775 M</text>
+<text x="49" y="83" font-size="17" font-weight="400" text-anchor="start" fill="#50667b">t 为当前图像对应的电信号时刻。两路编码器处理当前观测，橙色分支只读取短窗之前的功率。</text>
+<rect x="50" y="112" width="320" height="74" fill="#eaf3fd" stroke="#abcae7" stroke-width="1.5" rx="11"/>
+<text x="210" y="142" font-size="21" font-weight="700" text-anchor="middle" fill="#164d83">当前熔池图像</text>
+<text x="210" y="169" font-size="16" font-weight="400" text-anchor="middle" fill="#164d83">RGB  ·  224 × 224</text>
+<path d="M210 187V214" fill="none" stroke="#fff" stroke-width="9"/><path d="M210 187V214" fill="none" stroke="#48617b" stroke-width="2.4" marker-end="url(#arr)"/>
+<rect x="50" y="218" width="320" height="104" fill="#eaf3fd" stroke="#abcae7" stroke-width="1.5" rx="11"/>
+<text x="210" y="249" font-size="21" font-weight="700" text-anchor="middle" fill="#164d83">ResNet-18</text>
+<text x="210" y="278" font-size="16" font-weight="400" text-anchor="middle" fill="#164d83">第 3、4 层组的空间特征</text>
+<text x="210" y="303" font-size="16" font-weight="400" text-anchor="middle" fill="#164d83">14 × 14 和 7 × 7，投影到 256 维</text>
+<rect x="440" y="112" width="320" height="74" fill="#e4f5f2" stroke="#a2d8d1" stroke-width="1.5" rx="11"/>
+<text x="600" y="142" font-size="21" font-weight="700" text-anchor="middle" fill="#126961">电流与电压</text>
+<text x="600" y="169" font-size="16" font-weight="400" text-anchor="middle" fill="#126961">[t − 100 ms, t)  ·  2 × 10,000</text>
+<path d="M600 187V214" fill="none" stroke="#fff" stroke-width="9"/><path d="M600 187V214" fill="none" stroke="#48617b" stroke-width="2.4" marker-end="url(#arr)"/>
+<rect x="440" y="218" width="320" height="104" fill="#e4f5f2" stroke="#a2d8d1" stroke-width="1.5" rx="11"/>
+<text x="600" y="249" font-size="21" font-weight="700" text-anchor="middle" fill="#126961">残差扩张 1D-CNN</text>
+<text x="600" y="278" font-size="16" font-weight="400" text-anchor="middle" fill="#126961">扩张率 1、2、4、8</text>
+<text x="600" y="303" font-size="16" font-weight="400" text-anchor="middle" fill="#126961">第 3、4 级各输出一个 256 维向量</text>
+<rect x="830" y="112" width="320" height="74" fill="#fff0df" stroke="#efbc88" stroke-width="1.5" rx="11"/>
+<text x="990" y="142" font-size="21" font-weight="700" text-anchor="middle" fill="#a44613">更早的功率历史</text>
+<text x="990" y="169" font-size="16" font-weight="400" text-anchor="middle" fill="#a44613">U × I  ·  截止于短窗起点</text>
+<path d="M990 187V214" fill="none" stroke="#fff" stroke-width="9"/><path d="M990 187V214" fill="none" stroke="#ad4b17" stroke-width="2.4" marker-end="url(#hot)"/>
+<rect x="830" y="218" width="320" height="104" fill="#fff0df" stroke="#efbc88" stroke-width="1.5" rx="11"/>
+<text x="990" y="249" font-size="21" font-weight="700" text-anchor="middle" fill="#a44613">四尺度指数热状态</text>
+<text x="990" y="278" font-size="16" font-weight="400" text-anchor="middle" fill="#a44613">τ = 0.15、0.35、0.75、1.50 s</text>
+<text x="990" y="303" font-size="16" font-weight="400" text-anchor="middle" fill="#a44613">4 → 32 → 512，生成两组门控偏置</text>
+<path d="M155 323V400" fill="none" stroke="#fff" stroke-width="9"/><path d="M155 323V400" fill="none" stroke="#48617b" stroke-width="2.4" marker-end="url(#arr)"/>
+<path d="M485 323V400" fill="none" stroke="#fff" stroke-width="9"/><path d="M485 323V400" fill="none" stroke="#48617b" stroke-width="2.4" marker-end="url(#arr)"/>
+<path d="M295 323V353H614V400" fill="none" stroke="#fff" stroke-width="9"/><path d="M295 323V353H614V400" fill="none" stroke="#48617b" stroke-width="2.4" marker-end="url(#arr)"/>
+<path d="M712 323V400" fill="none" stroke="#fff" stroke-width="9"/><path d="M712 323V400" fill="none" stroke="#48617b" stroke-width="2.4" marker-end="url(#arr)"/>
+<path d="M990 323V400" fill="none" stroke="#fff" stroke-width="9"/><path d="M990 323V400" fill="none" stroke="#ad4b17" stroke-width="2.4" marker-end="url(#hot)"/>
+<text x="147" y="383" font-size="15" font-weight="500" text-anchor="end" fill="#164d83">视觉向量</text>
+<text x="472" y="383" font-size="15" font-weight="500" text-anchor="end" fill="#126961">电信号向量</text>
+<text x="600" y="383" font-size="15" font-weight="500" text-anchor="end" fill="#164d83">K、V</text>
+<text x="696" y="383" font-size="15" font-weight="500" text-anchor="end" fill="#126961">Q</text>
+<text x="976" y="383" font-size="15" font-weight="600" text-anchor="end" fill="#a44613">ΔG</text>
+<rect x="50" y="404" width="476" height="104" fill="#f3f6fb" stroke="#bdcddd" stroke-width="1.5" rx="11"/>
+<rect x="574" y="404" width="576" height="104" fill="#f3f6fb" stroke="#bdcddd" stroke-width="1.5" rx="11"/>
+<text x="288" y="435" font-size="21" font-weight="700" text-anchor="middle" fill="#142f46">双向特征金字塔 BiFPN</text>
+<text x="288" y="464" font-size="17" font-weight="400" text-anchor="middle" fill="#142f46">P3 与 P4 同层融合，再双向加权聚合</text>
+<text x="288" y="489" font-size="16" font-weight="400" text-anchor="middle" fill="#47617a">输出 256 维融合特征</text>
+<text x="862" y="435" font-size="21" font-weight="700" text-anchor="middle" fill="#142f46">热历史调制的交叉注意力门控</text>
+<text x="862" y="464" font-size="17" font-weight="400" text-anchor="middle" fill="#142f46">4 头交叉注意力的输出加上热状态偏置</text>
+<text x="862" y="489" font-size="16" font-weight="400" text-anchor="middle" fill="#47617a">Sigmoid 逐通道调节电信号，跨尺度取均值</text>
+<path d="M288 509V532H449V556" fill="none" stroke="#fff" stroke-width="9"/><path d="M288 509V532H449V556" fill="none" stroke="#48617b" stroke-width="2.4" marker-end="url(#arr)"/>
+<path d="M862 509V532H751V556" fill="none" stroke="#fff" stroke-width="9"/><path d="M862 509V532H751V556" fill="none" stroke="#48617b" stroke-width="2.4" marker-end="url(#arr)"/>
+<rect x="250" y="560" width="700" height="74" fill="#153a54" stroke="#153a54" stroke-width="1.5" rx="11"/>
+<text x="600" y="590" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">拼接 512 维  →  256 维  →  1 个分类分数</text>
+<text x="600" y="618" font-size="17" font-weight="400" text-anchor="middle" fill="#d4e6f2">Sigmoid 输出当前帧的咬边概率</text>
+<text x="600" y="662" font-size="16" font-weight="400" text-anchor="middle" fill="#516b80">热历史只改变门控，不直接进入分类头。模型不输入焊缝位置、配准先验或未来波形。</text>
+</g></svg>

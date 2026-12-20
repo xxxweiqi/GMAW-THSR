@@ -1,0 +1,65 @@
+{
+  "version": "20261205_raw_index_v2",
+  "input_sha256": {
+    "weld_info.csv": "7985db7c355772158bc2bc7d2e468bcec5dcf0814b6d6bbad3f67997b0840f64",
+    "image_data.csv": "913c9a8671959b058c523e0a5f52dfdd038874c66ec49438dc035c3536523d1a",
+    "merged_data.txt": "a0742fddbe5ff3126a484eaaaad6b7d9f8ff3bce6b4f5be706bc80619aff2375",
+    "defect_result/LC0190125011_results.txt": "2b910c918f100b33065fc575524614665bf6cf367b912b451e696c860fcd7f9e",
+    "defect_result/LC0250125017_results.txt": "007aa6302209eebad419521cd9fac35ec57527f819ce915e12dbb58816716ca6",
+    "defect_result/LC0250125018_results.txt": "d2397f61a00b31544fccb56bfea7249317084f8c31bc20ff97dfa3efcb3bef8b",
+    "defect_result/LC0250125019_results.txt": "7a02dba5069795b98d1a8a3f5139af241389ef5d356b231a7c4801ab8af39a37",
+    "defect_result/LC0250125020_results.txt": "074c52b416834c14c8ea7896655f7c2e725e6be13f0b469d1995d4bb69055850",
+    "defect_result/LC0250225021_results.txt": "c2c7f706993ce2e3acd1e1744c263c62fc85ce693aa0c5a0e7ffc238410a4ad7",
+    "defect_result/LC0300225019_results.txt": "583dc5788a078822415a4e101cb9b68d97e08db98cb8aeb0aa405db748545d63",
+    "defect_result/LC0350125011_results.txt": "a50c8a5177e0a1c94193a9105bcd72f280fb5062435dc6ad76e22d5e0d5ecb2c",
+    "defect_result/LC0350125012_results.txt": "f229ae58f9103e81793fed936dbb72ce28e00594fdc53e30d1bbeb18c42d0164",
+    "defect_result/LC0350125013_results.txt": "6af3b67de0f76cd58189793586de14757362a3bfc5e08cdbb267d050c90240af",
+    "defect_result/LC0350225013_results.txt": "c2faaafc8061cefee66d6cfc19c3664ecdc4db70534655acac8da81cf59fda64",
+    "defect_result/LC0600125040_results.txt": "9c3b605ccf326a5b561d32e90d9825321b31b19b66abe2e45b2d9f4d124a633b",
+    "defect_result/LC0600125041_results.txt": "fd9fbb7355d27f768e8dd44f04f90cfeda8c4d8cf1df46c127ba4d1b776852f7",
+    "defect_result/LC0600225040_results.txt": "d8f789b9bf323c1dd2db81fd26579b4d1ccd6e4d98a49806879fb82f1fda39fd",
+    "defect_result/LC0600225051_results.txt": "f2d6ab01231c53ad04bfb61ba83f449795569c6330c9132beaf628dbf8d5e1f4",
+    "defect_result/LC1900225002_results.txt": "c594588492c450fefd44b4a79498e108a6fd9a3f2edced26ef225892e8d85ce0"
+  },
+  "frame_roles": {
+    "normal_weak": 89116,
+    "exclude_other_defect": 307,
+    "exclude_mixed_undercut": 8,
+    "undercut_only": 949,
+    "exclude_missing_label": 4676
+  },
+  "raw_rt_defects": {
+    "圆孔": 70,
+    "咬边": 165,
+    "夹渣": 7,
+    "纵向裂纹": 2,
+    "气孔": 84,
+    "异物": 2,
+    "凹坑": 1,
+    "飞溅": 2
+  },
+  "raw_rt_exclusions": 5,
+  "rt_overlap_pair_types": {
+    "mixed_defect_pair": 4,
+    "undercut_pair": 27
+  },
+  "candidate_review_status": {
+    "exclude_pending_mixed_review": 4,
+    "overlap_requires_box_review": 27,
+    "single_observation_pending_review": 106
+  },
+  "image_manifest_count": {
+    "val": 416,
+    "train": 1305
+  },
+  "data_rows": {
+    "seams.csv": 17,
+    "frame_labels.csv": 95056,
+    "rt_observations.csv": 333,
+    "rt_overlap_pairs.csv": 31,
+    "undercut_candidates.csv": 137,
+    "development_direction_checks.csv": 4,
+    "development_trace.csv": 181,
+    "image_feature_manifest.csv": 1721
+  }
+}

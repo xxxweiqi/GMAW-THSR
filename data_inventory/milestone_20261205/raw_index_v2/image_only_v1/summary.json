@@ -1,0 +1,64 @@
+{
+  "evidence": "real_images_with_weak_frame_labels_on_provisional_validation_welds",
+  "classifier": "standardized 32x32 grayscale full frame; logistic regression C=0.1, balanced training loss",
+  "sklearn": "1.8.0",
+  "threshold": 0.5,
+  "threshold_source": "fixed before validation",
+  "manifest_sha256": "1dc906c12d6206506aa6c3b029b0b19bed4a1f750c33edb45e49481183bfa345",
+  "train_welds": [
+    "LC0250125017",
+    "LC0250125018",
+    "LC0250125020",
+    "LC0350125011",
+    "LC0350125012",
+    "LC0350125013",
+    "LC0350225013",
+    "LC0600225040",
+    "LC0600225051",
+    "LC1900225002"
+  ],
+  "train_frames": 1305,
+  "validation": {
+    "sample_count": 416,
+    "weak_positive": 128,
+    "weak_normal": 288,
+    "alarmed_weak_positive": 74,
+    "alarmed_weak_normal": 204,
+    "sampled_weak_auroc": 0.3741590711805556,
+    "sampled_weak_average_precision": 0.23842910821471996,
+    "sampling_weighted_weak_average_precision": 0.009393406129014015
+  },
+  "validation_by_seam": {
+    "LC0190125011": {
+      "sample_count": 160,
+      "weak_positive": 64,
+      "weak_normal": 96,
+      "alarmed_weak_positive": 38,
+      "alarmed_weak_normal": 68,
+      "sampled_weak_auroc": 0.38362630208333337,
+      "sampled_weak_average_precision": 0.32814237202077834,
+      "sampling_weighted_weak_average_precision": 0.016841930300922424
+    },
+    "LC0250125019": {
+      "sample_count": 96,
+      "weak_positive": 0,
+      "weak_normal": 96,
+      "alarmed_weak_positive": 0,
+      "alarmed_weak_normal": 89,
+      "sampled_weak_auroc": null,
+      "sampled_weak_average_precision": null,
+      "sampling_weighted_weak_average_precision": null
+    },
+    "LC0250225021": {
+      "sample_count": 160,
+      "weak_positive": 64,
+      "weak_normal": 96,
+      "alarmed_weak_positive": 36,
+      "alarmed_weak_normal": 47,
+      "sampled_weak_auroc": 0.5699869791666666,
+      "sampled_weak_average_precision": 0.4615228215905282,
+      "sampling_weighted_weak_average_precision": 0.024014697028403514
+    }
+  },
+  "interpretation": "Metrics compare sampled archived frame labels. No physical event metrics are computed."
+}

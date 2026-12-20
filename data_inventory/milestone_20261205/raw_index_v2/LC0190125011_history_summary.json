@@ -1,0 +1,22 @@
+{
+  "evidence": "electrical_row_clock_only; no image, event or measured timing association",
+  "seam_id": "LC0190125011",
+  "bins_per_history": 16,
+  "rows_per_bin": 10000,
+  "anchors": 6989,
+  "nominal_history_s_if_100khz": 1.6,
+  "absolute_current_bin_minus_previous_15": {
+    "mean_current_as_stored": {
+      "median": 12.239222666666592,
+      "p95": 25.667963066666648
+    },
+    "mean_voltage_as_stored": {
+      "median": 0.34156446666667506,
+      "p95": 0.7213927333333323
+    },
+    "mean_paired_row_product": {
+      "median": 262.4775333333346,
+      "p95": 588.6558293333338
+    }
+  }
+}

@@ -1,0 +1,69 @@
+template_version: 1
+record_status: verified
+experiment_id: dec05_image_only_v1
+experiment_date: '2026-12-06'
+hypothesis: A full-field image can distinguish archived frame labels on unseen welds.
+primary_comparison: Weak-frame validation of the image-only fallback.
+evidence_type: real_weld_experiment
+data:
+  root: F:/Data_GMAW
+  manifest_sha256: 1dc906c12d6206506aa6c3b029b0b19bed4a1f750c33edb45e49481183bfa345
+  native_file_hash_manifest: null
+  split_freeze_date: '2026-12-06'
+  train_seams:
+  - LC0250125017
+  - LC0250125018
+  - LC0250125020
+  - LC0350125011
+  - LC0350125012
+  - LC0350125013
+  - LC0350225013
+  - LC0600225040
+  - LC0600225051
+  - LC1900225002
+  val_seams:
+  - LC0190125011
+  - LC0250125019
+  - LC0250225021
+  test_seams:
+  - LC0300225019
+  - LC0600125041
+  - LC0600125040
+  independent_events_by_seam: null
+  evaluated_length_by_seam_m: null
+  calibration_record: null
+method:
+  code_commit_or_archive_sha256: null
+  original_mbgn_or_reference: image-only logistic regression
+  original_mbgn_source_identity: null
+  resolved_config_path: ../raw_index_v2/image_only_v1/summary.json
+  seed: 42
+  trainable_parameters: 1025
+  use_heat: false
+  use_alignment: false
+  use_aux: false
+  future_input_allowed_s: 0.0
+  auxiliary_observation_coverage: null
+selection:
+  checkpoint_selection_rule: single fit
+  threshold_policy: fixed 0.50, no threshold search
+  threshold_selection_split: null
+  threshold_json_path: null
+  event_iou_threshold: null
+  merge_gap_mm: null
+  min_length_mm: null
+  frozen_before_test: true
+results:
+  run_directory: ../raw_index_v2/image_only_v1
+  prediction_csv: ../raw_index_v2/image_only_v1/validation_predictions.csv
+  metrics_json: ../raw_index_v2/image_only_v1/summary.json
+  paired_comparison_json: null
+  failed_or_unobserved_events: null
+  evidence_limits:
+  - sampled weak frame labels
+  - unknown inspected length
+  - independent camera-to-DAQ timebase unavailable
+deviations:
+  changes_after_preregistration: []
+  test_results_seen_before_changes: false
+  next_independent_validation_required: null

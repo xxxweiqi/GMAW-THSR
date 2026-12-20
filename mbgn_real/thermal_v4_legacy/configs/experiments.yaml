@@ -1,0 +1,11 @@
+# Each row explicitly lists allowed inputs. current uses only the terminal frame.
+E0: {image: current, signal: current}
+E1: {image: sequence, delta: true}
+E2: {image: current, signal: sequence, delta: true}
+E3: {image: sequence, signal: sequence, delta: true}
+E4: {image: sequence, signal: sequence, delta: true, power: true}
+E5: {image: sequence, signal: sequence, delta: true, power: true, heat: independent}
+E6: {image: sequence, signal: sequence, delta: true, power: true, heat: independent, attention: true}
+E7: {image: sequence, signal: sequence, delta: true, power: true, heat: rectangle}
+B_image: {image: current}
+B_signal: {signal: sequence}

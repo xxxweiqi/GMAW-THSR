@@ -1,0 +1,24 @@
+# Choose one named variant or override the corresponding base settings.
+mix: {heat: mix}
+shuffle: {heat: shuffle}
+tau015: {scales: [0]}
+tau035: {scales: [1]}
+tau075: {scales: [2]}
+tau150: {scales: [3]}
+drop015: {scales: [1,2,3]}
+drop035: {scales: [0,2,3]}
+drop075: {scales: [0,1,3]}
+drop150: {scales: [0,1,2]}
+L1: {length: 1, common: true}
+L4: {length: 4, common: true}
+L8: {length: 8, common: true}
+L16: {length: 16, common: true}
+no_delta: {delta: false}
+current_signal: {signal: current}  # with E3, isolate electrical history conditional on vision
+current_image: {image: current}
+gated: {fusion: gated}
+cross: {fusion: cross}
+event_bce: {loss: event}
+focal: {loss: focal}
+freeze: {fine_tune: frozen}
+full: {fine_tune: full}

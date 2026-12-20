@@ -1,0 +1,17 @@
+version,seam_id,split,trace_development
+dec05_split_v1,LC0190125011,val,true
+dec05_split_v1,LC0250125017,train,true
+dec05_split_v1,LC0250125018,train,false
+dec05_split_v1,LC0250125020,train,false
+dec05_split_v1,LC0300225019,test,false
+dec05_split_v1,LC0250225021,val,false
+dec05_split_v1,LC0250125019,val,false
+dec05_split_v1,LC0600225051,train,false
+dec05_split_v1,LC0350125011,train,false
+dec05_split_v1,LC0350125012,train,false
+dec05_split_v1,LC0600225040,train,false
+dec05_split_v1,LC0350125013,train,false
+dec05_split_v1,LC0350225013,train,false
+dec05_split_v1,LC0600125041,test,false
+dec05_split_v1,LC0600125040,test,false
+dec05_split_v1,LC1900225002,train,false

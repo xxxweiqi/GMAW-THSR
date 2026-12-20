@@ -1,0 +1,364 @@
+{
+  "environment": {
+    "python": "3.8.20",
+    "exe": "D:\\100_research\\110_tools\\Anaconda\\envs\\pytorch\\python.exe",
+    "torch": "1.10.1",
+    "torchvision": "0.11.2",
+    "numpy": "1.23.2",
+    "pandas": "1.3.4",
+    "scipy": "1.10.1",
+    "pillow": "10.4.0",
+    "yaml": "6.0.3",
+    "cuda_build": "11.3",
+    "available": true,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "resnet_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec"
+  },
+  "device": "cuda",
+  "models": {
+    "E0": {
+      "total": 11611521,
+      "trainable": 10934721
+    },
+    "E1": {
+      "total": 11486489,
+      "trainable": 10809689
+    },
+    "E2": {
+      "total": 11762265,
+      "trainable": 11085465
+    },
+    "E3": {
+      "total": 11910873,
+      "trainable": 11234073
+    },
+    "E4": {
+      "total": 11915273,
+      "trainable": 11238473
+    },
+    "E5": {
+      "total": 11924745,
+      "trainable": 11247945
+    },
+    "E6": {
+      "total": 11957770,
+      "trainable": 11280970
+    },
+    "E7": {
+      "total": 11924745,
+      "trainable": 11247945
+    },
+    "B_image": {
+      "total": 11335745,
+      "trainable": 10658945
+    },
+    "B_signal": {
+      "total": 491201,
+      "trainable": 491201
+    }
+  },
+  "folds": {
+    "1": {
+      "train": {
+        "sha256": "fa87a53b4b74b332621f94bf17f12ce59986b0295e577c758d700cc0d045ec7d",
+        "main": {
+          "normal": 752,
+          "undercut": 376,
+          "windows": 1128,
+          "seams": 9
+        },
+        "common": {
+          "normal": 602,
+          "undercut": 336,
+          "windows": 938,
+          "seams": 9
+        }
+      },
+      "val": {
+        "sha256": "70ac90012fe4d3e9d7693cc78bc135b05851b3a1e293e4881d8f8eb1df5ca8d4",
+        "main": {
+          "normal": 8833,
+          "undercut": 140,
+          "windows": 8973,
+          "seams": 3
+        },
+        "common": {
+          "normal": 6243,
+          "undercut": 107,
+          "windows": 6350,
+          "seams": 3
+        }
+      },
+      "test": {
+        "sha256": "b63a15b23a568486a4c8b63e42b0fb3424262b0fc5cc9bf028875559c788d606",
+        "main": {
+          "normal": 12570,
+          "undercut": 187,
+          "windows": 12757,
+          "seams": 3
+        },
+        "common": {
+          "normal": 10949,
+          "undercut": 175,
+          "windows": 11124,
+          "seams": 2
+        }
+      }
+    },
+    "2": {
+      "train": {
+        "sha256": "efc739ec8c647ee8af3057581bea7c4da6f08d76f591cb0cb404e90f358e6872",
+        "main": {
+          "normal": 896,
+          "undercut": 448,
+          "windows": 1344,
+          "seams": 9
+        },
+        "common": {
+          "normal": 785,
+          "undercut": 407,
+          "windows": 1192,
+          "seams": 8
+        }
+      },
+      "val": {
+        "sha256": "b686c28a54bcfeaf43ecd3f1f41ef6769a20d16dfb897640959a1c3d9da57418",
+        "main": {
+          "normal": 11527,
+          "undercut": 115,
+          "windows": 11642,
+          "seams": 3
+        },
+        "common": {
+          "normal": 8953,
+          "undercut": 104,
+          "windows": 9057,
+          "seams": 3
+        }
+      },
+      "test": {
+        "sha256": "70ac90012fe4d3e9d7693cc78bc135b05851b3a1e293e4881d8f8eb1df5ca8d4",
+        "main": {
+          "normal": 8833,
+          "undercut": 140,
+          "windows": 8973,
+          "seams": 3
+        },
+        "common": {
+          "normal": 6243,
+          "undercut": 107,
+          "windows": 6350,
+          "seams": 3
+        }
+      }
+    },
+    "3": {
+      "train": {
+        "sha256": "1509b06d449f5a392bdb68fdb2a41d92a9dc199fe63fa8d64020e5866c3ec36b",
+        "main": {
+          "normal": 884,
+          "undercut": 442,
+          "windows": 1326,
+          "seams": 9
+        },
+        "common": {
+          "normal": 737,
+          "undercut": 387,
+          "windows": 1124,
+          "seams": 7
+        }
+      },
+      "val": {
+        "sha256": "b1baea2d07acd97dc6af23bc43d710a6c2089864c21ab96c950dc3cfcb26a19d",
+        "main": {
+          "normal": 13839,
+          "undercut": 146,
+          "windows": 13985,
+          "seams": 3
+        },
+        "common": {
+          "normal": 11525,
+          "undercut": 127,
+          "windows": 11652,
+          "seams": 3
+        }
+      },
+      "test": {
+        "sha256": "b686c28a54bcfeaf43ecd3f1f41ef6769a20d16dfb897640959a1c3d9da57418",
+        "main": {
+          "normal": 11527,
+          "undercut": 115,
+          "windows": 11642,
+          "seams": 3
+        },
+        "common": {
+          "normal": 8953,
+          "undercut": 104,
+          "windows": 9057,
+          "seams": 3
+        }
+      }
+    },
+    "4": {
+      "train": {
+        "sha256": "cdd8ae4df12f6ed6f0570d88c45484b484df6c1c4622930206435de05c4e5364",
+        "main": {
+          "normal": 884,
+          "undercut": 442,
+          "windows": 1326,
+          "seams": 9
+        },
+        "common": {
+          "normal": 727,
+          "undercut": 386,
+          "windows": 1113,
+          "seams": 8
+        }
+      },
+      "val": {
+        "sha256": "c8a8cc5ea82a80743b5061b188fa5d7dbed79f919c272f34c1245aa2b775df8e",
+        "main": {
+          "normal": 11420,
+          "undercut": 115,
+          "windows": 11535,
+          "seams": 3
+        },
+        "common": {
+          "normal": 9143,
+          "undercut": 105,
+          "windows": 9248,
+          "seams": 3
+        }
+      },
+      "test": {
+        "sha256": "b1baea2d07acd97dc6af23bc43d710a6c2089864c21ab96c950dc3cfcb26a19d",
+        "main": {
+          "normal": 13839,
+          "undercut": 146,
+          "windows": 13985,
+          "seams": 3
+        },
+        "common": {
+          "normal": 11525,
+          "undercut": 127,
+          "windows": 11652,
+          "seams": 3
+        }
+      }
+    },
+    "5": {
+      "train": {
+        "sha256": "b01b452a41fa9e8b01a0f831528ad7e406f39a7f2a5299e20a8255b91f93d9e1",
+        "main": {
+          "normal": 802,
+          "undercut": 401,
+          "windows": 1203,
+          "seams": 9
+        },
+        "common": {
+          "normal": 619,
+          "undercut": 338,
+          "windows": 957,
+          "seams": 8
+        }
+      },
+      "val": {
+        "sha256": "b63a15b23a568486a4c8b63e42b0fb3424262b0fc5cc9bf028875559c788d606",
+        "main": {
+          "normal": 12570,
+          "undercut": 187,
+          "windows": 12757,
+          "seams": 3
+        },
+        "common": {
+          "normal": 10949,
+          "undercut": 175,
+          "windows": 11124,
+          "seams": 2
+        }
+      },
+      "test": {
+        "sha256": "c8a8cc5ea82a80743b5061b188fa5d7dbed79f919c272f34c1245aa2b775df8e",
+        "main": {
+          "normal": 11420,
+          "undercut": 115,
+          "windows": 11535,
+          "seams": 3
+        },
+        "common": {
+          "normal": 9143,
+          "undercut": 105,
+          "windows": 9248,
+          "seams": 3
+        }
+      }
+    }
+  },
+  "no_training": true,
+  "real_batch": {
+    "images": [
+      4,
+      8,
+      224,
+      224
+    ],
+    "signals": [
+      4,
+      8,
+      2,
+      10000
+    ],
+    "thermal": [
+      4,
+      8,
+      4
+    ],
+    "power": [
+      4,
+      8,
+      1
+    ],
+    "delta_t": [
+      4,
+      8
+    ],
+    "label": [
+      4
+    ],
+    "loss_weight": [
+      4
+    ]
+  },
+  "real_forward": {
+    "model": "E6",
+    "shape": [
+      4
+    ],
+    "amp": true
+  },
+  "variants": [
+    "mix",
+    "shuffle",
+    "tau015",
+    "tau035",
+    "tau075",
+    "tau150",
+    "drop015",
+    "drop035",
+    "drop075",
+    "drop150",
+    "L1",
+    "L4",
+    "L8",
+    "L16",
+    "no_delta",
+    "gated",
+    "cross",
+    "event_bce",
+    "focal",
+    "freeze",
+    "full"
+  ],
+  "checks": "eval/no_grad shapes, disabled branches, prefixes, attention, losses, metrics, membership",
+  "peak_allocated_bytes_check_only": 192008704
+}

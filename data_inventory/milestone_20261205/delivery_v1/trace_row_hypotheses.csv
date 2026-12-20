@@ -1,0 +1,4 @@
+seam_id,candidate_id,camera_frame,camera_elapsed_s,nominal_x_mm,lies_in_nominal_candidate,row_if_first_endpoints_coincident,row_if_last_endpoints_coincident,measured_daq_row
+LC0250125017,LC0250125017:C008,LC0250125017_11_08_29_993.jpg,190.744000,789.482494,True,19074401,18997966,
+LC0190125011,LC0190125011:C015,LC0190125011_11_17_59_399.jpg,523.612000,739.182590,False,52361201,52336538,
+LC0190125011,LC0190125011:C015,LC0190125011_11_18_07_961.jpg,532.174000,703.440536,False,53217401,53192738,

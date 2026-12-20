@@ -1,0 +1,17 @@
+﻿version,seam_id,rt_rows,undercut_rows,known_overlapping_undercut_pairs,archived_issue_rows,confirmed_physical_events,mixed_defect_review
+20261205_inventory_v1,LC0190125011,45,5,1,1,,pending_raw_rt_and_labels
+20261205_inventory_v1,LC0250125017,31,12,1,2,,pending_raw_rt_and_labels
+20261205_inventory_v1,LC0250125018,31,21,2,1,,pending_raw_rt_and_labels
+20261205_inventory_v1,LC0250125020,22,20,4,0,,pending_raw_rt_and_labels
+20261205_inventory_v1,LC0300225019,20,6,2,0,,pending_raw_rt_and_labels
+20261205_inventory_v1,LC0250225021,23,16,3,0,,pending_raw_rt_and_labels
+20261205_inventory_v1,LC0250125019,5,0,0,1,,pending_raw_rt_and_labels
+20261205_inventory_v1,LC0600225051,30,30,5,0,,pending_raw_rt_and_labels
+20261205_inventory_v1,LC0350125011,13,9,1,0,,pending_raw_rt_and_labels
+20261205_inventory_v1,LC0350125012,22,19,3,0,,pending_raw_rt_and_labels
+20261205_inventory_v1,LC0600225040,36,2,0,0,,pending_raw_rt_and_labels
+20261205_inventory_v1,LC0350125013,4,4,0,0,,pending_raw_rt_and_labels
+20261205_inventory_v1,LC0350225013,14,3,1,0,,pending_raw_rt_and_labels
+20261205_inventory_v1,LC0600125041,36,18,4,0,,pending_raw_rt_and_labels
+20261205_inventory_v1,LC0600125040,0,0,0,0,,pending_raw_rt_and_labels
+20261205_inventory_v1,LC1900225002,1,0,0,0,,pending_raw_rt_and_labels
