@@ -1,0 +1,132 @@
+{
+  "evidence": "weak frame scores and nominal RT candidate; physical event truth and denominator unverified",
+  "max_refit_abs_difference": 1.1102230246251565e-16,
+  "candidate": "LC0190125011:C029",
+  "rt_bounds_mm": [
+    1265.92,
+    1270.863
+  ],
+  "sample_count": 6,
+  "case_geometry": {
+    "coverage": {
+      "total_evaluated_m": 0.003101652245024525,
+      "input_frames": 6,
+      "scored_frames": 6,
+      "excluded_frames": 0,
+      "boundary_uncertain_scored_frames": 0,
+      "excluded_non_target_gt_events": 0,
+      "segments": [
+        {
+          "seam_id": "LC0190125011",
+          "segment_id": "nominal_sampled_case",
+          "evaluated_mm": 3.1016522450245247,
+          "intervals_mm": [
+            [
+              1266.3131901302015,
+              1267.3401167146915
+            ],
+            [
+              1267.8640162527136,
+              1268.3879157907359
+            ],
+            [
+              1268.4004392856684,
+              1269.4273658701584
+            ],
+            [
+              1269.9512654081802,
+              1270.4751649462025
+            ]
+          ]
+        }
+      ]
+    },
+    "ground_truth": [
+      {
+        "seam_id": "LC0190125011",
+        "segment_id": "nominal_sampled_case",
+        "event_id": "LC0190125011:C029",
+        "start_mm": 1265.92,
+        "end_mm": 1270.863,
+        "coverage_status": "partially_covered",
+        "coverage_fraction": 0.6274837639135211,
+        "visible_intervals_mm": [
+          [
+            1266.3131901302015,
+            1267.3401167146915
+          ],
+          [
+            1267.8640162527136,
+            1268.3879157907359
+          ],
+          [
+            1268.4004392856684,
+            1269.4273658701584
+          ],
+          [
+            1269.9512654081802,
+            1270.4751649462025
+          ]
+        ],
+        "matched": true,
+        "prediction_id": "LC0190125011/nominal_sampled_case/pred_00000",
+        "reference_t_s": null
+      }
+    ],
+    "predictions": [
+      {
+        "seam_id": "LC0190125011",
+        "segment_id": "nominal_sampled_case",
+        "prediction_id": "LC0190125011/nominal_sampled_case/pred_00000",
+        "start_mm": 1266.3131901302015,
+        "end_mm": 1267.3401167146915,
+        "first_threshold_hit_t_s": null,
+        "matched": true,
+        "event_id": "LC0190125011:C029"
+      },
+      {
+        "seam_id": "LC0190125011",
+        "segment_id": "nominal_sampled_case",
+        "prediction_id": "LC0190125011/nominal_sampled_case/pred_00001",
+        "start_mm": 1267.8640162527136,
+        "end_mm": 1268.3879157907359,
+        "first_threshold_hit_t_s": null,
+        "matched": false,
+        "event_id": null
+      },
+      {
+        "seam_id": "LC0190125011",
+        "segment_id": "nominal_sampled_case",
+        "prediction_id": "LC0190125011/nominal_sampled_case/pred_00002",
+        "start_mm": 1268.9139025779134,
+        "end_mm": 1269.4273658701584,
+        "first_threshold_hit_t_s": null,
+        "matched": false,
+        "event_id": null
+      },
+      {
+        "seam_id": "LC0190125011",
+        "segment_id": "nominal_sampled_case",
+        "prediction_id": "LC0190125011/nominal_sampled_case/pred_00003",
+        "start_mm": 1269.9512654081802,
+        "end_mm": 1270.4751649462025,
+        "first_threshold_hit_t_s": null,
+        "matched": false,
+        "event_id": null
+      }
+    ],
+    "matches": [
+      {
+        "seam_id": "LC0190125011",
+        "segment_id": "nominal_sampled_case",
+        "prediction_id": "LC0190125011/nominal_sampled_case/pred_00000",
+        "event_id": "LC0190125011:C029",
+        "iou": 0.3310901749663546,
+        "coverage_status": "partially_covered",
+        "boundary_mae_mm": null,
+        "first_threshold_hit_delay_s": null
+      }
+    ]
+  },
+  "matched_candidate": 1
+}

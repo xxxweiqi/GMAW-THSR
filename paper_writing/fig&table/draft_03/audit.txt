@@ -1,0 +1,109 @@
+                frames  positive        ap   overall    within    across     macro    pairs  within_pairs  across_share          tp          fp
+protocol model                                                                                                                                 
+V2       M1      370.0     163.0  0.634024  0.735095  0.614166  0.744659  0.580384  33741.0        2473.0      0.926706  111.666667   67.333333
+         M2      370.0     163.0  0.659577  0.737392  0.633980  0.745571  0.592058  33741.0        2473.0      0.926706  119.000000   74.333333
+V3       M1      420.0     185.6  0.534629  0.629985  0.491855  0.699562  0.454948  43504.2       14567.4      0.665218  120.200000  107.200000
+         M2      420.0     185.6  0.523814  0.620554  0.488819  0.686843  0.451403  43504.2       14567.4      0.665218  124.600000  118.600000
+protocol  run model  frames  positive      ap  overall  within  across   macro  pairs  within_pairs  across_share  tp  fp
+      V3    1    M2     432       199 0.58704  0.66237 0.53698 0.72662 0.43802  46367         15710       0.66118 170 144
+      V3    2    M2     419       183 0.61345  0.69951 0.43806 0.83085 0.37593  43188         14441       0.66562 156 135
+      V3    3    M2     406       174 0.38010  0.46311 0.45536 0.46701 0.43425  40368         13498       0.66563 137 172
+      V3    4    M2     414       178 0.49417  0.62058 0.49130 0.68494 0.48628  42008         13961       0.66766 104  94
+      V3    5    M2     429       194 0.54431  0.65719 0.52239 0.72480 0.52253  45590         15227       0.66600  56  48
+M2 overall > within: 5 mean gap: 0.13173513198128312
+M2 eligible weld counts, equal-weld means, M2 improved {'M1': 12, 'M2': 12} {'M1': 0.44646028401586063, 'M2': 0.44368465796410955} 5
+M2 all pairs / within 217521 72837
+fold weighted by pair count, not primary
+M1 0.6335871019349856 0.4936433406098549 0.7040377650604075
+M2 0.6236110536453952 0.49043755234290265 0.6906534240137127
+                    ap   overall    within    tp    fp
+protocol run                                          
+V2       17   0.024937 -0.002267  0.012738 -20.0 -25.0
+         42   0.049296  0.013337  0.046907  20.0  16.0
+         73   0.002426 -0.004179 -0.000202  22.0  30.0
+V3       1   -0.041210 -0.039791 -0.003628   8.0  29.0
+         2   -0.000040  0.000370 -0.000381   2.0   8.0
+         3   -0.000453 -0.002081  0.001778   2.0   6.0
+         4   -0.001443 -0.000202 -0.001683   6.0   1.0
+         5   -0.010928 -0.005451 -0.011263   4.0  13.0
+diagnostic         flips  delta_ap
+action                 
+H2         14 -0.000703
+H3         31  0.001245
+AP difference original bootstrap, 2.5th and 97.5th percentiles [-0.0143760284497775, 0.00764390937225]
+protocol  run model  i  j     weld_pos     weld_neg  pairs    wins     auc
+      V3    2    M2  0  0 LC0250125020 LC0250125020  11929  5488.0 0.46006
+      V3    2    M2  0  1 LC0250125020 LC0350125011  11929 11669.0 0.97820
+      V3    2    M2  0  2 LC0250125020 LC0350225013  11778 11341.5 0.96294
+      V3    2    M2  1  0 LC0350125011 LC0250125020   1264     2.0 0.00158
+      V3    2    M2  1  1 LC0350125011 LC0350125011   1264   368.0 0.29114
+      V3    2    M2  1  2 LC0350125011 LC0350225013   1248   283.0 0.22676
+      V3    2    M2  2  0 LC0350225013 LC0250125020   1264     5.0 0.00396
+      V3    2    M2  2  1 LC0350225013 LC0350125011   1264   584.0 0.46203
+      V3    2    M2  2  2 LC0350225013 LC0350225013   1248   470.0 0.37660
+V3 count         tp   fp
+model          
+M1     601  536
+M2     623  593
+figure canvas 180.0 x 80.0 mm (target width 180.0 mm) | PDF 180.0 x 80.0 mm, 0.04 MB
+  [  ok]   8.5 pt  x2    e.g. 'a' [letter]
+  [  ok]   6.8 pt  x2    e.g. '+0.0256'
+  [  ok]   6.5 pt  x37   e.g. 'V2 seed            ...'
+  audit: 0 violation(s) (bounds 5-10 pt, letters <= 10.5 pt)
+Fig4 179.99999491373697 79.99999953375921 41488 [(18, 'ttf', 'Type0', 'ELUGPM+ArialMT', 'F1', 'Identity-H'), (25, 'ttf', 'Type0', 'ELUGPM+Arial-BoldMT', 'F2', 'Identity-H')]
+figure canvas 180.0 x 78.0 mm (target width 180.0 mm) | PDF 180.0 x 78.0 mm, 0.04 MB
+  [  ok]   8.5 pt  x2    e.g. 'a' [letter]
+  [  ok]   6.5 pt  x46   e.g. 'Weld within test fold'
+  audit: 0 violation(s) (bounds 5-10 pt, letters <= 10.5 pt)
+Fig7 179.99999491373697 77.99999779595268 39514 [(19, 'ttf', 'Type0', 'ELUGPM+ArialMT', 'F1', 'Identity-H'), (26, 'ttf', 'Type0', 'ELUGPM+Arial-BoldMT', 'F2', 'Identity-H')]
+figure canvas 180.0 x 80.0 mm (target width 180.0 mm) | PDF 180.0 x 80.0 mm, 0.04 MB
+  [  ok]   8.5 pt  x2    e.g. 'a' [letter]
+  [  ok]   6.5 pt  x44   e.g. 'Test fold'
+  audit: 0 violation(s) (bounds 5-10 pt, letters <= 10.5 pt)
+Fig8 179.99999491373697 79.99999953375921 40858 [(20, 'ttf', 'Type0', 'ELUGPM+ArialMT', 'F1', 'Identity-H'), (27, 'ttf', 'Type0', 'ELUGPM+Arial-BoldMT', 'F2', 'Identity-H')]
+figure canvas 180.0 x 74.0 mm (target width 180.0 mm) | PDF 180.0 x 74.0 mm, 0.04 MB
+  [  ok]   8.5 pt  x2    e.g. 'a' [letter]
+  [  ok]   6.5 pt  x39   e.g. 'Offset added to ela...'
+  audit: 0 violation(s) (bounds 5-10 pt, letters <= 10.5 pt)
+Fig9 179.99999491373697 73.99999970330131 41615 [(17, 'ttf', 'Type0', 'ELUGPM+ArialMT', 'F1', 'Identity-H'), (24, 'ttf', 'Type0', 'ELUGPM+Arial-BoldMT', 'F2', 'Identity-H')]
+figure canvas 180.0 x 75.0 mm (target width 180.0 mm) | PDF 180.0 x 75.0 mm, 0.05 MB
+  [  ok]   8.5 pt  x3    e.g. 'a' [letter]
+  [  ok]   6.8 pt  x8    e.g. '118'
+  [  ok]   6.5 pt  x37   e.g. 'Frames per window'
+  audit: 0 violation(s) (bounds 5-10 pt, letters <= 10.5 pt)
+Fig10 179.99999491373697 74.99999788072374 53550 [(15, 'ttf', 'Type0', 'ELUGPM+ArialMT', 'F1', 'Identity-H'), (22, 'ttf', 'Type0', 'ELUGPM+Arial-BoldMT', 'F2', 'Identity-H')]
+figure canvas 180.0 x 75.0 mm (target width 180.0 mm) | PDF 180.0 x 75.0 mm, 0.04 MB
+  [  ok]   8.5 pt  x2    e.g. 'a' [letter]
+  [  ok]   6.5 pt  x35   e.g. 'Age before short wi...'
+  audit: 0 violation(s) (bounds 5-10 pt, letters <= 10.5 pt)
+Fig1 179.99999491373697 74.99999788072374 46156 [(15, 'ttf', 'Type0', 'ELUGPM+ArialMT', 'F1', 'Identity-H'), (22, 'ttf', 'Type0', 'ELUGPM+Arial-BoldMT', 'F2', 'Identity-H')]
+figure canvas 180.0 x 84.0 mm (target width 180.0 mm) | PDF 180.0 x 84.0 mm, 0.04 MB
+  [  ok]   8.5 pt  x2    e.g. 'a' [letter]
+  [  ok]   6.5 pt  x14   e.g. 'Pool crop'
+  audit: 0 violation(s) (bounds 5-10 pt, letters <= 10.5 pt)
+Fig2 179.99999491373697 83.99999762641058 43999 [(15, 'ttf', 'Type0', 'ELUGPM+ArialMT', 'F2', 'Identity-H'), (22, 'ttf', 'Type0', 'ELUGPM+Arial-BoldMT', 'F1', 'Identity-H')]
+figure canvas 180.0 x 96.0 mm (target width 180.0 mm) | PDF 180.0 x 96.0 mm, 0.04 MB
+  [  ok]   8.5 pt  x2    e.g. 'a' [letter]
+  [  ok]   6.5 pt  x125  e.g. 'Te'
+  audit: 0 violation(s) (bounds 5-10 pt, letters <= 10.5 pt)
+Fig3 179.99999491373697 95.99999728732638 37447 [(15, 'ttf', 'Type0', 'ELUGPM+ArialMT', 'F1', 'Identity-H'), (22, 'ttf', 'Type0', 'ELUGPM+Arial-BoldMT', 'F2', 'Identity-H')]
+figure canvas 180.0 x 72.0 mm (target width 180.0 mm) | PDF 180.0 x 72.0 mm, 0.03 MB
+  [  ok]   8.5 pt  x3    e.g. 'a' [letter]
+  [  ok]   6.5 pt  x38   e.g. 'Epoch'
+  audit: 0 violation(s) (bounds 5-10 pt, letters <= 10.5 pt)
+Fig5 179.99999491373697 71.99999796549479 36126 [(15, 'ttf', 'Type0', 'ELUGPM+ArialMT', 'F1', 'Identity-H'), (22, 'ttf', 'Type0', 'ELUGPM+Arial-BoldMT', 'F2', 'Identity-H')]
+figure canvas 180.0 x 64.0 mm (target width 180.0 mm) | PDF 180.0 x 64.0 mm, 0.03 MB
+  [  ok]   8.5 pt  x4    e.g. 'a' [letter]
+  [  ok]   6.5 pt  x44   e.g. '679\n57.9%'
+  audit: 0 violation(s) (bounds 5-10 pt, letters <= 10.5 pt)
+Fig6 179.99999491373697 64.00000178019205 36648 [(15, 'ttf', 'Type0', 'ELUGPM+ArialMT', 'F1', 'Identity-H'), (22, 'ttf', 'Type0', 'ELUGPM+Arial-BoldMT', 'F2', 'Identity-H')]
+figure canvas 180.0 x 64.0 mm (target width 180.0 mm) | PDF 180.0 x 64.0 mm, 0.04 MB
+  [  ok]   8.5 pt  x4    e.g. 'a' [letter]
+  [  ok]   6.5 pt  x44   e.g. '927\n82.3%'
+  audit: 0 violation(s) (bounds 5-10 pt, letters <= 10.5 pt)
+Fig11 179.99999491373697 64.00000178019205 36948 [(15, 'ttf', 'Type0', 'ELUGPM+ArialMT', 'F1', 'Identity-H'), (22, 'ttf', 'Type0', 'ELUGPM+Arial-BoldMT', 'F2', 'Identity-H')]
+figure canvas 180.0 x 68.0 mm (target width 180.0 mm) | PDF 180.0 x 68.0 mm, 0.03 MB
+  [  ok]   8.5 pt  x2    e.g. 'a' [letter]
+  [  ok]   6.5 pt  x20   e.g. 'Image score'
+  audit: 0 violation(s) (bounds 5-10 pt, letters <= 10.5 pt)
+Fig12 179.99999491373697 67.99999987284342 36469 [(15, 'ttf', 'Type0', 'ELUGPM+ArialMT', 'F1', 'Identity-H'), (22, 'ttf', 'Type0', 'ELUGPM+Arial-BoldMT', 'F2', 'Identity-H')]

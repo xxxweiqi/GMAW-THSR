@@ -1,0 +1,281 @@
+% !TeX program = xelatex
+% Build with: latexmk -xelatex paper_template.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+
+\usepackage{graphicx,booktabs,amsmath,amssymb,caption,tabularx}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{hypcap=false,font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+\setlength\emergencystretch{2em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\newcommand{\art}[2]{\par\medskip\noindent\begin{minipage}{\linewidth}
+\makebox[\linewidth][c]{\includegraphics[width=180mm]{fig&table/draft_03/pdf/Fig#1.pdf}}
+\captionof{figure}{#2}\label{f#1}\end{minipage}\par\medskip}
+\newcommand{\dataTable}[2]{\par\medskip\noindent\begin{minipage}{\linewidth}
+\captionof{table}{#2}\label{t#1}\small\setlength{\tabcolsep}{3pt}\centering\input{fig&table/draft_03/T#1.tex}\end{minipage}\par\medskip}
+\title{Multimodal Defect Event Recognition in GMAW Guided by Thermal History and Spatiotemporal Registration}
+\author{Weiqi Xue\\School of Materials Science \& Engineering\\Beijing Institute of Technology\\ 100081 Beijing\\the People's Republic of China}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A molten pool is observed before the weld edge solidifies. We asked whether earlier electrical power helps distinguish undercut from normal segments when the present image and waveform are similar. We paired 2,100 images from 15 gas metal arc welds with current and voltage using the endpoints of each recording. Replacing four short-window power means with four exponential histories raised mean average precision from 0.6340 to 0.6596 on additional frames from known welds. On held-out welds it fell from 0.5346 to 0.5238. The history model detected 22 more positive frames at the cost of 57 additional false positives. In a separate event experiment on three held-out welds, the full model recovered 66.7\% of 16 observable label runs and produced 55 unmatched alarms per run on average. Sparse coverage and unverified spatial registration preclude a continuous-weld false-alarm estimate. Pairs with more distant power histories differed in label more often, but the ranking gain did not transfer to new welds.
+\end{abstract}
+\noindent\textbf{Keywords:} gas metal arc welding, undercut, thermal history, spatiotemporal registration, multimodal fusion
+
+
+
+\section{Introduction}
+Two moments in a weld can have similar current and voltage yet leave different bead edges. In gas metal arc welding (GMAW), heat and arc forces act on liquid metal that is already moving. Simulations of high-speed GMAW implicate rearward flow, local gouging and a thin liquid layer in undercut formation~\cite{zong2021}. A pool image records the visible surface during this process. The final groove depends in part on whether liquid metal can refill the edge before it freezes. Earlier heat input could change that opportunity even when the present electrical load is similar.
+
+Shielding-gas experiments link undercut to changes in droplet impact and arc force even at fixed nominal current, voltage and travel speed~\cite{zong2016}. Optical temperature sensing provides an independent way to probe thermal conditions~\cite{yu2025}. A production monitor based on existing current and voltage channels would avoid an additional sensor, provided their history retains information about local solidification.
+
+This mechanism suggests a measurable prediction. Among observations with similar short waveforms and pool appearance, differences in previous power might help distinguish the labels. Power is readily accessible, but it measures electrical input. Arc efficiency, travel speed, heat loss and local geometry intervene between this input and the temperature at the toe. A long average might therefore describe the operating regime of a weld more accurately than the transient conditions at a defect.
+
+Sensor fusion has been used to estimate bead geometry in GMAW~\cite{bestard2018}. Recent multimodal classifiers combine electrical and visual features through a feature pyramid and a gate~\cite{zhao2026}. We adapted this design to ask what the gate gains from a longer electrical record. We kept both encoders and the number of trainable parameters fixed. We evaluated the change first on additional frames from known welds and then on complete welds held out within each fold. Training size and test composition also changed between protocols. These settings answer different deployment questions because adjacent measurements and process conditions can recur within a weld~\cite{roberts2017}.
+
+Multi-scale video features can also represent changes in pool appearance~\cite{shi2024}. Here we separate the single-image power comparison from a sequence experiment in which both modalities have temporal context. We ask three questions. How often do similar observations carry different labels? Does earlier power improve ranking within unseen welds? Which failures can be traced to the model, the temporal pairing or the definition of an event?
+
+A second problem arises when the prediction unit changes. An isolated positive frame may fall inside a long run of labelled frames, and a detector can raise several alarms over the same run. We therefore examined the temporal mapping, the construction of candidate events and the rules used to join alarms. We distinguish sampled frame labels, runs of those labels and independently measured defects along the finished bead. The available archive supports the first two levels.
+
+
+\section{Data and Event Annotation}
+\subsection{Welding Conditions and Data Acquisition}
+The source study describes industrial fillet welding of Q345R steel with 1.6\,mm ER70S-6 wire and an 80\% Ar--20\% CO$_2$ shielding mixture~\cite{zhao2026}. A pool camera recorded $1280\times1024$ images at nominally 8\,Hz. Current and voltage were acquired at 100\,kHz per channel. These are source-study specifications. We used recorded image times because frame spacing varied, and we could not verify every process setting weld by weld.
+
+We analysed archived industrial GMAW records used in the project adaptation of MBGN~\cite{zhao2026}. No synthetic demonstration results entered the analysis. Removing a separate list of 86,436 normal-frame keys from 88,602 labelled keys gave 2,166 candidates. Exclusion of 50 other defects, eight conflicting or mixed labels and eight frames with insufficient electrical history left 1,172 weak negatives and 928 positives. Inspection coverage did not independently establish normality at every negative location. Each record links a weld identifier and camera timestamp to a pool crop and a position in the current and voltage files.
+
+A local YOLOv8n detector was trained on 110 matched crops from a separate reference weld. A seven-frame gap preceded the 30 validation frames on that weld. Mean box intersection over union (IoU) was 0.943 there. We lack independent box annotations for the 15 classification welds. We expanded boxes by 50 pixels per side, clipped to the image and resized each crop to a long side of 224 pixels while preserving aspect ratio. V2 retained 391 detections below confidence 0.25. V4 used a separate continuity and crop check.
+
+\subsection{Undercut Intervals and Evaluated Weld Length}
+Three annotation units enter the analysis. A radiographic observation refers to a position interval, an image label to one acquisition time and a candidate event to a contiguous run of positive labels. Their counts depend on different inclusion rules.
+
+The original radiographic audit identified 165 undercut observations among 333 records. Excluding one invalid undercut reference and grouping intervals with positive overlap yielded 137 candidate groups. Two pairs of adjacent films on different welds showed overlaps of 6.896 and 4.600\,mm. Overlap alone cannot determine whether two observations describe the same groove. These groups were never treated as a one-to-one reference for the frame runs.
+
+We ordered the 95,056 image index entries from 17 welds by weld and time. The merged labels comprised 89,116 weak normal, 949 pure undercut and 315 mixed or other labels. We excluded 4,676 missing labels from classification. An alternative label file disagreed with the primary binary label on three frames. Another assigned undercut to eight mixed frames. These checks identify version differences without measuring an annotation error rate.
+
+Before filtering, consecutive pure undercut frames defined runs with fixed identifiers. One weld lacked image sets and another lacked paired signals and primary labels. The retained 15 welds contributed 120 runs. After image, signal, history and label checks, 81,795 valid frames formed 7,188 segments at the 200\,ms gap limit. Fallback crops and invalid frames broke continuity. Sliding windows used stride one and only the last frame's label. The median eight-frame span was 875\,ms (range 454--1,224\,ms). Coverage counts the runs with at least one eligible positive endpoint. Full coverage requires every original positive frame to qualify.
+
+Only a pure undercut entry, including duplicate mentions of undercut alone, qualified as positive. Normal entries served as weak negatives. Missing, other and mixed labels interrupted eligible sequences. No unobserved gap was added to the evaluated support. In the sparse event study, we summed the union of nominal sampled intervals on each test weld, obtaining 0.12551\,m across three welds. This covered only part of the recorded bead.
+
+
+\section{Methods}
+\subsection{Multiscale Thermal History}
+We asked whether a filtered record of earlier energy input changes the decision made from the current pool image. Let $b_i$ be the exclusive electrical endpoint for image $i$ and $a_i=b_i-10{,}000$. At $f_s=100{,}000$\,Hz the interval $[a_i,b_i)$ spans 100\,ms.
+
+For instantaneous electrical power $P_k=I_kU_k$, we initialized each weld with $H_\tau[0]=P_0$ and updated the state continuously through intervening unlabelled times,
+\[
+ H_\tau[k]=\alpha_\tau H_\tau[k-1]+(1-\alpha_\tau)P_k,\qquad
+ \alpha_\tau=\exp[-1/(f_s\tau)].
+\]
+M2 reads $H_\tau[a_i-1]$ at $\tau=0.15,0.35,0.75,1.50$\,s. A minimum 7.5\,s history spans five times the longest decay time. M1 takes the mean of $P_k$ in each successive block of 2,500 samples in the short window. Both vectors are divided by 12,000\,W and standardized componentwise on the training partition.
+
+Expanding the recurrence shows how the model retains earlier samples. With $m=a_i-1$, the effective input and the short-window control are
+\begin{align}
+q^{(2)}_{i,\tau}&=\alpha_\tau^m P_0+(1-\alpha_\tau)\sum_{r=0}^{m-1}\alpha_\tau^r P_{m-r},\\
+q^{(1)}_{i,j}&=\frac1{2500}\sum_{k=a_i+2500j}^{a_i+2500(j+1)-1} I_k U_k,\qquad j=0,1,2,3.
+\end{align}
+As shown in Fig.~\ref{f1}, the exponential contribution declines to $1/e$ of its starting value after one time constant. At 7.5\,s the longest filter retains at most about 0.67\% of its initial value. The four-vector sent to the gate is
+\[
+ \widetilde q_{i,j}=(q_{i,j}/P_{\rm ref}-\mu_{j,\rm train})/\sigma_{j,\rm train},
+ \qquad P_{\rm ref}=12{,}000\ {\rm W}.
+\]
+Here the mean and standard deviation refer to scaled training inputs. This power average has no temperature calibration. A distinct control (M3) averages earlier power over a rectangular interval of length $\tau$ immediately before $a_i$.
+\art{1}{\textbf{Earlier power and the short waveform have disjoint support.} \textbf{a}, M1 subdivides the last 100\,ms. M2 uses all preceding samples. The schematic compresses the earlier interval. \textbf{b}, Analytical relative weights $\exp(-u/\tau)$ versus sample age $u$, normalized to one at the window boundary. These curves describe filters, not measured temperatures.}
+
+
+\subsection{Causal Spatiotemporal Registration}
+
+The electrical exports had equal row counts for the two channels within welds. No independent trigger paired the camera to the acquisition board. For the first and last full-record camera times $c_0,c_L$, image time $c_i$, electrical sample count $N$ and nominal sampling rate $f_s=100{,}000$\,Hz, we used
+\[
+ \widehat t_i=\frac{c_i-c_0}{c_L-c_0}\frac{N-1}{f_s},
+ \qquad b_i=\lceil f_s\widehat t_i\rceil,\qquad a_i=b_i-10{,}000.
+\]
+The waveform occupies zero-based indices $[a_i,b_i)$. Endpoint matching assumes linear drift and corresponding recording limits. The median absolute difference in record durations was 0.760\,s. This difference does not measure trigger offset. Samples precede the estimated frame time, but obtaining the final endpoint requires the completed record.
+
+For an independently recorded travel speed $v(t)$, the location associated with a camera observation would require the integrated trajectory $x(t)=x_0+\int_0^t v(u)\,du$ and a calibrated field-of-view displacement. A delayed label also requires an estimate of the interval between the observed pool state and formation of the bead edge. Neither a fitted time offset nor the historical power vector identifies these quantities. The earlier event study used nominal coordinates (Table~\ref{t2}). V3 did not use measured spatial registration.
+
+The causal restriction applies to the input relative to the estimated frame time. For a camera-to-torch offset $d$ and a formation delay $\delta$, the candidate location would be $x(\widehat t_i+\delta)+d$. Even at constant speed, a timing error $\Delta t$ gives a position error $v\Delta t$. The earlier model used a nominal positional uncertainty of 0.5\,mm. At 4\,mm\,s$^{-1}$, this equals 125\,ms of travel, comparable to one nominal frame interval. This conversion illustrates sensitivity and supplies no measured delay. The earlier study used soft boundary targets. The paired V3 analysis retained the archived binary labels.
+
+\subsection{Multimodal Fusion and Event Detection}
+
+The image encoder uses ImageNet-initialized ResNet-18~\cite{he2016} with the stem and first two stages frozen. A bidirectional feature pyramid~\cite{tan2020} combines pooled visual and electrical features at two scales. Their projected features also form image tokens $X$. The waveform encoder divides current by 400\,A and voltage by 40\,V. A length-15 convolution of stride five and max pooling precede four residual blocks with 32, 64, 128 and 256 channels and dilations 1, 2, 4 and 8. Temporal pooling of the last two blocks yields two projected 256-dimensional tokens $S$.
+
+Four-head attention~\cite{vaswani2017} and a $4\to32\to512$ network $h$ with zero-initialized final layer implement the context gate for standardized power vector $q=\widetilde q_i$,
+\[
+ G=\sigma\{\operatorname{MHA}(S,X,X)+\operatorname{reshape}[h(q)]\},\qquad
+ Z=\tfrac12\sum_{j=1}^2 S_{j,:}\odot G_{j,:}.
+\]
+The classifier concatenates $Z$ with pooled pyramid features and applies layer normalization, a 256-unit SiLU layer, dropout of 0.25 and a sigmoid output. M0 omits $h(q)$. M1 and M2 each have 13,091,814 trainable parameters.
+
+In the parallel pyramid branch, $p_3$ and $p_4$ fuse same-scale signal and spatially averaged visual tokens. Let $\mathcal W$ denote a learned sum with non-negative weights divided by their sum plus $10^{-4}$. The implemented path uses
+\[
+ t_3=\mathcal W_1(p_3,L_u p_4),\quad b_4=\mathcal W_2(p_4,L_d t_3,p_4),\quad F=t_3+b_4 .
+\]
+Here $L_u,L_d$ are learned projections. The two $p_4$ terms have separate weights. Power history enters the gate alone (Fig.~\ref{fig:overview}).
+\art{2}{\label{fig:overview}\textbf{Thermal-MBGN architecture for M1 and M2.} \textbf{a}, Encoders produce visual tokens at $N$ spatial positions and two signal tokens. \textbf{b}, The feature pyramid and attention gate operate in parallel. The projected power vector $h$ shifts the attention output before the sigmoid. Multiplication is elementwise and the mean runs over the two signal tokens.}
+
+For E6, a mixed subset contained 1,688 training windows (562 positive, 70 events) and 422 validation windows (141 positive, 21 events). All 15 welds were present on both sides, with no shared input frames or segments. Validation informed checkpoint selection. Each window used eight grayscale frames. A ResNet-18 and a one-dimensional convolutional encoder fed separate causal temporal convolutional networks. Their 128-dimensional outputs were concatenated at each step with embeddings for mean power, four history states and inter-frame time. A projection to 256 components preceded concatenation of the last step and an attention-weighted context. R2 weighted positive windows inversely by the count in their training event, preserving mean positive weight. Within a segment, consecutive positive anchors at most 200\,ms apart formed alarms. A single anchor sufficed. Temporal IoU of at least 0.10 allowed one-to-one matching. We report the fixed 0.5 threshold to avoid optimizing alarm performance on these validation data.
+
+
+\section{Experimental Design}
+\subsection{Weld-Level Splits and Evaluation Metrics}
+
+V2 used class-stratified frame allocation with split seed 42 and 1,303 training, 427 validation and 370 test frames. All 15 welds occur in all partitions. V3 used five rotations (Fig.~\ref{f3}, Table~\ref{t0}) with disjoint sets of nine, three and three welds for training, validation and testing. A frame appears once per model in V3 test predictions. Development included inspection of prior test results. These experiments are exploratory and require fresh welds for confirmation.
+
+\art{3}{\textbf{Weld membership and partition sizes.} \textbf{a}, Each row identifies one industrial weld. V3 assigns nine welds to training, three to validation and three to testing in every fold. \textbf{b}, Frame counts in partition order. V2 shares weld identities across partitions. V3 rotates whole welds, with each weld tested once.}
+
+\dataTable{0}{\textbf{Class counts by partition.} N denotes weak normal and U undercut. Each row covers the same 1,172 normal and 928 undercut frames. V3 validation and test welds differ within every fold.}
+We used mixed-precision AdamW~\cite{adamw}, batch size 16, weight decay 0.001, peak learning rates of $3\times10^{-5}$ for trainable visual layers and $2\times10^{-4}$ elsewhere, three warm-up epochs and cosine decay. The training negative-to-positive ratio weighted positive binary cross-entropy (BCE). We trained for 12--40 epochs with patience eight and selected minimum weighted validation BCE. The validation threshold maximized macro-F1 with ties resolved towards 0.5.
+
+AP sums precision times the increment in recall at successive score thresholds. For each fitted model we computed
+\[
+ A_{\rm overall}=\frac{n_{\rm same}A_{\rm same}+n_{\rm different}A_{\rm different}}
+ {n_{\rm same}+n_{\rm different}},
+\]
+where $n$ counts positive--negative frame pairs. We averaged metrics across seeds or folds without pooling scores from different fits. Per-weld AUROC requires both classes. For the archived sensitivity interval we resampled three welds with replacement within each test fold, discarded draws lacking positives, paired model membership and averaged the five AP changes. The percentile range conditions on fitted weights and split membership. Training folds overlap, and three seeds on the same test set do not provide three population samples.
+
+Range-based evaluation distinguishes detection of a labelled interval from classification of its individual samples~\cite{tatbul2018}. On visible support $S$, predicted interval $A$ and reference interval $B$ have overlap
+\[
+ J_S(A,B)=\frac{|A\cap B\cap S|}{|(A\cup B)\cap S|}.
+\]
+One-to-one matching prevents multiple alarms on a single event from increasing the number of true positives.
+
+For a prospective evaluation, let $S$ be the union of intervals with verified inspection and valid synchronized sensor coverage. Fix a matching rule on validation welds and evaluate only events meeting a stated coverage criterion. Report the excluded count alongside
+\[
+ \mathrm{recall}_{\rm event}=\frac{N_{\rm matched}}{N_{\rm eligible}},\qquad
+ \mathrm{false\ alarms\ per\ metre}=\frac{N_{\rm unmatched}}{|S|_{\rm m}}.
+\]
+An alarm that spans missing support should not create extra evaluated length. This definition describes a proposed endpoint. Independent bead profiles and trajectories remain necessary to compute it.
+
+\subsection{Baseline and Ablation Studies}
+The primary paired contrast replaces M1 with M2 at equal model capacity. The initial event models form a separate set of comparisons. B0 uses short-window fusion, B1 extends the electrical context, B2 adds power features and B3 uses a thermal filter. A1, A2 and A3 remove heat, alignment and auxiliary supervision from the full configuration, respectively. We also evaluated a linear reference. These controls test implementation choices under nominal registration.
+
+The initial event study selected 1,515 frames with additional continuity and history checks. The 929 training, 331 validation and 255 test frames belonged to disjoint weld sets. Two of the three test welds contained positives. A lightweight reference, waveform history, power features, a thermal filter and the full model were evaluated alongside three ablations. The linear baseline used seed 42. Each neural model used seeds 17, 42 and 73. The reference was a local implementation.
+
+The prior assumed 4\,mm\,s$^{-1}$ travel speed, zero field offset and a 0.5\,mm position standard deviation. Evaluation coordinates came from nominal length and recording duration. One-to-one visible-interval matching used IoU of at least 0.10. The original joining gap and minimum alarm length were zero. The revised rule required consecutive original frame indices and gaps of at most 200\,ms. It preserved the union of visible support.
+
+\paragraph{Pair similarity and sensitivity analyses.}
+For each current and voltage trace we averaged ten successive 10\,ms bins. For this descriptive analysis alone we centre-cropped each image to a square, converted it to grayscale and area-averaged it to $16\times16$ pixels. For each modality we divided Euclidean distance by the median distance over all pairs on that weld. The largest of the three normalized distances determined order without using labels. We retained the first $\lfloor pn\rfloor$ pairs per weld for $p=0.05,0.10,0.20,1$. Within each set we split Euclidean distances between the four earlier power values at their median, placing ties in the closer group. We repeated selection after requiring at least 1.5\,s between electrical endpoints. These post hoc summaries reuse frames and do not support independent-pair significance tests.
+
+The offset analysis used elapsed camera time from the recorded start on LC0190125011. It compared full-image mean brightness against the preceding 100\,ms mean power assembled from 1\,ms bins. We required support for every offset. We did not use correlation peaks to correct model inputs.
+
+
+\section{Results and Discussion}
+
+\subsection{The gain from earlier power changes sign on held-out welds}
+We compared a short-window gate (M1) and a history gate (M2) on the same 2,100 selected frames, including 928 labelled as undercut. Both models saw the current image and the preceding 100\,ms waveform. M1 summarized power in four consecutive 25\,ms intervals. M2 used earlier power at four decay times ending before that waveform. We used average precision (AP) to quantify how well each model ranked positive frames~\cite{saito2015}.
+
+\art{4}{\textbf{Earlier power improved ranking on known welds only.} \textbf{a}, Each pair shows AP for identical test frames. White denotes three training seeds on one mixed split (V2). Shading denotes five held-out weld folds at seed 42 (V3). \textbf{b}, Lines give the arithmetic mean change within each protocol. Each point represents one paired run, with exact differences in Table~\ref{t1}.}
+\dataTable{1}{\textbf{Paired frame results.} Changes are M2 minus M1 before rounding. True positives (TP) and false positives (FP) use each run's validation threshold. V2 repeats the same 370 frames. Each V3 frame occurs in one test fold.}
+In V2, mean AP rose from 0.6340 to 0.6596. A gate without a power correction (M0) reached 0.6365. Removing the 28 test frames whose short waveforms overlapped a training window left 135 positives and 207 negatives. The archived paired gain remained positive at 0.0282. All removed frames were positive, and longer histories could still overlap.
+
+In V3, mean AP fell from 0.5346 to 0.5238 (Fig.~\ref{f4}). The difference was negative in all five folds but only $-0.000040$ in fold 2. Fold 1 accounted for 76.2\% of the cumulative decrease. Omitting it reduced the mean change to $-0.0032$. The central 95\% of 5,000 paired test-weld resamples ranged from $-0.0144$ to $+0.0076$. At the selected thresholds, M2 identified 623 of 928 positives against 601 for M1, while false positives rose from 536 to 593. The operating-point trade-off is visible in Fig.~\ref{f6}.
+
+\subsection{Early validation minima and the cost of extra positive calls}
+The loss trajectories diverged early (Fig.~\ref{f5}). Across five folds the mean M2 training loss fell from 0.783 to 0.026, while validation loss rose from 0.779 to 3.744. For both models, validation loss selected epochs 2, 1, 1, 2 and 4 in folds 1 to 5, respectively. We used those checkpoints for inference.
+\art{5}{\textbf{Training continued after the best validation epoch.} Curves show five-fold means of \textbf{a}, training weighted binary cross-entropy (BCE), \textbf{b}, validation BCE and \textbf{c}, validation average precision. Shading spans the minimum and maximum across the five folds at each epoch. The loss axes differ.}
+\art{6}{\textbf{Validation and held-out frame decisions in V3.} \textbf{a,b}, Validation predictions for M1 and M2. \textbf{c,d}, Test predictions at the corresponding validation-selected thresholds. Rows are observed classes and columns predicted classes. Each cell gives the count and row percentage. N denotes weak normal and U undercut. Each panel covers 2,100 frames once in its respective role.}
+At the test operating points, recall increased from 64.8\% to 67.1\% and the false-positive fraction among weak negatives rose from 45.7\% to 50.6\%. Precision fell from 52.9\% to 51.2\%. Validation panels share the data used to choose thresholds. Only the test panels assess decisions on welds excluded from both fitting and threshold selection.
+
+\subsection{Similar short observations can carry different labels}
+We compared every unordered pair of selected frames within each weld, without reference to model scores. We ranked pairs by their largest normalized distance across short current summaries, short voltage summaries and a coarse grayscale representation of the crop. This definition requires proximity in all three views. It cannot establish that the underlying pool shapes or instantaneous waveforms were identical.
+
+\art{7}{\textbf{Label differences persist among pairs with similar current observations.} \textbf{a}, Within the closest tenth of pairs on each weld, the median distance between earlier power vectors separates closer and more distant histories. Codes identify fold and weld. Three all-normal welds contribute zeros. \textbf{b}, Equal-weld mean difference in label disagreement (more distant minus closer), with pairs selected anew after imposing a 1.5\,s separation. The 100\% column retains all eligible pairs. Frames recur in multiple pairs.}
+
+Among the closest 10\% of pairs per weld, 6,880 of 17,142 pairs (40.1\%) had different labels. In the closest 5\% and 20\%, the corresponding counts were 3,361 of 8,566 (39.2\%) and 13,963 of 34,290 (40.7\%). Across all 171,464 pairs, 72,837 (42.5\%) differed. Large welds contribute disproportionately to these fractions. Giving each weld equal weight reduced disagreement to 31.2\% in the closest tenth and 33.2\% overall.
+
+Within the closest tenth, disagreement averaged 29.9\% for pairs with closer histories and 32.5\% for those with more distant histories (Fig.~\ref{f7}). The difference was 1.9, 2.6 and 3.6 percentage points at the 5, 10 and 20\% cutoffs, respectively. Excluding pairs less than 1.5\,s apart before ranking reduced the difference at the 10\% cutoff to 1.4 points. Nearby frames may share both a history and an event label. Disagreement was higher for more distant histories on eight welds and lower on four, including weld 2C. The remaining three had only normal labels.
+
+The pair analysis asks whether labels differ more often when histories differ. It does not identify which member of a pair has undercut. For prediction, the model must learn a directional relationship that transfers to another weld. We next tested this requirement directly by restricting score comparisons to a single held-out weld at a time.
+
+\subsection{Most positive--negative comparisons cross weld boundaries}
+Within each V3 test fold, we separated pairs comprising a positive and a negative from the same weld from those drawn from different welds. The area under the receiver operating characteristic curve (AUROC) credits a higher positive score with one win and a tie with half a win. Thus the overall value is a weighted average of two distinct ranking tasks.
+
+\art{8}{\textbf{Overall ranking overstates local discrimination in all five M2 folds.} \textbf{a}, Overall, within-weld and across-weld AUROC for M2. Lines connect the two pair strata. \textbf{b}, M1 and M2 on each of the 15 held-out welds. NA indicates that no positive frame was sampled. Dashed lines show the random-ranking reference of 0.5.}
+Of 217,521 eligible pairs, 72,837 came from the same weld. M2 achieved mean fold AUROC of 0.6206 overall, 0.4888 within welds and 0.6868 across welds. M1 yielded 0.6300, 0.4919 and 0.6996, respectively. Fold 2 illustrates the distinction. M2 ranked across-weld pairs with AUROC 0.8309, whereas its within-weld value was 0.4381 (Fig.~\ref{f8}). These estimates alone do not establish performance below chance.
+
+Only 12 welds supported both classes. When each of these welds received equal weight, mean AUROC was 0.4465 for M1 and 0.4437 for M2. M2 improved on 5 of 12 welds. In V2, by comparison, only 2,473 of 33,741 test pairs were within-weld pairs. Their mean AUROC rose from 0.6142 to 0.6340. The small share of local pairs limits what the overall V2 AUROC can tell us about localization.
+
+\subsection{Changing model capacity did not restore local ranking}
+An earlier image-only check on 416 sampled validation frames yielded AUROC 0.3742 and AP 0.2384. Of 128 weak positives, 74 triggered alarms, as did 204 of 288 weak negatives. The sampling scheme differs from V3, so this check cannot estimate the contribution of adding waveforms to the V3 image branch.
+
+Three additional V3 controls modified the M1 image branch or fusion architecture. Fixing visual batch-normalization statistics, freezing the backbone with stronger dropout and training a smaller network gave mean AP of 0.5268, 0.5033 and 0.5061, respectively. Mean within-weld AUROC was 0.4543, 0.4569 and 0.4821. The smaller network contained 1.30 million parameters. None exceeded the original M1 on either mean. These changes place a limit on what the tested regularization strategies achieved. They leave other ways of extracting the signal open.
+
+\subsection{Temporal association varies within a weld}
+
+A sensor offset can assign a valid power history to the wrong pool image. In an earlier timing audit on weld 5A, we compared image brightness with the preceding 100\,ms power mean at 161 offsets. At the nominal origin, Spearman correlation was $-0.181$ across 159 frames, $-0.423$ in the first 79 and $+0.138$ in the remaining 80. Repeated peaks and a change in sign across the record make a single brightness-based offset ambiguous (Fig.~\ref{f9}a).
+
+\art{9}{\textbf{Timing and model sensitivity probe different sources of error.} \textbf{a}, Brightness versus mean power on one weld at offsets from $-2$ to $+2$\,s in 25\,ms steps. Positive offsets move the electrical window later. This diagnostic uses nominal elapsed time. \textbf{b}, Changes in AP relative to unmodified M2 scores after one within-weld shuffle or circular shift of the history vectors per fold. The shifts use sample order, with no fixed physical delay.}
+With the trained V3 model held fixed, shuffling histories within each weld changed 14 of 2,100 decisions and reduced mean AP by 0.0007. A circular shift by half the sampled sequence changed 31 decisions and increased mean AP by 0.0012. These operations preserve the set of history vectors on each weld. The weak response suggests that exact pairing contributed little to ranking under these perturbations. It cannot distinguish redundant inputs from a gate that learned little temporal specificity.
+
+\subsection{Event construction changes the apparent detection result}
+An earlier test on 255 frames from three held-out welds contained 21 candidate events. Only two were fully sampled, 14 partially sampled and five absent. Even using the frame labels as predictions produced 53 alarm fragments for 16 observable runs. Joining consecutive positive predictions within 200\,ms while preserving gaps in the evaluated support raised the full model's mean event F1 from 0.2582 to 0.2824 without changing its frame scores (Table~\ref{t2}).
+
+The same model produced a mean of 55 unmatched alarms on 0.12551\,m of nominal sampled support, equivalent to about 438 per nominal sampled metre. This denominator sums sparse intervals assigned to selected frames. It cannot establish a false-alarm rate along a continuously inspected industrial weld.
+
+\subsection{Nominal alignment and alarm grouping}
+
+Of 16 observable events, the full model matched 12, 14 and 6 at seeds 17, 42 and 73. It missed 4, 2 and 10 respectively, with 45, 72 and 48 unmatched alarms. Under identical nominal support, B2 achieved higher mean recall with fewer unmatched alarms than the full model. The comparison has only two positive test welds.
+
+\dataTable{2}{\textbf{Sparse test-set results under two alarm rules.} Precision, recall and F1 refer to 16 visible candidate events under the original rule. AP is frame average precision. Adj. F1 uses the adjacency rule. FP counts unmatched segments and FP/m uses the nominal sampled length. Entries are arithmetic means over the indicated runs.}
+All eight neural configurations used soft targets near boundaries. The difference between power features and the full model was 0.0218 in original event F1. The full model ranged from 0.1714 to 0.3288 across seeds. The auxiliary geometry mask was zero because target geometry was unavailable. Removing this head therefore did not constitute a test of geometric supervision. The nominal alignment contrast also cannot establish the value of measured registration.
+
+\subsection{Alternative power representations}
+An early three-seed thermal gate experiment on a 255-frame test set yielded mean AP of 0.3928, 0.3926 and 0.3923 for M0, M1 and M2. This earlier comparison motivated checking both the input representation and the evaluation split.
+
+A separate 80/20 frame split with seed 42 gave validation AP of 0.6678, 0.6602, 0.6705 and 0.6665 for M0, M1, M2 and an earlier rectangular-average control (M3), respectively, on 420 frames. M0 and M3 also had recorded V3 fold 1 test AP of 0.6599 and 0.5901. Neither had a complete five-fold test comparison.
+
+A separate grayscale study used 1,375 windows from 15 welds. Each outer fold held out three welds with 165 normal and 110 positive windows. The short-power baseline used a pool image, 16 electrical windows and a 125\,ms mean. A second model added a learned mixture of four exponential states. Inner validation selected the epoch count before refitting on the 12 outer training welds. Mean outer-validation AUROC changed from 0.4988 to 0.4978 and AP from 0.4042 to 0.4028. These outer-validation estimates concern a different model and sample selection. They do not provide an additional independent test of V3.
+
+\subsection{Longer sequences reduce observable event coverage}
+We therefore returned to the full image index. Of 130 candidate label runs, 120 belonged to the 15 included welds. At a maximum adjacent gap of 200\,ms, one-frame inputs retained at least one positive endpoint for 118 events. Eight-frame inputs retained 91, including 72 with every positive endpoint and 19 with only some. Sixteen-frame inputs retained 79 (Fig.~\ref{f10}). Increasing the gap allowance from 150 to 300\,ms raised eight-frame coverage from 90 to 98 events while admitting longer sampling interruptions.
+
+\art{10}{\textbf{Event availability and event detection have different denominators.} \textbf{a}, Coverage of 120 label runs at a maximum gap of 200\,ms. \textbf{b}, Eight-frame coverage as the gap limit changes. Counts above bars include full and partial coverage. \textbf{c}, Unmatched alarms at a score threshold of 0.5 on a separate mixed validation subset. Parentheses give matches among 21 events.}
+The main eight-frame rule yielded 58,892 overlapping windows, of which 703 (1.19\%) ended on an undercut frame. This fraction differs markedly from the 44.2\% in the selected single-frame cohort. Precision measured on the selected frames cannot be transferred to the continuous sequence task.
+
+\dataTable{3}{\textbf{Sequence validation on known welds.} The 422 sampled windows include 141 positive endpoints. Within denotes within-weld AUROC. R0 fine-tunes the last two residual stages, R1 freezes the visual backbone and R2 adds equal event weighting to R0. Epoch is the selected checkpoint.}
+Training windows often repeated the same visual evidence. Of the positive training windows, 87.4\% shared seven frames with the preceding positive window. At epoch 11, replay of the baseline checkpoint gave training AP of 0.9994 and validation AP of 0.4646. We therefore report the validation-selected checkpoints in Table~\ref{t3}.
+
+The sequence model (E6) matched 9 of 21 validation events. Giving equal total positive loss weight to each training event recovered the same nine events and added one unmatched alarm. Freezing the backbone recovered 17 events at the cost of 121 unmatched alarms. Scoring windows only by their weld's training positive fraction already yielded AUROC 0.7348, close to R0 at 0.7437. This deliberately weld-dependent reference quantifies the information available from the sampling scheme alone.
+
+\art{11}{\textbf{Training and validation decisions diverge in E6.} \textbf{a,b}, Epoch 1 on 1,688 training and 422 validation windows. \textbf{c,d}, The same samples at epoch 11. Each panel uses a fixed 0.5 threshold and frozen checkpoint replay. Rows are observed classes, columns predicted classes, with counts and row percentages.}
+At epoch 11, E6 detected 503 of 562 training positives without a false positive and missed all 141 validation positives. This complete loss of validation sensitivity at 0.5 coexisted with high training AP. The E6 replay (Fig.~\ref{f11}) and V3 test matrices describe separate networks, sampling rules and thresholds.
+
+The most favourable result for earlier power arose when training already included frames from the weld under assessment. Protocol differences also include training size, test composition and checkpoint selection on different validation sets. The contrast cannot isolate a causal effect of the split. A useful detector must locate a short region within a record whose operating conditions may differ from those seen during training. The difference between across-weld and within-weld ranking explains how a seemingly useful classifier can fail at that task. It does not prove that the network explicitly recognized weld identity.
+
+\subsection{How one candidate can generate several alarms}
+A separate image-only validation example illustrates the matching problem (Fig.~\ref{f12}). On weld LC0190125011, the nominal radiographic interval C029 extended from 1,265.920 to 1,270.863\,mm. Six sampled cells covered 3.102\,mm of its 4.943\,mm extent. Five scores exceeded 0.5. Gaps in support and one subthreshold score split them into four alarms. The longest alarm covered 1.027\,mm, giving a visible-support IoU of 0.331. It matched the candidate, leaving three unmatched alarms. This example demonstrates the counting rule under incomplete sampling. It cannot establish the number of separate physical grooves.
+\art{12}{\textbf{Partial sampling fragments an alarm on a single candidate.} \textbf{a}, Image scores on six cells, with the decision threshold dashed. \textbf{b}, Nominal radiographic (RT) interval, evaluated cells and one-to-one matches. FP denotes unmatched alarms under the stated rule. White gaps contain no scored support. Distances use the archived nominal position mapping.}
+
+\subsection{What the thermal hypothesis predicts}
+The same electrical load can act on material at different initial temperatures. A hotter region may remain liquid longer, allowing more time for redistribution. A change in flow can also move liquid away from the toe. These mechanisms do not prescribe a universally increasing relation between earlier power and undercut risk. The matched observations support a narrower statement. Similar coarse measurements leave considerable variation in the assigned label. Some of that variation tracks differences in earlier power, but temporal separation attenuates the association. Neither the true temperature field nor the unobserved flow can be reconstructed from these comparisons.
+
+M1 and M2 differ in both temporal support and averaging kernel. The experiment replaces a short summary with an earlier one. It does not measure the incremental value of appending history while retaining every short feature. A direct follow-up would cross short and earlier support with rectangular and exponential weighting, retain the short summary in a separate additive arm and match the number of trainable parameters. Image histories would provide an independent test of whether visible changes in pool shape carry information beyond electrical power.
+
+\subsection{Which failure mechanisms remain plausible?}
+\textbf{Limited sensor information.} The observed overlap concerns compressed measurements. A reliable test would use independently confirmed toe profiles and synchronized recordings to compare richer waveforms, image sequences and measured thermal fields on the same locations. A negative result for one representation cannot establish absence of information in the sensors.
+
+\textbf{Registration error.} Even exact clock synchronization would leave a spatial question. If the imaged pool is displaced from the point at which the bead edge freezes, the label belongs to a different position. A trigger recorded by both instruments, a measured travel trajectory and a calibrated camera-to-torch offset would separate clock error from the physical delay. A lag chosen by maximizing test AP would confound calibration with model selection.
+
+\textbf{Feature extraction.} Weak sensitivity to shuffled histories is compatible with redundant power channels or an insensitive gate. A positive control should first verify that the model can recover a known, measured time-dependent target on training welds. Separate waveform-only, image-only and joint predictors should then be evaluated under identical weld splits and event rules.
+
+\textbf{Label uncertainty.} A run of frame labels can end because sampling stops. Two independent readings of the bead profile could estimate disagreement in start and end positions. Evaluating the same frozen scores in event interiors, boundary bands and adjacent normal regions would distinguish boundary sensitivity from missed interiors. The band width should come from registration and annotation repeatability.
+
+
+\section{Conclusions}
+
+Earlier electrical power improved ranking on sampled frames from familiar welds. The gain did not persist on held-out welds. The decisive endpoint for a future test is event recall at a fixed number of unmatched alarms per independently measured weld length, with the alarm rule fixed before new welds are opened.
+
+The paired observations indicate where thermal information might help, while the perturbations show how little the present gate depends on exact temporal pairing. A decisive comparison would retain the short-window features, add electrical or visual history independently and calibrate the mapping to the finished bead before evaluating a new weld.
+
+\paragraph{Data and code availability.} The accompanying analysis package contains derived scores, per-weld summaries, figure sources and Python scripts. Raw industrial recordings and training checkpoints remain in the local project. External release permissions have not been established. The analysis is retrospective and requires no model retraining.
+
+\clearpage
+\bibliographystyle{unsrt}
+\bibliography{\jobname}
+\end{document}
+
